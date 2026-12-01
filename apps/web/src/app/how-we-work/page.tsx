@@ -21,14 +21,18 @@ import {
   APPROACH_VIDEO_BAND,
 } from "@/data/pkm-approach";
 import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
-import { getBaseUrl } from "@/utils";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "How We Work",
+export const metadata: Metadata = pageMetadata({
+  title: "How We Work: Our MEPF Design Method",
   description:
-    "PKM Consultants' MEPF design method: load calculations, coordinated drawings, code review, approval drawings and site support in one continuous workflow.",
-  alternates: { canonical: `${getBaseUrl()}/how-we-work` },
-};
+    "PKM Consultants' MEPF design method: load calculations, coordinated drawings, code review, approval drawings and site support in one workflow.",
+  path: "/how-we-work",
+  image: {
+    url: "/images/metal-structure.jpg",
+    alt: "Steel structure awaiting coordinated building services",
+  },
+});
 
 const DISCIPLINES = SCOPE_OF_SERVICES.map((service, i) => ({
   number: String(i + 1).padStart(2, "0"),

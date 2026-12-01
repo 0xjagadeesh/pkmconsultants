@@ -10,12 +10,18 @@ import { ImageRevealCrosshair } from "@/components/image-reveal-crosshair";
 import { JsonLdScript } from "@/components/json-ld";
 import { SERVICE_FAQS } from "@/data/pkm-content";
 import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = pageMetadata({
+  title: "MEPF Design Services in Chennai",
   description:
-    "MEPF design services from PKM Consultants: HVAC, plumbing & public health, HT/LT electrical, fire protection and ELV for commercial, industrial and high-rise buildings.",
-};
+    "MEPF design services by PKM Consultants: HVAC, plumbing and public health, HT/LT electrical, fire protection and ELV for buildings across India.",
+  path: "/services",
+  image: {
+    url: "/images/electrical.jpg",
+    alt: "Electrical panels designed by PKM Consultants",
+  },
+});
 
 /** One compact card per discipline; the full scope lives on /services/[slug]. */
 const DISCIPLINES = SCOPE_OF_SERVICES.map((service) => ({

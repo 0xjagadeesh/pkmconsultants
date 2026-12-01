@@ -3,13 +3,15 @@ import type { Metadata } from "next";
 import { LocationBlock, PKM_OFFICES } from "@/components/blocks/location-block";
 import { SectionLabel } from "@/components/blocks/section-label";
 import { MaskRevealText } from "@/components/mask-reveal-text";
+import { pageMetadata } from "@/lib/page-metadata";
 import { ContactStepsForm } from "./_components/contact-steps-form";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact an MEPF Consultant in Chennai",
   description:
     "Tell PKM Consultants about your project. We advise on MEPF design scope for HVAC, plumbing, electrical, fire protection and ELV systems across India.",
-};
+  path: "/contact",
+});
 
 const office = PKM_OFFICES[0];
 

@@ -15,12 +15,14 @@ import {
   PROJECT_CATEGORIES,
   PROJECT_SECTION_LABEL,
 } from "@/data/pkm-portfolio";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "Projects",
+export const metadata: Metadata = pageMetadata({
+  title: "MEPF Design Projects Portfolio",
   description:
     "MEPF design projects by PKM Consultants: residential, commercial, metro & transit, industrial, healthcare and institutional buildings across India.",
-};
+  path: "/projects",
+});
 
 const logger = new Logger("ProjectsPage");
 

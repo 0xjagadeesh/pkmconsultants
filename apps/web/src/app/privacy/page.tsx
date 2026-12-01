@@ -7,14 +7,14 @@ import {
   LEGAL_UPDATED,
   PRIVACY_SECTIONS,
 } from "@/data/pkm-legal";
-import { getBaseUrl } from "@/utils";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "How PKM Consultants collects, uses and protects personal data from website visitors, enquiries and project clients, under India's Digital Personal Data Protection Act, 2023.",
-  alternates: { canonical: `${getBaseUrl()}/privacy` },
-};
+    "How PKM Consultants collects, uses and protects personal data from visitors, enquiries and clients, under India's DPDP Act, 2023.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

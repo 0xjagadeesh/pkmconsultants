@@ -40,7 +40,7 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     code: "HVAC",
     metaTitle: "HVAC Design Consultants in Chennai | PKM Consultants",
     metaDescription:
-      "HVAC design and engineering by PKM Consultants, Chennai: heat load calculations, chilled water, VRF and ducted systems, ventilation and smoke extraction for commercial, industrial and high-rise buildings.",
+      "HVAC design by PKM Consultants, Chennai: heat load calculations, chilled water, VRF and ducted systems, ventilation and smoke control.",
     heroTitle: [
       "HVAC design sized",
       "for how the building",
@@ -135,10 +135,9 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
 
   phe: {
     code: "PHE",
-    metaTitle:
-      "Plumbing & Public Health Engineering (PHE) Consultants in Chennai | PKM Consultants",
+    metaTitle: "Plumbing & PHE Design Consultants, Chennai | PKM Consultants",
     metaDescription:
-      "Plumbing and public health engineering design by PKM Consultants, Chennai: water supply, drainage, sewerage, pumping and rainwater harvesting to NBC and BIS standards.",
+      "Plumbing and public health engineering by PKM Consultants, Chennai: water supply, drainage, sewerage, pumping and rainwater harvesting.",
     heroTitle: [
       "Plumbing & public",
       "health engineering",
@@ -232,10 +231,9 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
 
   fps: {
     code: "FPS",
-    metaTitle:
-      "Fire Protection System (FPS) Design Consultants in Chennai | PKM Consultants",
+    metaTitle: "Fire Protection Design Consultants, Chennai | PKM Consultants",
     metaDescription:
-      "Fire protection and life safety design by PKM Consultants, Chennai: hydrants, wet risers, sprinklers, fire pumps and tanks to NBC, NFPA and fire NOC requirements.",
+      "Fire protection design by PKM Consultants, Chennai: hydrants, wet risers, sprinklers, fire pumps and tanks, drawn to clear the fire NOC.",
     heroTitle: ["Fire protection", "designed to clear", "the fire NOC"],
     heroIntro:
       "Hydrant, wet riser and sprinkler systems, with pump and tank calculations that hold up to review.",
@@ -324,10 +322,9 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
 
   elv: {
     code: "ELV",
-    metaTitle:
-      "ELV, Fire Alarm & Low Voltage System Design in Chennai | PKM Consultants",
+    metaTitle: "ELV & Fire Alarm Design, Chennai | PKM Consultants",
     metaDescription:
-      "ELV design by PKM Consultants, Chennai: addressable fire alarm, public address, CCTV, access control and structured cabling coordinated with the building's MEPF services.",
+      "ELV design by PKM Consultants, Chennai: addressable fire alarm, public address, CCTV, access control and structured cabling.",
     heroTitle: ["ELV & fire alarm", "systems that keep", "the building aware"],
     heroIntro:
       "Fire detection, public address, CCTV and low voltage networks with clear coverage and cable routes from the start.",
@@ -416,10 +413,9 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
 
   electrical: {
     code: "Electrical",
-    metaTitle:
-      "Electrical Design Consultants in Chennai | HT & LT Systems | PKM Consultants",
+    metaTitle: "Electrical Design Consultants, Chennai | PKM Consultants",
     metaDescription:
-      "Electrical design by PKM Consultants, Chennai: HT and LT power distribution, SLDs, load calculations, lighting, substations, DG sets and earthing for commercial, industrial and high-rise buildings.",
+      "Electrical design by PKM Consultants, Chennai: HT and LT distribution, SLDs, load calculations, lighting, substations, DG sets and earthing.",
     heroTitle: ["Electrical design", "from substation", "to switch"],
     heroIntro:
       "HT and LT power, lighting and earthing designed from calculated loads, with SLDs and BOQs ready for tender.",

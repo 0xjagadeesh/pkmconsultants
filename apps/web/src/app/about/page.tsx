@@ -16,7 +16,7 @@ import { getBaseUrl } from "@/utils";
 
 const PAGE_TITLE = "About PKM Consultants | MEPF Design Consultants in Chennai";
 const PAGE_DESCRIPTION =
-  "PKM Consultants is a Chennai-based MEPF design firm. We design HVAC, plumbing, electrical, fire protection and ELV systems as one coordinated process for commercial, industrial and high-rise buildings across India.";
+  "PKM Consultants is a Chennai MEPF design firm coordinating HVAC, plumbing, electrical, fire and ELV design for buildings across India.";
 const PAGE_URL = `${getBaseUrl()}/about`;
 const OG_IMAGE = `${getBaseUrl()}/images/about-hero-bg.jpg`;
 

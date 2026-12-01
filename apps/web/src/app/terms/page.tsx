@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { LegalContent } from "@/components/blocks/legal-content";
 import { PageHero } from "@/components/blocks/page-hero";
 import { LEGAL_CONTACT, LEGAL_UPDATED, TERMS_SECTIONS } from "@/data/pkm-legal";
-import { getBaseUrl } from "@/utils";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms & Conditions",
   description:
-    "Terms for using the PKM Consultants website, including how enquiries, design engagements and intellectual property in our drawings are handled.",
-  alternates: { canonical: `${getBaseUrl()}/terms` },
-};
+    "Terms for using the PKM Consultants website, including enquiries, design engagements and intellectual property in our drawings.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

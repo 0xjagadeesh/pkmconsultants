@@ -12,21 +12,43 @@ import { NoImageDrag } from "@/components/no-image-drag";
 import { PageTransition } from "@/components/page-transition";
 import { PreviewBar } from "@/components/preview-bar";
 import { Providers } from "@/components/providers";
+import { DEFAULT_SHARE_IMAGE, SITE_NAME } from "@/lib/page-metadata";
+import { getBaseUrl } from "@/utils";
 
+const SITE_DESCRIPTION =
+  "PKM Consultants – MEPF design and engineering consultancy based in Chennai, India.";
+
+// Site-wide defaults; pages override title, description, canonical and image
+// through pageMetadata() in lib/page-metadata.ts.
 export const metadata: Metadata = {
+  metadataBase: new URL(getBaseUrl()),
+  applicationName: SITE_NAME,
   title: {
-    default: "PKM Consultants",
-    template: "%s | PKM Consultants",
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "PKM Consultants – MEPF design and engineering consultancy based in Chennai, India.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_SHARE_IMAGE.url],
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/favicon.svg", type: "image/svg+xml" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    apple: "/icons/apple-touch-icon.png",
   },
 };
 
@@ -36,7 +58,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         {/* Preload critical local fonts to prevent layout shifts (CLS) and FOIT */}
         <link

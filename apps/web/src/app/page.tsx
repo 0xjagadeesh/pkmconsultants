@@ -13,12 +13,15 @@ import { Prefooter } from "@/components/prefooter";
 import { SolutionsStack } from "@/components/solutions-stack";
 import { SplitWordReveal } from "@/components/split-word-reveal";
 import { ValuePillars } from "@/components/value-pillars";
+import { pageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
-  title: "PKM Consultants — MEPF Design & Engineering Consultancy, Chennai",
+export const metadata: Metadata = pageMetadata({
+  title: "PKM Consultants | MEPF Design Consultants in Chennai",
+  absoluteTitle: true,
   description:
     "PKM Consultants delivers HVAC, plumbing, electrical, fire protection and ELV design for commercial, industrial and high-rise buildings across India.",
-};
+  path: "/",
+});
 
 const logger = new Logger("HomePage");
 
