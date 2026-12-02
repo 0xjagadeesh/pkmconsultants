@@ -43,17 +43,16 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
+  // Company totals (the /projects list shows a documented selection)
   {
     label: "Projects",
-    value: String(ALL_PROJECTS.length),
+    value: "300+",
     caption: "Designed, reviewed or delivered with partners",
   },
   {
-    label: "Metro & transit",
-    value: String(
-      ALL_PROJECTS.filter((p) => p.category === "Metro & Transit").length
-    ),
-    caption: "Stations and transit facilities",
+    label: "Design reviews",
+    value: "25+",
+    caption: "Metro stations, data centres and government projects",
   },
   {
     label: "Sectors",
