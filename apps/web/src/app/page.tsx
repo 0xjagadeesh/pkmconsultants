@@ -145,7 +145,7 @@ export default async function HomePage() {
 ══════════════════════════════════════════ */}
       <MatrixSection
         title="Proven Project Experience"
-        description="MEP and fire protection designs for commercial, industrial and high-rise buildings across India, from concept to site support."
+        description="300+ MEP and fire protection projects across India, including 25+ design reviews for metro stations, data centres and government buildings."
         link="/projects"
         linkLabel="View our projects"
         imageUrl="/images/building-1.jpg"
