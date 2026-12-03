@@ -60,8 +60,8 @@ export default function ServicesPage() {
           "We draw every service together against the architecture and structure, so clashes are solved on screen, not on site.",
         ]}
         image={{
-          src: "/images/archi.webp",
-          alt: "Architectural floor plan used for MEPF coordination",
+          src: "/images/building-glass-corner.jpg",
+          alt: "Modern glass office building with coordinated MEPF services",
         }}
         label="Approach"
         link={{ href: "/how-we-work", label: "See how we work" }}

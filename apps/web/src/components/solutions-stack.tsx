@@ -23,12 +23,12 @@ const STACK_CARDS: { slug: ServiceSlug; title: string; image: string }[] = [
   {
     slug: "hvac",
     title: "Right-sized cooling and ventilation, not over-designed.",
-    image: "/images/hvac.webp",
+    image: "/images/building-high-rise.jpg",
   },
   {
     slug: "phe",
     title: "Water supply and drainage that work on handover.",
-    image: "/images/plumbing.webp",
+    image: "/images/building-white-concrete.jpg",
   },
   {
     slug: "electrical",
@@ -38,7 +38,7 @@ const STACK_CARDS: { slug: ServiceSlug; title: string; image: string }[] = [
   {
     slug: "fps",
     title: "Life safety designed in, with drawings built to clear approval.",
-    image: "/images/fps.webp",
+    image: "/images/building-glass-facades.jpg",
   },
   {
     slug: "elv",

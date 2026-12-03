@@ -1,8 +1,8 @@
 "use client";
 
-import { MaskRevealText } from "./mask-reveal-text";
 import { ButtonZoomIn } from "./buttonzoomin";
 import { ImageClipReveal } from "./image-clip-reveal";
+import { MaskRevealText } from "./mask-reveal-text";
 
 export interface MatrixSectionProps {
   /** Section title headline (string or array of lines) */
@@ -37,7 +37,7 @@ export interface MatrixSectionProps {
   buttonAccentColor?: string;
 }
 
-const DEFAULT_IMAGE = "/images/coor-section-2-pkm.gif";
+const DEFAULT_IMAGE = "/images/building-white-concrete.jpg";
 const DEFAULT_ALT = "MEPF engineering on site";
 
 /**

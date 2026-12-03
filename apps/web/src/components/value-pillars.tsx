@@ -24,9 +24,8 @@ const DEFAULT_PILLARS: ValuePillarItem[] = [
       "HVAC, electrical, plumbing and fire services are designed together from concept stage, so clashes are resolved before installation begins.",
     href: "/projects",
     buttonLabel: "See our projects",
-    image: "/images/hvac.webp",
-    imageAlt:
-      "Coordinated MEP services layout showing ducts, pipes and cable trays",
+    image: "/images/building-glass-corner.jpg",
+    imageAlt: "Modern glass office building",
   },
   {
     id: "energy-efficiency",
@@ -46,8 +45,8 @@ const DEFAULT_PILLARS: ValuePillarItem[] = [
       "Code-compliant drawings with clear documentation help you secure fire and statutory approvals sooner.",
     href: "/contact",
     buttonLabel: "Discuss your project",
-    image: "/images/fps.webp",
-    imageAlt: "Engineer reviewing fire protection sprinkler layout drawings",
+    image: "/images/building-teal-towers.jpg",
+    imageAlt: "Twin high-rise towers",
   },
 ];
 
