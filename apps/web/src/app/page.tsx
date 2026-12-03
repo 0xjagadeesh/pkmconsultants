@@ -1,6 +1,3 @@
-import { Logger } from "@workspace/logger";
-import { sanityFetch } from "@workspace/sanity/live";
-import { queryBlogIndexPageBlogs } from "@workspace/sanity/query";
 import type { Metadata } from "next";
 
 import { AnimatedCTAButton } from "@/components/animated-cta-button";
@@ -13,6 +10,7 @@ import { Prefooter } from "@/components/prefooter";
 import { SolutionsStack } from "@/components/solutions-stack";
 import { SplitWordReveal } from "@/components/split-word-reveal";
 import { ValuePillars } from "@/components/value-pillars";
+import { getAllPosts, toBlogCard } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -23,27 +21,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-const logger = new Logger("HomePage");
-
 // Up to 4 posts: 1 column on phones, 2×2 on tablets, 3 or 4 across on desktop.
 const HOME_BLOG_COUNT = 4;
 
-async function getLatestBlogs() {
-  try {
-    const { data } = await sanityFetch({
-      query: queryBlogIndexPageBlogs,
-      params: { start: 0, end: HOME_BLOG_COUNT },
-    });
-    return data ?? [];
-  } catch (error) {
-    // A CMS outage should not take the home page down; the section just hides.
-    logger.error("Failed to fetch latest blogs", error);
-    return [];
-  }
-}
-
-export default async function HomePage() {
-  const blogs = await getLatestBlogs();
+export default function HomePage() {
+  const blogs = getAllPosts().slice(0, HOME_BLOG_COUNT).map(toBlogCard);
 
   return (
     <>
@@ -154,7 +136,7 @@ export default async function HomePage() {
       />
 
       {/* ══════════════════════════════════════════
-          LATEST BLOG POSTS — from Sanity (hidden when empty)
+          LATEST BLOG POSTS — Markdown files in content/blog (hidden when empty)
       ══════════════════════════════════════════ */}
       <HomeBlogSection blogs={blogs} />
 

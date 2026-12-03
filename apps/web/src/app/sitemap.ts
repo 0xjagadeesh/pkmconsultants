@@ -1,29 +1,26 @@
-import { client } from "@workspace/sanity/client";
-import { querySitemapData } from "@workspace/sanity/query";
-import type { QuerySitemapDataResult } from "@workspace/sanity/types";
 import type { MetadataRoute } from "next";
 
 import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
+import { getAllPosts } from "@/lib/blog";
 import { getBaseUrl } from "@/utils";
-
-type Page = QuerySitemapDataResult["slugPages"][number];
 
 const baseUrl = getBaseUrl();
 
-/** Code-defined routes that are not Sanity pages. */
+/** Code-defined routes. */
 const STATIC_PATHS = [
   "/about",
   "/how-we-work",
   "/services",
   ...SCOPE_OF_SERVICES.map((service) => `/services/${service.slug}`),
   "/projects",
+  "/blog",
   "/contact",
   "/privacy",
   "/terms",
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { slugPages, blogPages } = await client.fetch(querySitemapData);
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getAllPosts();
   return [
     {
       url: baseUrl,
@@ -41,16 +38,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? 0.3
           : 0.7,
     })),
-    ...slugPages.map((page: Page) => ({
-      url: `${baseUrl}${page.slug}`,
-      lastModified: new Date(page.lastModified ?? new Date()),
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    })),
-    ...blogPages.map((page: Page) => ({
-      url: `${baseUrl}${page.slug}`,
-      lastModified: new Date(page.lastModified ?? new Date()),
-      changeFrequency: "weekly" as const,
+    ...posts.map((post) => ({
+      url: `${baseUrl}${post.slug}`,
+      lastModified: new Date(post.updatedAt),
+      changeFrequency: "monthly" as const,
       priority: 0.5,
     })),
   ];

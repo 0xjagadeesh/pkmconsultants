@@ -1,6 +1,6 @@
 /**
  * Shared copy for the inner pages.
- * Edit here; pages read from this file. Move to Sanity when the schema exists.
+ * Edit here; pages read from this file.
  */
 import type { FaqItem } from "@/components/blocks/faq-block";
 

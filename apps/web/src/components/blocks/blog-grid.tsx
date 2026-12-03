@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { SanityImage } from "@/components/elements/sanity-image";
 import type { Blog } from "@/types";
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-IN", {
@@ -25,15 +25,13 @@ export function PostCard({ blog }: { blog: Blog }) {
   return (
     <article className="group relative flex min-w-0 flex-col border-[#121212]/15 border-r border-b bg-[#f7fbff]">
       <div className="relative aspect-[16/10] overflow-hidden border-[#121212]/15 border-b bg-[#dedcff]/40">
-        {image?.id ? (
-          <SanityImage
-            alt={image.alt && image.alt !== "untitled" ? image.alt : heading}
+        {image ? (
+          <Image
+            alt={image.alt}
             className="absolute inset-0 h-full w-full rounded-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            height={500}
-            image={image}
-            mode="cover"
+            fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            width={800}
+            src={image.src}
           />
         ) : (
           <div
@@ -99,15 +97,13 @@ export function FeaturedBlogPost({ blog }: { blog: Blog }) {
   return (
     <article className="group relative grid grid-cols-1 border border-[#121212]/15 bg-[#f7fbff] lg:grid-cols-2">
       <div className="relative aspect-[16/10] overflow-hidden border-[#121212]/15 border-b bg-[#dedcff]/40 lg:aspect-auto lg:min-h-[420px] lg:border-r lg:border-b-0">
-        {image?.id ? (
-          <SanityImage
-            alt={image.alt && image.alt !== "untitled" ? image.alt : heading}
+        {image ? (
+          <Image
+            alt={image.alt}
             className="absolute inset-0 h-full w-full rounded-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            height={700}
-            image={image}
-            mode="cover"
+            fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            width={1100}
+            src={image.src}
           />
         ) : null}
       </div>

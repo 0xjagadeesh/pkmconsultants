@@ -9,10 +9,7 @@ const env = createEnv({
       .default("development"),
   },
 
-  server: {
-    SANITY_API_READ_TOKEN: z.string().min(1),
-    SANITY_API_WRITE_TOKEN: z.string().min(1),
-  },
+  server: {},
 
   experimental__runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,

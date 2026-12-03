@@ -1,6 +1,6 @@
 /**
  * Copy for /how-we-work (layout modelled on the Enerblock approach page).
- * Move to Sanity when the schema exists.
+ * Edit here; the How We Work page reads from this file.
  */
 import type { KeyPoint } from "@/components/blocks/key-points-stack";
 import type { ProcessStep } from "@/components/blocks/process-steps";
@@ -71,8 +71,8 @@ export const APPROACH_IMAGES = {
     alt: "High-rise building with coordinated MEPF services",
   },
   small: {
-    src: "/images/hvac.webp",
-    alt: "HVAC ductwork installed to coordinated drawings",
+    src: "/images/building-dusk.jpg",
+    alt: "Commercial building at dusk",
   },
 };
 
@@ -111,8 +111,8 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Plans, sections and shaft details for every discipline, drawn together and issued as one consistent set.",
     href: "/services",
     buttonLabel: "Our services",
-    image: "/images/archi.webp",
-    imageAlt: "Coordinated MEPF floor plan",
+    image: "/images/building-white-curves.jpg",
+    imageAlt: "Curved white building facade",
   },
   {
     id: "calculations",
@@ -131,8 +131,8 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Drawings and documentation prepared for fire NOC and statutory approvals, with support through authority comments.",
     href: "/services/fps",
     buttonLabel: "Fire protection",
-    image: "/images/fps.webp",
-    imageAlt: "Fire protection layout prepared for approval",
+    image: "/images/building-high-rise.jpg",
+    imageAlt: "Glass high-rise towers",
   },
 ];
 
@@ -142,6 +142,6 @@ export const APPROACH_BAND = {
 };
 
 export const APPROACH_VIDEO_BAND = {
-  src: "/images/coor-section-2-pkm.gif",
-  alt: "Animated coordination model of MEPF services",
+  src: "/images/building-axel-towers.jpg",
+  alt: "Curved high-rise towers seen from below",
 };

@@ -6,13 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) and AI agents when w
 
 ## 1. Project Overview
 
-**PKM Consultants** — High-end website and content management platform for a premier MEPF (Mechanical, Electrical, Plumbing, and Fire Protection) Engineering and Architectural Consultancy based in Chennai, India.
+**PKM Consultants** — High-end website for a premier MEPF (Mechanical, Electrical, Plumbing, and Fire Protection) Engineering and Architectural Consultancy based in Chennai, India.
 
 - **Frontend (`apps/web`)**: Next.js 16 (App Router, React 19, React Compiler, Turbopack, Tailwind CSS v4, GSAP & ScrollTrigger).
-- **CMS (`apps/studio`)**: Sanity Studio v5 (Vite, `@sanity/icons`, styled-components).
+- **No CMS**: page content lives in `apps/web/src/data/*.ts`; blog posts are Markdown files in `apps/web/content/blog/`.
 - **Packages (`packages/`)**:
   - `@workspace/ui`: Shared UI primitives, design tokens, and styles.
-  - `@workspace/sanity`: Sanity client, typed GROQ queries, live preview, and image loaders.
   - `@workspace/env`: Zod-validated environment variables (`@t3-oss/env-nextjs`).
   - `@workspace/logger`: Structured context logger.
   - `typescript-config`: Centralized TypeScript configs.
@@ -25,24 +24,18 @@ All commands must be executed using **pnpm** (pnpm 10+):
 
 ```bash
 # Development
-pnpm dev              # Start both apps (Web on localhost:3000, Studio on localhost:3333)
-pnpm dev:web          # Next.js only (with Turbopack)
-pnpm dev:studio       # Sanity Studio only
+pnpm dev              # Start the web app on localhost:3000
+pnpm dev:web          # Same, filtered to the web app (Turbopack)
 
 # Build
 pnpm build            # Build all packages via Turborepo
 pnpm build:web        # Build Next.js web application
-pnpm build:studio     # Build Sanity Studio
 
 # Lint & Format (Biome / Ultracite — NOT ESLint / Prettier)
 pnpm lint             # Lint all workspaces
 pnpm format           # Auto-format all files
 pnpm format:check     # Check formatting without writing
 pnpm check-types      # TypeScript type checking across monorepo
-
-# Sanity Type Generation (Run from apps/studio after schema updates)
-pnpm type             # Extract schema & regenerate TypeScript types
-pnpm extract          # Schema extraction only
 ```
 
 ---
@@ -149,15 +142,15 @@ The home page is an editorial showcase of PKM Consultants' capabilities, organiz
 
 ## 6. Architecture & Code Conventions
 
-### 6.1 Data Flow: Sanity to Next.js
-- **Schemas**: Defined in `apps/studio/schemaTypes/`. Run `pnpm type` in `apps/studio` after changing any schema.
-- **Queries**: GROQ queries live in `packages/sanity/src/query.ts` using `defineQuery`.
-- **Fetching**: Use `sanityFetch` from `@workspace/sanity/live` for automatic live revalidation.
-- **Images**: Use `SanityImage` from `@/components/elements/sanity-image` for responsive CDN delivery and LQIP blur.
+### 6.1 Content
+- **Pages**: Copy and structured content live in `apps/web/src/data/` (`pkm-services.ts`, `pkm-portfolio.ts`, `pkm-content.ts`, `pkm-approach.ts`, `pkm-legal.ts`).
+- **Blog**: One Markdown file per post in `apps/web/content/blog/<slug>.md` with front matter (`title`, `description`, `date`, `author`, `image`, `imageAlt`, `featured`, `draft`). `apps/web/src/lib/blog.ts` (gray-matter + marked) reads them; `_template.md` shows the format. Files starting with `_` are ignored.
+- **Images**: Local files in `apps/web/public/images/`, rendered with `next/image`.
+- **SEO**: `pageMetadata()` in `apps/web/src/lib/page-metadata.ts` for every page; sitemap in `apps/web/src/app/sitemap.ts`.
 
 ### 6.2 Code Style & Guidelines
 - **File Naming**: Strict `kebab-case` for all files (`value-pillars.tsx`, `solutions-stack.tsx`, `buttonzoomin.tsx`).
 - **Formatting**: Biome (`pnpm format`). Double quotes, semicolons, trailing commas (ES5), 2-space indentation.
 - **No Console**: Use `@workspace/logger` instead of native `console.log`.
 - **Layouts**: Prefer CSS Grid over Flexbox for complex architectural layouts.
-- **Types**: Derive all UI data types directly from Sanity generated types in `packages/sanity/src/sanity.types.ts` via narrow helpers (`Extract`, `NonNullable`).
+- **Types**: Shared UI types live in `apps/web/src/types.ts`; data files export their own types.

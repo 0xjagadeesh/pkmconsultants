@@ -1,46 +1,43 @@
+import fs from "node:fs";
+import path from "node:path";
 import { test as base } from "@playwright/test";
-import { createClient } from "@sanity/client";
 
 interface SlugPages {
   pages: string[];
   blogs: string[];
 }
 
-const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
-const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+/** Code-defined routes (keep in step with src/app/sitemap.ts). */
+const PAGES = [
+  "/about",
+  "/how-we-work",
+  "/services",
+  "/services/hvac",
+  "/services/phe",
+  "/services/fps",
+  "/services/elv",
+  "/services/electrical",
+  "/projects",
+  "/contact",
+  "/privacy",
+  "/terms",
+];
 
-if (!projectId || !dataset) {
-  throw new Error(
-    "Missing NEXT_PUBLIC_SANITY_PROJECT_ID or NEXT_PUBLIC_SANITY_DATASET",
-  );
-}
-
-const sanityClient = createClient({
-  projectId,
-  dataset,
-  apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? "2024-01-01",
-  useCdn: true,
-});
-
-function sanitizeSlugs(slugs: string[]): string[] {
-  const cleaned = slugs
-    .filter((s) => typeof s === "string" && s.length > 0)
-    .map((s) => (s.endsWith("/") ? s.slice(0, -1) : s));
-
-  return [...new Set(cleaned)];
+/** One URL per published Markdown post in content/blog. */
+function blogSlugs(): string[] {
+  const dir = path.join(process.cwd(), "content", "blog");
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".md") && !file.startsWith("_"))
+    .filter((file) => !/^draft:\s*true\s*$/m.test(fs.readFileSync(path.join(dir, file), "utf8")))
+    .map((file) => `/blog/${file.replace(/\.md$/, "")}`);
 }
 
 export const test = base.extend<{ slugPages: SlugPages }>({
+  // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature
   slugPages: async ({}, use) => {
-    const result = await sanityClient.fetch<SlugPages>(`{
-      "pages": *[_type == "page" && defined(slug.current)].slug.current,
-      "blogs": *[_type == "blog" && defined(slug.current)].slug.current
-    }`);
-
-    await use({
-      pages: sanitizeSlugs(result.pages ?? []),
-      blogs: sanitizeSlugs(result.blogs ?? []),
-    });
+    await use({ pages: PAGES, blogs: blogSlugs() });
   },
 });
 

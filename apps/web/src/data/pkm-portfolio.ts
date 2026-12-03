@@ -1,7 +1,7 @@
 /**
  * PKM Consultants — services scope and project portfolio.
- * Static source for the Services and Projects pages until this content is
- * moved into Sanity. Company identifiers (PAN, GST) are intentionally not here.
+ * Source for the Services and Projects pages; edit here.
+ * Company identifiers (PAN, GST) are intentionally not here.
  */
 
 /** URL segment for /services/[slug] */

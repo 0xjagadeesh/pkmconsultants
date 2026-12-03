@@ -1,134 +1,98 @@
-import { Logger } from "@workspace/logger";
-import { client } from "@workspace/sanity/client";
-import { sanityFetch } from "@workspace/sanity/live";
-import { queryBlogPaths, queryBlogSlugPageData } from "@workspace/sanity/query";
+import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { LineButton } from "@/components/blocks/line-button";
+import {
+  ArticleContents,
+  MarkdownBody,
+} from "@/components/blocks/markdown-body";
 import { PageCta } from "@/components/blocks/page-cta";
 import { type HeroMeta, PageHero } from "@/components/blocks/page-hero";
 import { SectionLabel } from "@/components/blocks/section-label";
-import { RichText } from "@/components/elements/rich-text";
-import { SanityImage } from "@/components/elements/sanity-image";
-import { TableOfContent } from "@/components/elements/table-of-content";
 import { ArticleJsonLd } from "@/components/json-ld";
-import { getSEOMetadata } from "@/lib/seo";
+import { getAllPosts, getPost } from "@/lib/blog";
+import { pageMetadata } from "@/lib/page-metadata";
 
-const logger = new Logger("BlogSlug");
+type BlogSlugPageProps = { params: Promise<{ slug: string }> };
 
-async function fetchBlogSlugPageData(slug: string) {
-  return await sanityFetch({
-    query: queryBlogSlugPageData,
-    params: { slug },
-  });
+/** Every Markdown file becomes a static page at build time. */
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({ slug: post._id }));
 }
 
-async function fetchBlogPaths() {
-  try {
-    const slugs = await client.fetch(queryBlogPaths);
-
-    // If no slugs found, return empty array to prevent build errors
-    if (!Array.isArray(slugs) || slugs.length === 0) {
-      return [];
-    }
-
-    const paths: { slug: string }[] = [];
-    for (const slug of slugs) {
-      if (!slug) {
-        continue;
-      }
-      const [, , path] = slug.split("/");
-      if (path) {
-        paths.push({ slug: path });
-      }
-    }
-    return paths;
-  } catch (error) {
-    logger.error("Error fetching blog paths", error);
-    // Return empty array to allow build to continue
-    return [];
-  }
-}
+// Only files in content/blog exist; anything else is a 404.
+export const dynamicParams = false;
 
 export async function generateMetadata({
   params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+}: BlogSlugPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const slugString = `/blog/${slug}`;
-  const { data } = await fetchBlogSlugPageData(slugString);
-  return getSEOMetadata({
-    title: data?.title ?? data?.seoTitle,
-    description: data?.description ?? data?.seoDescription,
-    slug: slugString,
-    contentId: data?._id,
-    contentType: data?._type,
-    pageType: "article",
+  const post = getPost(slug);
+  if (!post) return {};
+  const base = pageMetadata({
+    title: post.title,
+    description: post.description ?? post.title,
+    path: post.slug,
+    image: post.image
+      ? { url: post.image.src, alt: post.image.alt }
+      : undefined,
   });
+  return {
+    ...base,
+    authors: [{ name: post.author }],
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      publishedTime: post.publishedAt ?? undefined,
+      modifiedTime: post.updatedAt,
+      authors: [post.author],
+    },
+  };
 }
 
-export async function generateStaticParams() {
-  const paths = await fetchBlogPaths();
-  return paths;
-}
+const DATE_FORMAT = new Intl.DateTimeFormat("en-IN", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
 
-// Allow dynamic params for paths not generated at build time
-export const dynamicParams = true;
-
-export default async function BlogSlugPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
   const { slug } = await params;
-  const slugString = `/blog/${slug}`;
-  const { data } = await fetchBlogSlugPageData(slugString);
-  if (!data) {
-    return notFound();
-  }
-  const { title, description, image, richText, publishedAt, authors } =
-    data ?? {};
-
-  const published = publishedAt
-    ? new Intl.DateTimeFormat("en-IN", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }).format(new Date(publishedAt))
-    : null;
+  const post = getPost(slug);
+  if (!post) notFound();
 
   const meta: HeroMeta[] = [
-    ...(published ? [{ label: "Published", value: published }] : []),
-    ...(authors?.name ? [{ label: "Author", value: authors.name }] : []),
-    ...(authors?.position ? [{ label: "Role", value: authors.position }] : []),
+    ...(post.publishedAt
+      ? [
+          {
+            label: "Published",
+            value: DATE_FORMAT.format(new Date(post.publishedAt)),
+          },
+        ]
+      : []),
+    { label: "Author", value: post.author },
   ];
 
   return (
     <>
-      <ArticleJsonLd article={data} />
+      <ArticleJsonLd post={post} />
       <PageHero
         eyebrow="Blog"
-        intro={description ?? undefined}
-        meta={meta.length > 0 ? meta : undefined}
-        title={title ?? "Article"}
+        intro={post.description ?? undefined}
+        meta={meta}
+        title={post.title}
       />
 
-      {image?.id ? (
+      {post.image ? (
         <div className="relative aspect-[16/9] w-full overflow-hidden border-[#121212]/15 border-b bg-[#f7fbff] sm:aspect-[21/9]">
-          <SanityImage
-            alt={
-              image.alt && image.alt !== "untitled"
-                ? image.alt
-                : (title ?? "Article image")
-            }
-            className="absolute inset-0 h-full w-full rounded-none object-cover"
-            height={900}
-            image={image}
-            loading="eager"
-            mode="cover"
+          <Image
+            alt={post.image.alt}
+            className="rounded-none object-cover"
+            fill
+            priority
             sizes="100vw"
-            width={2100}
+            src={post.image.src}
           />
         </div>
       ) : null}
@@ -139,7 +103,7 @@ export default async function BlogSlugPage({
             <div className="flex flex-col gap-8 px-6 pt-12 pb-2 sm:px-10 lg:sticky lg:top-24 lg:px-10 lg:py-16">
               <SectionLabel>In this article</SectionLabel>
               <div className="hidden lg:block">
-                <TableOfContent richText={richText ?? []} />
+                <ArticleContents headings={post.headings} />
               </div>
               <div className="hidden lg:block">
                 <LineButton href="/blog" label="All articles" />
@@ -147,7 +111,7 @@ export default async function BlogSlugPage({
             </div>
           </aside>
           <article className="max-w-[760px] px-6 pb-14 sm:px-10 lg:px-12 lg:py-16">
-            <RichText richText={richText} />
+            <MarkdownBody html={post.html} />
             <div className="mt-12 lg:hidden">
               <LineButton href="/blog" label="All articles" />
             </div>

@@ -1,143 +1,50 @@
-import { sanityFetch } from "@workspace/sanity/live";
-import {
-  queryBlogIndexPageBlogs,
-  queryBlogIndexPageBlogsCount,
-  queryBlogIndexPageData,
-} from "@workspace/sanity/query";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
-import { BlogHeader } from "@/components/blog-card";
 import { BlogPageContent } from "@/components/blog-page-content";
-import { PageBuilder } from "@/components/pagebuilder";
-import { getSEOMetadata } from "@/lib/seo";
+import { getAllPosts, toBlogCard } from "@/lib/blog";
+import { pageMetadata } from "@/lib/page-metadata";
 import {
   calculatePaginationMetadata,
   getBlogPaginationStartEnd,
-  handleErrors,
 } from "@/utils";
 
-async function fetchBlogIndexPageData() {
-  const res = await sanityFetch({ query: queryBlogIndexPageData });
-  return res.data;
-}
+const BLOG_TITLE = "Insights from our engineers";
+const BLOG_DESCRIPTION =
+  "Practical notes on HVAC, plumbing, electrical, fire protection and ELV design from the PKM Consultants engineering team in Chennai.";
 
-async function fetchBlogIndexPageBlogs(start: number, end: number) {
-  const res = await sanityFetch({
-    query: queryBlogIndexPageBlogs,
-    params: { start, end },
-  });
-  return res.data;
-}
-
-async function fetchBlogIndexPageBlogsCount() {
-  const res = await sanityFetch({
-    query: queryBlogIndexPageBlogsCount,
-  });
-  return res.data;
-}
-
-export async function generateMetadata() {
-  const { data: result } = await sanityFetch({
-    query: queryBlogIndexPageData,
-  });
-  return getSEOMetadata({
-    title: result?.title ?? result?.seoTitle,
-    description: result?.description ?? result?.seoDescription,
-    slug: "/blog",
-    contentId: result?._id,
-    contentType: result?._type,
-  });
-}
+export const metadata: Metadata = pageMetadata({
+  title: "MEPF Design Blog",
+  description: BLOG_DESCRIPTION,
+  path: "/blog",
+});
 
 type BlogPageProps = {
-  searchParams: Promise<{
-    page?: string;
-  }>;
+  searchParams: Promise<{ page?: string }>;
 };
 
 export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
   const { page } = await searchParams;
-  const currentPage = page ? Number(page) : 1;
+  const requested = Number(page);
+  const currentPage =
+    Number.isInteger(requested) && requested > 1 ? requested : 1;
 
-  // Fetch page data and total count in parallel
-  const [[indexPageData, errIndexPageData], [totalCount, errTotalCount]] =
-    await Promise.all([
-      handleErrors(fetchBlogIndexPageData()),
-      handleErrors(fetchBlogIndexPageBlogsCount()),
-    ]);
+  const posts = getAllPosts().map(toBlogCard);
 
-  if (errIndexPageData || !indexPageData) {
-    notFound();
-  }
+  // Featured posts sit above the grid on page 1 and are not paginated.
+  const featured = posts.filter((post) => post.featured);
+  const rest = posts.filter((post) => !post.featured);
 
-  if (errTotalCount || totalCount === null || totalCount === undefined) {
-    return (
-      <main className="container mx-auto my-16 px-4 md:px-6">
-        <BlogHeader
-          description={indexPageData.description}
-          title={indexPageData.title}
-        />
-        <div className="py-12 text-center">
-          <p className="text-muted-foreground">
-            Unable to load blog posts at the moment.
-          </p>
-        </div>
-        {indexPageData.pageBuilder && indexPageData.pageBuilder.length > 0 && (
-          <PageBuilder
-            id={indexPageData._id}
-            pageBuilder={indexPageData.pageBuilder}
-            type={indexPageData._type}
-          />
-        )}
-      </main>
-    );
-  }
-
-  const featuredBlogsCount = indexPageData.displayFeaturedBlogs
-    ? Number(indexPageData.featuredBlogsCount) || 0
-    : 0;
-
-  const paginationMetadata = calculatePaginationMetadata(
-    totalCount,
-    currentPage
-  );
-
+  const pagination = calculatePaginationMetadata(rest.length, currentPage);
   const { start, end } = getBlogPaginationStartEnd(currentPage);
-  const blogStart = currentPage === 1 ? 0 : start + featuredBlogsCount;
-  const blogEnd = end + featuredBlogsCount;
-
-  const [blogs, errBlogs] = await handleErrors(
-    fetchBlogIndexPageBlogs(blogStart, blogEnd)
-  );
-
-  if (errBlogs || !blogs) {
-    return (
-      <main className="container mx-auto my-16 px-4 md:px-6">
-        <BlogHeader
-          description={indexPageData.description}
-          title={indexPageData.title}
-        />
-        <div className="py-12 text-center">
-          <p className="text-muted-foreground">
-            No blog posts available at the moment.
-          </p>
-        </div>
-        {indexPageData.pageBuilder && indexPageData.pageBuilder.length > 0 && (
-          <PageBuilder
-            id={indexPageData._id}
-            pageBuilder={indexPageData.pageBuilder}
-            type={indexPageData._type}
-          />
-        )}
-      </main>
-    );
-  }
 
   return (
     <BlogPageContent
-      blogs={blogs}
-      indexPageData={indexPageData}
-      paginationMetadata={paginationMetadata}
+      allPosts={posts}
+      description={BLOG_DESCRIPTION}
+      featured={currentPage === 1 ? featured : []}
+      paginationMetadata={pagination}
+      posts={rest.slice(start, end)}
+      title={BLOG_TITLE}
     />
   );
 }

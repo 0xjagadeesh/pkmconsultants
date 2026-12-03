@@ -1,16 +1,12 @@
 import "@workspace/ui/globals.css";
 
-import { SanityLive } from "@workspace/sanity/live";
 import type { Metadata } from "next";
-import { draftMode } from "next/headers";
-import { VisualEditing } from "next-sanity/visual-editing";
 
 import { Footer } from "@/components/footer";
 import { CombinedJsonLd } from "@/components/json-ld";
 import { Navbar } from "@/components/navbar";
 import { NoImageDrag } from "@/components/no-image-drag";
 import { PageTransition } from "@/components/page-transition";
-import { PreviewBar } from "@/components/preview-bar";
 import { Providers } from "@/components/providers";
 import { DEFAULT_SHARE_IMAGE, SITE_NAME } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
@@ -52,7 +48,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -113,14 +109,7 @@ export default async function RootLayout({
           <Footer />
           <PageTransition />
           <NoImageDrag />
-          <SanityLive />
           <CombinedJsonLd includeOrganization includeWebsite />
-          {(await draftMode()).isEnabled && (
-            <>
-              <PreviewBar />
-              <VisualEditing />
-            </>
-          )}
         </Providers>
       </body>
     </html>

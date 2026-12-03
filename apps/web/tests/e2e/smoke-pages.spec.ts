@@ -17,7 +17,7 @@ test.describe("Smoke: static routes", { tag: "@smoke" }, () => {
 });
 
 test.describe("Smoke: dynamic slug pages", { tag: "@smoke" }, () => {
-  test("all CMS pages load without errors", async ({
+  test("all site pages and blog posts load without errors", async ({
     page,
     slugPages,
     baseURL,

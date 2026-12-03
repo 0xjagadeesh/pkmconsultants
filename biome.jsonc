@@ -88,9 +88,7 @@
         "**/.turbo/**",
         "**/.next/**",
         "**/node_modules/**",
-        "**/dist/**",
-        "**/.sanity/**",
-        "**/sanity.blueprint.ts"
+        "**/dist/**"
       ],
       "linter": {
         "enabled": false

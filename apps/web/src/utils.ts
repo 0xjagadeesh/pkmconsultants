@@ -1,5 +1,4 @@
 import { env } from "@workspace/env/client";
-import type { PortableTextBlock } from "next-sanity";
 import slugify from "slugify";
 
 export const getBaseUrl = () => {
@@ -61,13 +60,6 @@ export function convertToSlug(
     lower: true,
     remove: /[^a-zA-Z0-9 ]/g,
   });
-}
-
-export function parseChildrenToSlug(children: PortableTextBlock["children"]) {
-  if (!children) {
-    return "";
-  }
-  return convertToSlug(children.map((child) => child.text).join(""));
 }
 
 const BLOG_ITEMS_PER_PAGE = 10;

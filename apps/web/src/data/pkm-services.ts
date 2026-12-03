@@ -1,7 +1,7 @@
 /**
  * Detail-page copy for /services/[slug]. One entry per discipline in
  * SCOPE_OF_SERVICES (pkm-portfolio.ts), which still owns the name,
- * short title, benefit line and deliverables. Move to Sanity when the schema exists.
+ * short title, benefit line and deliverables.
  */
 import type { FaqItem } from "@/components/blocks/faq-block";
 import type { PostItItem } from "@/components/blocks/post-it-grid";
@@ -48,7 +48,10 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     ],
     heroIntro:
       "Air conditioning, ventilation and smoke control designed from real heat loads and coordinated with every other service.",
-    heroImage: { src: "/images/hvac.webp", alt: "HVAC ductwork and equipment" },
+    heroImage: {
+      src: "/images/building-glass-corner.jpg",
+      alt: "Modern office building served by HVAC",
+    },
     reveal: {
       image: {
         src: "/images/sustainability.jpg",
@@ -146,13 +149,13 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "Water supply, drainage, sewerage and rainwater harvesting, coordinated with slabs, shafts and every other service.",
     heroImage: {
-      src: "/images/plumbing.webp",
-      alt: "Plumbing pipework installation",
+      src: "/images/building-white-concrete.jpg",
+      alt: "Residential tower with plumbing for every floor",
     },
     reveal: {
       image: {
-        src: "/images/coor-section-2-pkm.gif",
-        alt: "Coordinated MEPF model showing plumbing routes",
+        src: "/images/building-teal-towers.jpg",
+        alt: "Twin residential towers",
       },
       headingLines: [
         "Water in, drainage out,",
@@ -238,8 +241,8 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "Hydrant, wet riser and sprinkler systems, with pump and tank calculations that hold up to review.",
     heroImage: {
-      src: "/images/fps.webp",
-      alt: "Fire sprinkler and hydrant pipework",
+      src: "/images/building-high-rise.jpg",
+      alt: "High-rise towers protected by fire systems",
     },
     reveal: {
       image: {

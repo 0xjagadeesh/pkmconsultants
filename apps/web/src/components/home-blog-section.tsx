@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+
 import { ButtonZoomIn } from "@/components/buttonzoomin";
-import { SanityImage } from "@/components/elements/sanity-image";
 import type { Blog } from "@/types";
 
 type HomeBlogSectionProps = {
@@ -39,15 +40,13 @@ export function HomeBlogCard({ blog }: { blog: Blog }) {
   return (
     <article className="group relative flex min-w-0 flex-col border-[#121212]/15 border-r border-b bg-[#f7fbff]">
       <div className="relative aspect-[16/10] w-full overflow-hidden border-[#121212]/15 border-b">
-        {image?.id ? (
-          <SanityImage
-            alt={image.alt && image.alt !== "untitled" ? image.alt : heading}
+        {image ? (
+          <Image
+            alt={image.alt}
             className="absolute inset-0 h-full w-full rounded-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            height={500}
-            image={image}
-            mode="cover"
+            fill
             sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            width={800}
+            src={image.src}
           />
         ) : (
           <ImagePlaceholder />
@@ -92,8 +91,8 @@ export function HomeBlogCard({ blog }: { blog: Blog }) {
 }
 
 /**
- * Latest posts from Sanity. Renders nothing when there are no posts, so the
- * home page layout is unaffected by an empty dataset.
+ * Latest Markdown posts (content/blog). Renders nothing when there are no posts, so the
+ * home page layout is unaffected when no posts exist.
  *
  * Columns: 1 (mobile) → 2 (md) → 3 (lg) → 4 (xl, only with 4+ posts).
  */
