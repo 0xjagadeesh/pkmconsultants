@@ -5,17 +5,13 @@
  * whenever the text changes.
  */
 import type { LegalSection } from "@/components/blocks/legal-content";
+import { PKM_CONTACT } from "@/data/pkm-contact";
 
 export const LEGAL_UPDATED = "28 November 2026";
 
 export const LEGAL_CONTACT = {
-  email: "info@pkmconsultants.in",
-  address: [
-    "Plot No. 34, Rayal Castle Phase 1",
-    "Kolapancheri, Poonamallee Taluk",
-    "Tiruvallur District, Chennai 600 072",
-    "Tamil Nadu, India",
-  ],
+  email: PKM_CONTACT.email.label,
+  address: [...PKM_CONTACT.addressLines, "Tamil Nadu, India"],
 };
 
 export const PRIVACY_SECTIONS: LegalSection[] = [
@@ -86,7 +82,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       },
       {
         type: "p",
-        text: "You can withdraw your consent at any time by writing to info@pkmconsultants.in. Withdrawal does not affect processing already carried out, or data we must keep by law.",
+        text: "You can withdraw your consent at any time by writing to pkm.pheconsultants@gmail.com. Withdrawal does not affect processing already carried out, or data we must keep by law.",
       },
     ],
   },
@@ -167,7 +163,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
       },
       {
         type: "p",
-        text: "To use any of these rights, email info@pkmconsultants.in. We may need to confirm your identity before acting on a request.",
+        text: "To use any of these rights, email pkm.pheconsultants@gmail.com. We may need to confirm your identity before acting on a request.",
       },
     ],
   },
@@ -177,7 +173,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     blocks: [
       {
         type: "p",
-        text: 'If you have a concern about how we handle your personal data, write to our Grievance Officer at info@pkmconsultants.in with the subject "Privacy grievance". We will acknowledge it and respond within the time required by law.',
+        text: 'If you have a concern about how we handle your personal data, write to our Grievance Officer at pkm.pheconsultants@gmail.com with the subject "Privacy grievance". We will acknowledge it and respond within the time required by law.',
       },
       {
         type: "p",

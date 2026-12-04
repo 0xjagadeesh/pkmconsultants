@@ -13,6 +13,7 @@ import {
 } from "react";
 
 import { PkmMark } from "@/components/pkm-mark";
+import { PKM_CONTACT } from "@/data/pkm-contact";
 import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
 
 /* Enerblock-style menu button + side panel (enerblock.net header). */
@@ -43,7 +44,7 @@ const SECONDARY: NavLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
-const EMAIL = "info@pkmconsultants.in";
+const EMAIL = PKM_CONTACT.email.label;
 
 /* Enerblock motion: --menu-handle and --link-handle */
 const EASE = "ease-[cubic-bezier(0.53,0,0,1)]";

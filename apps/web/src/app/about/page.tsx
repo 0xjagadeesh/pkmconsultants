@@ -11,6 +11,7 @@ import { PageHero } from "@/components/blocks/page-hero";
 import { ServiceNavList } from "@/components/blocks/service-nav-list";
 import { StatsStrip } from "@/components/blocks/stats-strip";
 import { JsonLdScript } from "@/components/json-ld";
+import { PKM_COMPANY, PKM_CONTACT } from "@/data/pkm-contact";
 import { ALL_PROJECTS, SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
 import { getBaseUrl } from "@/utils";
 
@@ -95,15 +96,16 @@ const ABOUT_JSON_LD: WithContext<AboutPageSchema> = {
     description: PAGE_DESCRIPTION,
     url: getBaseUrl(),
     image: OG_IMAGE,
-    email: "info@pkmconsultants.in",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Plot No. 34, Rayal Castle Phase 1, Kolapancheri",
-      addressLocality: "Chennai",
-      addressRegion: "Tamil Nadu",
-      postalCode: "600072",
-      addressCountry: "IN",
+    email: PKM_CONTACT.email.label,
+    telephone: PKM_CONTACT.phone.e164,
+    foundingDate: String(PKM_COMPANY.foundingYear),
+    founder: {
+      "@type": "Person",
+      name: PKM_COMPANY.founder.name,
+      jobTitle: PKM_COMPANY.founder.role,
+      sameAs: [PKM_COMPANY.founder.linkedin],
     },
+    address: { "@type": "PostalAddress", ...PKM_CONTACT.address },
     areaServed: { "@type": "Country", name: "India" },
     knowsAbout: SCOPE_OF_SERVICES.map((service) => service.discipline),
   } satisfies ProfessionalService,
@@ -131,6 +133,7 @@ export default function AboutPage() {
       {/* 2. Who we are */}
       <IntroBlock
         body={[
+          `Founded in ${PKM_COMPANY.foundingYear} by ${PKM_COMPANY.founder.name}, who brings ${PKM_COMPANY.founder.experienceYears}+ years of plumbing and fire protection design experience.`,
           "Commercial, industrial, residential, institutional and metro projects across India, from concept design to approval drawings and site support.",
         ]}
         label="Who we are"

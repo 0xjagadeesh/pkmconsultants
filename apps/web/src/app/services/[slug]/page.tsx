@@ -10,6 +10,7 @@ import { PostItGrid } from "@/components/blocks/post-it-grid";
 import { ServiceNavList } from "@/components/blocks/service-nav-list";
 import { JsonLdScript } from "@/components/json-ld";
 import { ScrollRevealSplit } from "@/components/scroll-reveal-split";
+import { PKM_CONTACT } from "@/data/pkm-contact";
 import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
 import { SERVICE_DETAILS } from "@/data/pkm-services";
 import { getBaseUrl } from "@/utils";
@@ -106,13 +107,8 @@ export default async function ServiceDetailPage({ params }: Props) {
       "@type": "ProfessionalService",
       name: "PKM Consultants",
       url: baseUrl,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Chennai",
-        addressRegion: "Tamil Nadu",
-        postalCode: "600072",
-        addressCountry: "IN",
-      },
+      telephone: PKM_CONTACT.phone.e164,
+      address: { "@type": "PostalAddress", ...PKM_CONTACT.address },
     },
     hasOfferCatalog: {
       "@type": "OfferCatalog",

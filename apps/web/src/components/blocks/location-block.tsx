@@ -1,5 +1,6 @@
 import { LineButton } from "@/components/blocks/line-button";
 import { SectionLabel } from "@/components/blocks/section-label";
+import { PKM_CONTACT } from "@/data/pkm-contact";
 
 export type Office = {
   name: string;
@@ -16,18 +17,10 @@ export const PKM_OFFICES: Office[] = [
     name: "Design office",
     description:
       "MEPF design, technical coordination and project delivery for commercial, industrial and high-rise buildings across India.",
-    addressLines: [
-      "Plot No. 34, Rayal Castle Phase 1",
-      "Kolapancheri, Poonamallee Taluk",
-      "Tiruvallur District, Chennai 600 072",
-    ],
-    phone: { label: "+91 98765 43210", href: "tel:+919876543210" },
-    email: {
-      label: "info@pkmconsultants.in",
-      href: "mailto:info@pkmconsultants.in",
-    },
-    mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=Kolapancheri%2C+Poonamallee%2C+Chennai+600072",
+    addressLines: PKM_CONTACT.addressLines,
+    phone: { label: PKM_CONTACT.phone.label, href: PKM_CONTACT.phone.href },
+    email: PKM_CONTACT.email,
+    mapUrl: PKM_CONTACT.mapUrl,
   },
 ];
 

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
+import { PKM_CONTACT } from "@/data/pkm-contact";
+
 /* ─────────────────────────────────────────────
    FONT STACK & CONSTANTS
 ───────────────────────────────────────────── */
@@ -86,12 +88,9 @@ const FOOTER_BLOCKS: FooterBlock[] = [
     label: "Sec. 03",
     columns: [
       [
-        {
-          label: "info@pkmconsultants.in",
-          href: "mailto:info@pkmconsultants.in",
-        },
-        { label: "+91 98765 43210", href: "tel:+919876543210" },
-        { label: "LinkedIn", href: "https://linkedin.com", external: true },
+        PKM_CONTACT.email,
+        { label: PKM_CONTACT.phone.label, href: PKM_CONTACT.phone.href },
+        { label: "LinkedIn", href: PKM_CONTACT.linkedin, external: true },
       ],
     ],
     note: "Chennai, Tamil Nadu, India",

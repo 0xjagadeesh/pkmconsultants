@@ -8,22 +8,18 @@ import type {
   WithContext,
 } from "schema-dts";
 
+import { PKM_COMPANY, PKM_CONTACT } from "@/data/pkm-contact";
 import type { BlogPost } from "@/lib/blog";
 import { getBaseUrl } from "@/utils";
 
 /** Site owner details used in structured data (matches footer / contact). */
 const PKM_ORGANIZATION = {
-  name: "PKM Consultants",
+  name: PKM_COMPANY.name,
   description:
     "PKM Consultants – MEPF design and engineering consultancy based in Chennai, India.",
-  email: "info@pkmconsultants.in",
-  address: {
-    streetAddress: "Plot No. 34, Rayal Castle Phase 1, Kolapancheri",
-    addressLocality: "Chennai",
-    addressRegion: "Tamil Nadu",
-    postalCode: "600072",
-    addressCountry: "IN",
-  },
+  email: PKM_CONTACT.email.label,
+  telephone: PKM_CONTACT.phone.e164,
+  address: PKM_CONTACT.address,
 };
 
 // Utility function to safely render JSON-LD
@@ -84,6 +80,15 @@ export function OrganizationJsonLd() {
     description: PKM_ORGANIZATION.description,
     url: baseUrl,
     email: PKM_ORGANIZATION.email,
+    telephone: PKM_ORGANIZATION.telephone,
+    foundingDate: String(PKM_COMPANY.foundingYear),
+    founder: {
+      "@type": "Person",
+      name: PKM_COMPANY.founder.name,
+      jobTitle: PKM_COMPANY.founder.role,
+      sameAs: [PKM_COMPANY.founder.linkedin],
+    } as Person,
+    sameAs: [PKM_CONTACT.linkedin],
     address: {
       "@type": "PostalAddress",
       ...PKM_ORGANIZATION.address,
@@ -91,6 +96,7 @@ export function OrganizationJsonLd() {
     contactPoint: {
       "@type": "ContactPoint",
       email: PKM_ORGANIZATION.email,
+      telephone: PKM_ORGANIZATION.telephone,
       contactType: "customer service",
       areaServed: "IN",
     } as ContactPoint,
