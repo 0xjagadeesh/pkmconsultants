@@ -172,7 +172,7 @@ export function ButtonZoomIn({
     }, el);
 
     return () => ctx.revert();
-  }, [hoverBg, hoverTextColor, hoverBorderColor, hoverArrow2Bg]);
+  }, [hoverBg, hoverTextColor, hoverBorderColor]);
 
   const content = (
     <>

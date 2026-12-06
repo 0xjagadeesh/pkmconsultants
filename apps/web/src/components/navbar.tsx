@@ -226,6 +226,106 @@ function parseRgba(value: string): [number, number, number, number] | null {
   return [r, g, b, a];
 }
 
+/** Logo width at the top of the page: 200px phones, 300px tablets, 300→400px desktop. */
+const getBigSize = (width: number) => {
+  if (width < 768) return 200; // Mobile starts at 200px
+  if (width < 1024) return 300; // Tablet starts at 300px
+  if (width < 1440) {
+    // Desktop scales from 300px to 400px
+    return Math.round(300 + (400 - 300) * ((width - 1024) / (1440 - 1024)));
+  }
+  return LOGO_BIG;
+};
+const getSmallSize = (width: number) => (width < 1024 ? 80 : LOGO_SMALL);
+const lerp = (a: number, b: number, t: number) =>
+  a + (b - a) * Math.min(Math.max(t, 0), 1);
+
+/**
+ * Logo width for this scroll position, and whether the bar may hide yet.
+ * Home: the logo shrinks from big to small over the first part of the hero.
+ */
+function getLogoState(isHome: boolean, scrollY: number, width: number) {
+  if (!isHome) {
+    return { size: getSmallSize(width), canHide: scrollY > HIDE_AFTER };
+  }
+  const shrinkEnd = width < 1024 ? 0.3 : SHRINK_END;
+  const progress = Math.min(
+    Math.max(scrollY / (window.innerHeight * shrinkEnd), 0),
+    1
+  );
+  return {
+    size: lerp(getBigSize(width), getSmallSize(width), progress),
+    canHide: progress >= 1,
+  };
+}
+
+const NAV_TWEENS = {
+  hide: { y: -150, duration: 0.35, ease: "power2.in" },
+  show: { y: 0, duration: 0.45, ease: "power3.out" },
+  settle: { y: 0, duration: 0.3, ease: "power2.out" },
+} as const;
+
+/** Which way the bar should move for this scroll step, if at all. */
+function getNavMove(
+  canHide: boolean,
+  hidden: boolean,
+  scrollY: number,
+  lastScrollY: number
+): keyof typeof NAV_TWEENS | null {
+  if (!canHide) return hidden ? "settle" : null;
+  if (!hidden && scrollY > lastScrollY + 6) return "hide";
+  if (hidden && scrollY < lastScrollY - 2) return "show";
+  return null;
+}
+
+/** Tone set on an element with data-nav-tone, if any. */
+function getExplicitTone(node: Element): NavTone | null {
+  const explicit = (node as HTMLElement).dataset?.navTone;
+  if (explicit === "dark" || explicit === "light" || explicit === "brand") {
+    return explicit;
+  }
+  return null;
+}
+
+/** Tone of an element's own background, if it is opaque enough to count. */
+function getSurfaceTone(node: Element): NavTone | null {
+  const rgba = parseRgba(getComputedStyle(node).backgroundColor);
+  if (!rgba || rgba[3] < 0.5) return null;
+  const [r, g, b] = rgba;
+  if (luminance(r, g, b) >= 0.5) return "light";
+  return isBlueSurface(r, g, b) ? "brand" : "dark";
+}
+
+/** Tone of one element: data-nav-tone, then photo brightness, then background. */
+function getNodeTone(
+  node: Element,
+  toneOfImage: (img: HTMLImageElement) => NavTone
+): NavTone | null {
+  const explicit = getExplicitTone(node);
+  if (explicit) return explicit;
+  if (node instanceof HTMLImageElement) return toneOfImage(node);
+  return getSurfaceTone(node);
+}
+
+/** Average brightness of a loaded photo, drawn into a tiny canvas. */
+function getImageBrightnessTone(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement
+): NavTone {
+  try {
+    ctx.drawImage(img, 0, 0, 8, 8);
+    const { data } = ctx.getImageData(0, 0, 8, 8);
+    let total = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      total += luminance(data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0);
+    }
+    return total / (data.length / 4) < 0.55 ? "dark" : "light";
+  } catch {
+    // Cross-origin image without CORS headers: assume a photo, i.e. dark
+    return "dark";
+  }
+}
+
 export function Navbar() {
   const pathname = usePathname();
   const navRef = useRef<HTMLElement>(null);
@@ -256,19 +356,6 @@ export function Navbar() {
     const svg = svgRef.current;
     if (!nav) return;
 
-    const getBigSize = (width: number) => {
-      if (width < 768) return 200; // Mobile starts at 200px
-      if (width < 1024) return 300; // Tablet starts at 300px
-      if (width < 1440) {
-        // Desktop scales from 300px to 400px
-        return Math.round(300 + (400 - 300) * ((width - 1024) / (1440 - 1024)));
-      }
-      return LOGO_BIG;
-    };
-    const getSmallSize = (width: number) => (width < 1024 ? 80 : LOGO_SMALL);
-    const lerp = (a: number, b: number, t: number) =>
-      a + (b - a) * Math.min(Math.max(t, 0), 1);
-
     gsap.set(nav, { y: 0 });
     let lastScrollY = window.scrollY;
     let ticking = false;
@@ -277,52 +364,17 @@ export function Navbar() {
     function update() {
       if (!nav) return;
       const scrollY = window.scrollY;
-      const width = window.innerWidth;
+      const { size, canHide } = getLogoState(
+        isHome,
+        scrollY,
+        window.innerWidth
+      );
+      if (svg) svg.style.width = `${size}px`;
 
-      // Home: logo shrinks from big to small over the first part of the hero
-      let canHide = scrollY > HIDE_AFTER;
-      if (isHome) {
-        const shrinkEnd = width < 1024 ? 0.3 : SHRINK_END;
-        const progress = Math.min(
-          Math.max(scrollY / (window.innerHeight * shrinkEnd), 0),
-          1
-        );
-        if (svg) {
-          svg.style.width = `${lerp(getBigSize(width), getSmallSize(width), progress)}px`;
-        }
-        canHide = progress >= 1;
-      } else if (svg) {
-        svg.style.width = `${getSmallSize(width)}px`;
-      }
-
-      if (canHide) {
-        const down = scrollY > lastScrollY + 6;
-        const up = scrollY < lastScrollY - 2;
-        if (down && !hidden) {
-          gsap.to(nav, {
-            y: -150,
-            duration: 0.35,
-            ease: "power2.in",
-            overwrite: true,
-          });
-          hidden = true;
-        } else if (up && hidden) {
-          gsap.to(nav, {
-            y: 0,
-            duration: 0.45,
-            ease: "power3.out",
-            overwrite: true,
-          });
-          hidden = false;
-        }
-      } else if (hidden) {
-        gsap.to(nav, {
-          y: 0,
-          duration: 0.3,
-          ease: "power2.out",
-          overwrite: true,
-        });
-        hidden = false;
+      const move = getNavMove(canHide, hidden, scrollY, lastScrollY);
+      if (move) {
+        gsap.to(nav, { ...NAV_TWEENS[move], overwrite: true });
+        hidden = move === "hide";
       }
 
       lastScrollY = scrollY;
@@ -364,18 +416,7 @@ export function Navbar() {
       const cached = imageTone.get(key);
       if (cached) return cached;
       if (!(img.complete && img.naturalWidth && ctx)) return "dark";
-      let result: NavTone = "dark";
-      try {
-        ctx.drawImage(img, 0, 0, 8, 8);
-        const { data } = ctx.getImageData(0, 0, 8, 8);
-        let total = 0;
-        for (let i = 0; i < data.length; i += 4) {
-          total += luminance(data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0);
-        }
-        result = total / (data.length / 4) < 0.55 ? "dark" : "light";
-      } catch {
-        // Cross-origin image without CORS headers: assume a photo, i.e. dark
-      }
+      const result = getImageBrightnessTone(ctx, img);
       imageTone.set(key, result);
       return result;
     };
@@ -387,21 +428,8 @@ export function Navbar() {
         .find((el) => !nav.contains(el));
       let node: Element | null = top ?? null;
       while (node && node !== document.documentElement) {
-        const explicit = (node as HTMLElement).dataset?.navTone;
-        if (
-          explicit === "dark" ||
-          explicit === "light" ||
-          explicit === "brand"
-        ) {
-          return explicit;
-        }
-        if (node instanceof HTMLImageElement) return toneOfImage(node);
-        const rgba = parseRgba(getComputedStyle(node).backgroundColor);
-        if (rgba && rgba[3] >= 0.5) {
-          const [r, g, b] = rgba;
-          if (luminance(r, g, b) >= 0.5) return "light";
-          return isBlueSurface(r, g, b) ? "brand" : "dark";
-        }
+        const nodeTone = getNodeTone(node, toneOfImage);
+        if (nodeTone) return nodeTone;
         node = node.parentElement;
       }
       return "light";

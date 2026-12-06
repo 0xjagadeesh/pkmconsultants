@@ -47,6 +47,51 @@ export interface ImageClipRevealProps {
   sizes?: string;
 }
 
+type Markers = {
+  vLine: HTMLDivElement | null;
+  hLine: HTMLDivElement | null;
+  dot: HTMLDivElement | null;
+  xLbl: HTMLDivElement | null;
+  yLbl: HTMLDivElement | null;
+};
+
+/** Moves the tracking lines, corner dot and X/Y labels to the reveal edge. */
+function placeMarkers(
+  { vLine, hLine, dot, xLbl, yLbl }: Markers,
+  edgeX: number,
+  edgeY: number,
+  valX: number,
+  valY: number,
+  vis: string
+) {
+  // Tracking lines
+  if (vLine) vLine.style.transform = `translateX(${edgeX}px)`;
+  if (hLine) hLine.style.transform = `translateY(${edgeY}px)`;
+
+  // Corner dot (solid black square centered on intersection)
+  if (dot) {
+    dot.style.left = `${edgeX - 4}px`;
+    dot.style.top = `${edgeY - 4}px`;
+    dot.style.opacity = vis;
+  }
+
+  // X Label: Top-right relative to intersection
+  if (xLbl) {
+    xLbl.style.left = `${edgeX + 10}px`;
+    xLbl.style.top = `${edgeY - 20}px`;
+    xLbl.textContent = `X: ${valX}`;
+    xLbl.style.opacity = vis;
+  }
+
+  // Y Label: Bottom-left relative to intersection
+  if (yLbl) {
+    yLbl.style.left = `${edgeX - 85}px`; // Shifted left so right side aligns with vertical line
+    yLbl.style.top = `${edgeY + 8}px`; // Positioned cleanly below horizontal line
+    yLbl.textContent = `Y: ${valY}`;
+    yLbl.style.opacity = vis;
+  }
+}
+
 export function ImageClipReveal({
   src,
   alt,
@@ -125,41 +170,17 @@ export function ImageClipReveal({
           const edgeY = rect.top - wrRect.top + rect.height * p;
 
           // Max value is 90% of container size unless explicitly provided
-          const limitX =
-            maxX !== undefined ? maxX : Math.round(wrRect.width * 0.9);
-          const limitY =
-            maxY !== undefined ? maxY : Math.round(wrRect.height * 0.9);
+          const limitX = maxX ?? Math.round(wrRect.width * 0.9);
+          const limitY = maxY ?? Math.round(wrRect.height * 0.9);
 
-          const valX = Math.round(p * limitX);
-          const valY = Math.round(p * limitY);
-          const vis = p > 0.02 ? "1" : "0";
-
-          // Tracking lines
-          if (vLine) vLine.style.transform = `translateX(${edgeX}px)`;
-          if (hLine) hLine.style.transform = `translateY(${edgeY}px)`;
-
-          // Corner dot (solid black square centered on intersection)
-          if (dot) {
-            dot.style.left = `${edgeX - 4}px`;
-            dot.style.top = `${edgeY - 4}px`;
-            dot.style.opacity = vis;
-          }
-
-          // X Label: Top-right relative to intersection
-          if (xLbl) {
-            xLbl.style.left = `${edgeX + 10}px`;
-            xLbl.style.top = `${edgeY - 20}px`;
-            xLbl.textContent = `X: ${valX}`;
-            xLbl.style.opacity = vis;
-          }
-
-          // 2. Y Label Alignment: Bottom-left relative to intersection
-          if (yLbl) {
-            yLbl.style.left = `${edgeX - 85}px`; // Shifted left so right side aligns with vertical line
-            yLbl.style.top = `${edgeY + 8}px`; // Positioned cleanly below horizontal line
-            yLbl.textContent = `Y: ${valY}`;
-            yLbl.style.opacity = vis;
-          }
+          placeMarkers(
+            { vLine, hLine, dot, xLbl, yLbl },
+            edgeX,
+            edgeY,
+            Math.round(p * limitX),
+            Math.round(p * limitY),
+            p > 0.02 ? "1" : "0"
+          );
 
           // Inner Image Zoom
           if (imgEl && zoomFrom !== 1) {

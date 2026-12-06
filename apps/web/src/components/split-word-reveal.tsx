@@ -90,8 +90,7 @@ export function SplitWordReveal({
   const words = text.split(" ");
 
   return (
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Tag ref={ref as any} className={className} style={style} aria-label={text}>
+    <Tag ref={ref} className={className} style={style} aria-label={text}>
       <span aria-hidden="true">
         {words.map((word, i) => (
           <span key={i}>

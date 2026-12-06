@@ -53,6 +53,41 @@ function useLocalBlogSearch(allPosts: Blog[]) {
   return { searchQuery, setSearchQuery, debouncedQuery, hasQuery, results };
 }
 
+/** Search input with a clear (×) button once something is typed. */
+function BlogSearchField({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="relative w-full md:max-w-[420px]">
+      <label className="sr-only" htmlFor="blog-search">
+        Search articles
+      </label>
+      <input
+        className="w-full border-[#121212]/25 border-b bg-transparent py-3 pr-10 text-[#121212] text-[1.05rem] outline-none transition-colors placeholder:text-[#121212]/40 focus:border-[#261CC1]"
+        id="blog-search"
+        onChange={(event) => onChange(event.target.value)}
+        placeholder="Search articles"
+        type="search"
+        value={value}
+      />
+      {value ? (
+        <button
+          aria-label="Clear search"
+          className="absolute top-1/2 right-0 inline-flex size-11 -translate-y-1/2 items-center justify-center text-[#121212]/60 hover:text-[#261CC1]"
+          onClick={() => onChange("")}
+          type="button"
+        >
+          ×
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 export function BlogPageContent({
   title,
   description,
@@ -73,29 +108,7 @@ export function BlogPageContent({
         <div className="flex flex-col gap-6 px-6 pt-10 pb-8 sm:px-10 md:flex-row md:items-end md:justify-between lg:px-12">
           <SectionLabel>{hasQuery ? "Search" : "Latest articles"}</SectionLabel>
           {allPosts.length > 0 ? (
-            <div className="relative w-full md:max-w-[420px]">
-              <label className="sr-only" htmlFor="blog-search">
-                Search articles
-              </label>
-              <input
-                className="w-full border-[#121212]/25 border-b bg-transparent py-3 pr-10 text-[#121212] text-[1.05rem] outline-none transition-colors placeholder:text-[#121212]/40 focus:border-[#261CC1]"
-                id="blog-search"
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search articles"
-                type="search"
-                value={searchQuery}
-              />
-              {searchQuery ? (
-                <button
-                  aria-label="Clear search"
-                  className="absolute top-1/2 right-0 inline-flex size-11 -translate-y-1/2 items-center justify-center text-[#121212]/60 hover:text-[#261CC1]"
-                  onClick={() => setSearchQuery("")}
-                  type="button"
-                >
-                  ×
-                </button>
-              ) : null}
-            </div>
+            <BlogSearchField onChange={setSearchQuery} value={searchQuery} />
           ) : null}
         </div>
 

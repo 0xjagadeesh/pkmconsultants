@@ -17,6 +17,7 @@ gsap.registerPlugin(ScrollTrigger);
 function AnimatedLabel({ text }: { text: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: re-run when the text (and so its .ch spans) changes
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;

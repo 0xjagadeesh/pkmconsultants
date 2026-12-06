@@ -10,6 +10,53 @@ export interface CursorTrackerProps {
   dotSize?: "default" | "small";
 }
 
+type Point = { x: number; y: number };
+
+/**
+ * AutoCAD-style selection window: blue and solid when dragged left to right,
+ * green and dashed when dragged right to left.
+ */
+function getSelectionBox(start: Point, current: Point, isDark: boolean) {
+  const leftToRight = current.x >= start.x;
+  const colors = leftToRight
+    ? {
+        borderColor: isDark ? "#38bdf8" : "#0055ff",
+        backgroundColor: isDark
+          ? "rgba(56, 189, 248, 0.2)"
+          : "rgba(0, 85, 255, 0.12)",
+      }
+    : {
+        borderColor: isDark ? "#4ade80" : "#00b050",
+        backgroundColor: isDark
+          ? "rgba(74, 222, 128, 0.2)"
+          : "rgba(0, 176, 80, 0.12)",
+      };
+  return {
+    leftToRight,
+    style: {
+      left: Math.min(start.x, current.x),
+      top: Math.min(start.y, current.y),
+      width: Math.abs(start.x - current.x),
+      height: Math.abs(start.y - current.y),
+      ...colors,
+    },
+  };
+}
+
+/** Size and colour classes for the intersection dot. */
+function getDotClassName(isSmallDot: boolean, isDark: boolean) {
+  if (isSmallDot) {
+    return `w-2 h-2 -ml-1 -mt-1 ${
+      isDark ? "bg-white " : "bg-blue-600 ring-1 ring-white shadow-sm"
+    }`;
+  }
+  return `w-4 h-4 -ml-[8px] -mt-[8px] ${
+    isDark
+      ? "bg-white border-2 shadow-md shadow-sky-500/30"
+      : "bg-white border-2 border-black/40"
+  }`;
+}
+
 export function CursorTracker({
   theme = "light",
   variant = "default",
@@ -119,14 +166,13 @@ export function CursorTracker({
     };
   }, [isDragEnabled, dragStart]);
 
-  // Determine selection box styling properties
-  const isDragging =
-    isDragEnabled && dragStart !== null && dragCurrent !== null;
-  const leftToRight = isDragging ? dragCurrent.x >= dragStart.x : true;
-  const rectLeft = isDragging ? Math.min(dragStart.x, dragCurrent.x) : 0;
-  const rectTop = isDragging ? Math.min(dragStart.y, dragCurrent.y) : 0;
-  const rectWidth = isDragging ? Math.abs(dragStart.x - dragCurrent.x) : 0;
-  const rectHeight = isDragging ? Math.abs(dragStart.y - dragCurrent.y) : 0;
+  // Selection box, only while a drag is in progress
+  const selection =
+    isDragEnabled && dragStart !== null && dragCurrent !== null
+      ? getSelectionBox(dragStart, dragCurrent, isDark)
+      : null;
+  const lineTone = isDark ? "bg-white/30" : "bg-black/10";
+  const labelTone = isDark ? "text-white/80" : "text-black/40";
 
   return (
     <div
@@ -156,73 +202,41 @@ export function CursorTracker({
       {/* Vertical tracking line (follows X) */}
       <div
         ref={xLineRef}
-        className={`absolute top-0 bottom-0 w-px ${
-          isDark ? "bg-white/30" : "bg-black/10"
-        } pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10`}
+        className={`absolute top-0 bottom-0 w-px ${lineTone} pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10`}
         style={{ left: 0 }}
       />
 
       {/* Horizontal tracking line (follows Y) */}
       <div
         ref={yLineRef}
-        className={`absolute left-0 right-0 h-px ${
-          isDark ? "bg-white/30" : "bg-black/10"
-        } pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10`}
+        className={`absolute left-0 right-0 h-px ${lineTone} pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10`}
         style={{ top: 0 }}
       />
 
       {/* CAD selection box overlay (only if dragging enabled) */}
-      {isDragging && (
+      {selection && (
         <div
           className={`absolute border pointer-events-none z-20 ${
-            leftToRight ? "border-solid" : "border-dashed"
+            selection.leftToRight ? "border-solid" : "border-dashed"
           }`}
-          style={{
-            left: rectLeft,
-            top: rectTop,
-            width: rectWidth,
-            height: rectHeight,
-            borderColor: leftToRight
-              ? isDark
-                ? "#38bdf8"
-                : "#0055ff"
-              : isDark
-                ? "#4ade80"
-                : "#00b050",
-            backgroundColor: leftToRight
-              ? isDark
-                ? "rgba(56, 189, 248, 0.2)"
-                : "rgba(0, 85, 255, 0.12)"
-              : isDark
-                ? "rgba(74, 222, 128, 0.2)"
-                : "rgba(0, 176, 80, 0.12)",
-          }}
+          style={selection.style}
         />
       )}
 
       {/* Intersection dot (cursor replacement) */}
       <div
         ref={dotRef}
-        className={`absolute pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 ${
-          isSmallDot
-            ? `w-2 h-2 -ml-1 -mt-1 ${
-                isDark ? "bg-white " : "bg-blue-600 ring-1 ring-white shadow-sm"
-              }`
-            : `w-4 h-4 -ml-[8px] -mt-[8px] ${
-                isDark
-                  ? "bg-white border-2 shadow-md shadow-sky-500/30"
-                  : "bg-white border-2 border-black/40"
-              }`
-        }`}
+        className={`absolute pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30 ${getDotClassName(
+          isSmallDot,
+          isDark
+        )}`}
         style={{ left: 0, top: 0 }}
       />
 
       {/* X Coordinate Label */}
       <div
         ref={xTextRef}
-        className={`absolute text-[0.8rem] font-mono font-bold ${
-          isDark ? "text-white/80" : "text-black/40"
-        } pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30`}
+        className={`absolute text-[0.8rem] font-mono font-bold ${labelTone} pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30`}
         style={{ left: 0, top: 0 }}
       >
         X: {coords.x}
@@ -231,9 +245,7 @@ export function CursorTracker({
       {/* Y Coordinate Label */}
       <div
         ref={yTextRef}
-        className={`absolute text-[0.8rem] font-mono font-bold ${
-          isDark ? "text-white/80" : "text-black/40"
-        } pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30`}
+        className={`absolute text-[0.8rem] font-mono font-bold ${labelTone} pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-30`}
         style={{ left: 0, top: 0 }}
       >
         Y: {coords.y}
