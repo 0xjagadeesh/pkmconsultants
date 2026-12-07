@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-import { PageCta } from "@/components/blocks/page-cta";
+import { PageCta2 } from "@/components/blocks/page-cta-2";
 import {
   type ProjectRow,
-  ProjectStack,
-} from "@/components/blocks/project-stack";
+  ProjectStack2,
+} from "@/components/blocks/project-stack-2";
 import {
   ALL_PROJECTS,
   type DisciplineScope,
@@ -30,28 +30,28 @@ const cleanTitle = (title: string) => title.trim().replace(/\.$/, "");
 const DISCIPLINE_IMAGE: Record<DisciplineScope, { src: string; alt: string }> =
   {
     Plumbing: {
-      src: "/images/building-white-concrete.jpg",
+      src: "/images/building-white-concrete.webp",
       alt: "White residential tower with stacked balconies",
     },
     "Fire Fighting": {
-      src: "/images/building-high-rise.jpg",
+      src: "/images/building-high-rise.webp",
       alt: "Glass high-rise office towers",
     },
-    Electrical: { src: "/images/electrical.jpg", alt: "Electrical panels" },
+    Electrical: { src: "/images/electrical.webp", alt: "Electrical panels" },
     "Plumbing & Fire Fighting": {
-      src: "/images/building-glass-facades.jpg",
+      src: "/images/building-glass-facades.webp",
       alt: "Glass facades of commercial buildings",
     },
     "Plumbing & Electrical": {
-      src: "/images/building-teal-towers.jpg",
+      src: "/images/building-teal-towers.webp",
       alt: "Twin residential high-rise towers",
     },
     "Comprehensive MEP": {
-      src: "/images/building-glass-corner.jpg",
+      src: "/images/building-glass-corner.webp",
       alt: "Modern glass office building",
     },
     Other: {
-      src: "/images/building-dusk.jpg",
+      src: "/images/building-dusk.webp",
       alt: "Commercial building at dusk",
     },
   };
@@ -76,14 +76,14 @@ const PORTFOLIO_ROWS: ProjectRow[] = ALL_PROJECTS.map((project, i) => ({
 export default function ProjectsPage() {
   return (
     <>
-      <ProjectStack
+      <ProjectStack2
         categories={[...PROJECT_CATEGORIES]}
         projects={PORTFOLIO_ROWS}
         subtitle="The method, applied to real buildings."
         title="Projects"
       />
 
-      <PageCta />
+      <PageCta2 />
     </>
   );
 }

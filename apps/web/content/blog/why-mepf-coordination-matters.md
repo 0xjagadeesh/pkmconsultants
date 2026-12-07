@@ -3,7 +3,7 @@ title: Why MEPF coordination matters before construction starts
 description: How coordinating HVAC, plumbing, electrical and fire services on drawings early prevents site clashes, rework and approval delays.
 date: 2026-12-03
 author: PKM Consultants
-image: /images/building-glass-corner.jpg
+image: /images/building-glass-corner.webp
 imageAlt: Modern glass office building
 featured: true
 ---
@@ -47,4 +47,4 @@ cable tray running under a sprinkler main, are common examples.
 
 We coordinate every discipline in one set of drawings, check them against the
 relevant codes, and issue approval-ready drawings with site support through
-construction. See [how we work](/how-we-work) for the full process.
+construction. See [our approach](/approach) for the full process.

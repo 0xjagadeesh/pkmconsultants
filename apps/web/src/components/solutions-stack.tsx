@@ -23,27 +23,27 @@ const STACK_CARDS: { slug: ServiceSlug; title: string; image: string }[] = [
   {
     slug: "hvac",
     title: "Right-sized cooling and ventilation, not over-designed.",
-    image: "/images/building-high-rise.jpg",
+    image: "/images/system-hvac.webp",
   },
   {
     slug: "phe",
     title: "Water supply and drainage that work on handover.",
-    image: "/images/building-white-concrete.jpg",
+    image: "/images/system-plumbing.webp",
   },
   {
     slug: "electrical",
     title: "Reliable power from grid to final circuit.",
-    image: "/images/electrical.jpg",
+    image: "/images/electrical.webp",
   },
   {
     slug: "fps",
     title: "Life safety designed in, with drawings built to clear approval.",
-    image: "/images/building-glass-facades.jpg",
+    image: "/images/system-fire.webp",
   },
   {
     slug: "elv",
     title: "Fire alarm, PA and CCTV that work as one system.",
-    image: "/images/panel.jpg",
+    image: "/images/system-elv.webp",
   },
 ];
 

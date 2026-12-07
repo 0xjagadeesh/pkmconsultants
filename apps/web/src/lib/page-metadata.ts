@@ -5,7 +5,7 @@ import { getBaseUrl } from "@/utils";
 export const SITE_NAME = "PKM Consultants";
 /** Share image used when a page has no photo of its own (JPEG for wide support) */
 export const DEFAULT_SHARE_IMAGE = {
-  url: "/images/building-1.jpg",
+  url: "/images/building-1.webp",
   alt: "PKM Consultants: MEPF design for commercial and high-rise buildings",
 };
 

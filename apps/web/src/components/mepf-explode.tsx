@@ -164,16 +164,23 @@ export function MepfExplode() {
               {LAYERS.map((layer, i) => (
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-[4px] border border-dashed bg-center bg-contain bg-no-repeat will-change-transform [backface-visibility:hidden]"
+                  className="absolute inset-0 rounded-[4px] border border-dashed will-change-transform [backface-visibility:hidden]"
                   key={layer.key}
                   ref={(el) => {
                     if (el) layerRefs.current[i] = el;
                   }}
-                  style={{
-                    backgroundImage: `url('${layer.src}')`,
-                    borderColor: layer.border,
-                  }}
-                />
+                  style={{ borderColor: layer.border }}
+                >
+                  {/* Resized per screen by next/image (was a full-size CSS background) */}
+                  <Image
+                    alt=""
+                    className="object-contain"
+                    draggable={false}
+                    fill
+                    sizes="(min-width: 1024px) min(36vw, 420px), min(72vw, 380px)"
+                    src={layer.src}
+                  />
+                </div>
               ))}
             </div>
           </div>

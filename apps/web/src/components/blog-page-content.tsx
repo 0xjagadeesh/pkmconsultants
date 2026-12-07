@@ -4,7 +4,7 @@ import Fuse from "fuse.js";
 import { useMemo, useState } from "react";
 
 import { BlogGrid, FeaturedBlogPost } from "@/components/blocks/blog-grid";
-import { PageCta } from "@/components/blocks/page-cta";
+import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { PageHeroCrosshair } from "@/components/blocks/page-hero-crosshair";
 import { SectionLabel } from "@/components/blocks/section-label";
 import { BlogPagination } from "@/components/blog-pagination";
@@ -144,7 +144,7 @@ export function BlogPageContent({
         </div>
       </section>
 
-      <PageCta />
+      <PageCta2 />
     </>
   );
 }

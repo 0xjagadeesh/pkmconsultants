@@ -6,9 +6,9 @@ import type {
 } from "schema-dts";
 
 import { IntroBlock } from "@/components/blocks/intro-block";
-import { PageCta } from "@/components/blocks/page-cta";
+import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { PageHero } from "@/components/blocks/page-hero";
-import { ServiceNavList } from "@/components/blocks/service-nav-list";
+import { ServiceNavList2 } from "@/components/blocks/service-nav-list-2";
 import { StatsStrip } from "@/components/blocks/stats-strip";
 import { JsonLdScript } from "@/components/json-ld";
 import { PKM_COMPANY, PKM_CONTACT } from "@/data/pkm-contact";
@@ -19,7 +19,7 @@ const PAGE_TITLE = "About PKM Consultants | MEPF Design Consultants in Chennai";
 const PAGE_DESCRIPTION =
   "PKM Consultants is a Chennai MEPF design firm coordinating HVAC, plumbing, electrical, fire and ELV design for buildings across India.";
 const PAGE_URL = `${getBaseUrl()}/about`;
-const OG_IMAGE = `${getBaseUrl()}/images/about-hero-bg.jpg`;
+const OG_IMAGE = `${getBaseUrl()}/images/about-hero-bg.webp`;
 
 export const metadata: Metadata = {
   // absolute: skip the "%s | PKM Consultants" template, the brand is already in the title
@@ -123,7 +123,7 @@ export default function AboutPage() {
 
       {/* 1. Hero — single H1 carrying the primary keyword */}
       <PageHero
-        backgroundImage={{ src: "/images/about-hero-bg.jpg" }}
+        backgroundImage={{ src: "/images/about-hero-bg.webp" }}
         eyebrow="About PKM Consultants"
         intro="A Chennai-based MEPF design firm turning HVAC, plumbing, electrical, fire and ELV design into clash-free, approval-ready drawings."
         title={["MEPF design consultants", "for buildings that work as one"]}
@@ -144,24 +144,25 @@ export default function AboutPage() {
       <StatsStrip items={STATS} />
 
       {/* 4. What we do — internal links into /services/[slug] */}
-      <ServiceNavList
+      <ServiceNavList2
         items={DISCIPLINES}
         label="Disciplines"
         title={["MEPF engineering", "services we provide"]}
       />
 
-      {/* 5. How we work — full method lives on /how-we-work */}
+      {/* 5. Approach — full method lives on /approach */}
       <div id="process">
         <IntroBlock
           body={[
             "Six stages take every project from brief to building: site study, load calculations, coordinated design, code review, approval drawings and site support.",
           ]}
           image={{
-            src: "/images/metal-structure.jpg",
-            alt: "Steel structure on site awaiting coordinated building services",
+            src: "/images/mepf-coordination-model.webp",
+            alt: "Coordinated 3D MEPF model with ducts, pipes and cable trays between floor beams",
           }}
-          label="How we work"
-          link={{ href: "/how-we-work", label: "See how we work" }}
+          imageAspect="aspect-[2/1] sm:aspect-[3/1] lg:aspect-[4/1]"
+          label="Our approach"
+          link={{ href: "/approach", label: "See our approach" }}
           statement="One method, from load calculations to site support."
         />
       </div>
@@ -169,7 +170,7 @@ export default function AboutPage() {
       {/* TODO: Leadership / team section (founder, years of experience,
           credentials) once real names and bios are available. */}
 
-      <PageCta />
+      <PageCta2 />
     </>
   );
 }

@@ -4,7 +4,7 @@ import type { BreadcrumbList, FAQPage, Service, WithContext } from "schema-dts";
 
 import { FaqBlock2 } from "@/components/blocks/faq-block-2";
 import { NumberedList } from "@/components/blocks/numbered-list";
-import { PageCta } from "@/components/blocks/page-cta";
+import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { PageHero } from "@/components/blocks/page-hero";
 import { PostItGrid } from "@/components/blocks/post-it-grid";
 import { ServiceNavList } from "@/components/blocks/service-nav-list";
@@ -197,7 +197,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           },
         ]}
         label="Scope"
-        link={{ href: "/how-we-work", label: "See how we work" }}
+        link={{ href: "/approach", label: "See our approach" }}
         title="What is included"
       />
 
@@ -212,7 +212,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         title={["Explore our other", "MEPF services"]}
       />
 
-      <PageCta />
+      <PageCta2 />
     </>
   );
 }

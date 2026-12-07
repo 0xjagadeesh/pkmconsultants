@@ -25,7 +25,7 @@ export function Prefooter({
   titleLine2 = "reliable MEP design",
   buttonLabel = "Contact",
   buttonHref = "/contact",
-  imageSrc = "/images/prefooter-copper.jpg",
+  imageSrc = "/images/prefooter-copper.webp",
 }: PrefooterProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);

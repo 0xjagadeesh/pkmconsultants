@@ -5,14 +5,14 @@
 #    Use lowercase words joined by hyphens. Files starting with "_" are ignored.
 # 2. Fill in the fields below, then write the article under the second "---".
 # 3. Optional cover image: put it in apps/web/public/images/blog/ and set
-#    image: /images/blog/your-file.jpg
+#    image: /images/blog/your-file.webp
 # 4. Commit and push. The post appears on /blog, the home page and the sitemap.
 
 title: Your article title
 description: One or two sentences for the card and Google results, about 150 characters.
 date: 2026-12-03
 author: PKM Consultants
-# image: /images/blog/your-file.jpg
+# image: /images/blog/your-file.webp
 # imageAlt: What the photo shows
 featured: false
 draft: true

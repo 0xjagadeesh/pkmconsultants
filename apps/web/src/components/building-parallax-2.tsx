@@ -71,7 +71,7 @@ export function BuildingParallax2() {
           className="rounded-none object-cover object-center"
           fill
           sizes="100vw"
-          src="/images/building-1.jpg"
+          src="/images/building-1.webp"
         />
       </div>
 

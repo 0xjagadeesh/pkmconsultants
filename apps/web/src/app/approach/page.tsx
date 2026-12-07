@@ -4,7 +4,7 @@ import { DoubleCrossImage } from "@/components/blocks/double-cross-image";
 import { IntroCross } from "@/components/blocks/intro-cross";
 import { KeyPointsStack } from "@/components/blocks/key-points-stack";
 import { MethodHero } from "@/components/blocks/method-hero";
-import { PageCta } from "@/components/blocks/page-cta";
+import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { ParallaxBand } from "@/components/blocks/parallax-band";
 import { ProcessSteps } from "@/components/blocks/process-steps";
 import { ServiceNavList } from "@/components/blocks/service-nav-list";
@@ -24,12 +24,12 @@ import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "How We Work: Our MEPF Design Method",
+  title: "Our Approach: MEPF Design Method",
   description:
     "PKM Consultants' MEPF design method: load calculations, coordinated drawings, code review, approval drawings and site support in one workflow.",
-  path: "/how-we-work",
+  path: "/approach",
   image: {
-    url: "/images/metal-structure.jpg",
+    url: "/images/metal-structure.webp",
     alt: "Steel structure awaiting coordinated building services",
   },
 });
@@ -50,12 +50,11 @@ export default function HowWeWorkPage() {
       <IntroCross {...APPROACH_INTRO} />
 
       {/* Full-screen coordination model (stands in for the reference video) */}
-      <ParallaxBand
+      {/* <ParallaxBand
         alt={APPROACH_VIDEO_BAND.alt}
         heightClassName="h-svh"
         src={APPROACH_VIDEO_BAND.src}
-        unoptimized
-      />
+      /> */}
 
       <KeyPointsStack points={APPROACH_POINTS} {...APPROACH_DELIVERS} />
 
@@ -75,7 +74,7 @@ export default function HowWeWorkPage() {
         titleLines={["What you receive", "at every stage", "of the design"]}
       />
 
-      <ParallaxBand alt={APPROACH_BAND.alt} src={APPROACH_BAND.src} />
+      {/* <ParallaxBand alt={APPROACH_BAND.alt} src={APPROACH_BAND.src} /> */}
 
       <ServiceNavList
         items={DISCIPLINES}
@@ -83,7 +82,7 @@ export default function HowWeWorkPage() {
         title={["The method covers", "every MEPF discipline"]}
       />
 
-      <PageCta />
+      <PageCta2 />
     </>
   );
 }

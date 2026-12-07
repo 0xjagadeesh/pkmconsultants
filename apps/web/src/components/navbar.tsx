@@ -12,7 +12,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* ── Nav link definitions ── */
 const NAV_LINKS = [
-  { name: "About,", href: "/about" },
+  // About lives in the hamburger menu only
+  { name: "Approach,", href: "/approach" },
   { name: "Services,", href: "/services" },
   { name: "Projects,", href: "/projects" },
   { name: "Blog,", href: "/blog" },

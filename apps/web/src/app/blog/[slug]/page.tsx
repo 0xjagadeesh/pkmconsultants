@@ -7,7 +7,7 @@ import {
   ArticleContents,
   MarkdownBody,
 } from "@/components/blocks/markdown-body";
-import { PageCta } from "@/components/blocks/page-cta";
+import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { type HeroMeta, PageHero } from "@/components/blocks/page-hero";
 import { SectionLabel } from "@/components/blocks/section-label";
 import { ArticleJsonLd } from "@/components/json-ld";
@@ -119,7 +119,7 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
         </div>
       </section>
 
-      <PageCta />
+      <PageCta2 />
     </>
   );
 }

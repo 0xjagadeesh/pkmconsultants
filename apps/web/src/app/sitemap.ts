@@ -9,7 +9,7 @@ const baseUrl = getBaseUrl();
 /** Code-defined routes. */
 const STATIC_PATHS = [
   "/about",
-  "/how-we-work",
+  "/approach",
   "/services",
   ...SCOPE_OF_SERVICES.map((service) => `/services/${service.slug}`),
   "/projects",

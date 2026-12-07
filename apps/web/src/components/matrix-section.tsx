@@ -37,7 +37,7 @@ export interface MatrixSectionProps {
   buttonAccentColor?: string;
 }
 
-const DEFAULT_IMAGE = "/images/building-white-concrete.jpg";
+const DEFAULT_IMAGE = "/images/building-white-concrete.webp";
 const DEFAULT_ALT = "MEPF engineering on site";
 
 /**

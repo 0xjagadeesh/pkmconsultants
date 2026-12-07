@@ -24,8 +24,8 @@ const DEFAULT_PILLARS: ValuePillarItem[] = [
       "HVAC, electrical, plumbing and fire services are designed together from concept stage, so clashes are resolved before installation begins.",
     href: "/projects",
     buttonLabel: "See our projects",
-    image: "/images/building-glass-corner.jpg",
-    imageAlt: "Modern glass office building",
+    image: "/images/why-coordination.webp",
+    imageAlt: "Two engineers in hard hats marking up an MEP floor plan on site",
   },
   {
     id: "energy-efficiency",
@@ -34,9 +34,8 @@ const DEFAULT_PILLARS: ValuePillarItem[] = [
       "Accurate load calculations and right-sized systems cut wasted energy and support green building certification.",
     href: "/projects",
     buttonLabel: "View sustainable projects",
-    image: "/images/electrical.jpg",
-    imageAlt:
-      "Energy-efficient rooftop HVAC units on a green-certified commercial building",
+    image: "/images/why-operating-costs.webp",
+    imageAlt: "Engineer checking load and cost figures on a calculator",
   },
   {
     id: "approvals-safety",
@@ -45,8 +44,8 @@ const DEFAULT_PILLARS: ValuePillarItem[] = [
       "Code-compliant drawings with clear documentation help you secure fire and statutory approvals sooner.",
     href: "/contact",
     buttonLabel: "Discuss your project",
-    image: "/images/building-teal-towers.jpg",
-    imageAlt: "Twin high-rise towers",
+    image: "/images/why-approvals.webp",
+    imageAlt: "Drawing set stamped approved, with a pen and rubber stamp",
   },
 ];
 

@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer";
 import { CombinedJsonLd } from "@/components/json-ld";
 import { Navbar } from "@/components/navbar";
 import { NoImageDrag } from "@/components/no-image-drag";
-import { PageTransition } from "@/components/page-transition";
+import { PageTransition2 } from "@/components/page-transition-2";
 import { Providers } from "@/components/providers";
 import { DEFAULT_SHARE_IMAGE, SITE_NAME } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
@@ -107,7 +107,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <Footer />
-          <PageTransition />
+          <PageTransition2 />
           <NoImageDrag />
           <CombinedJsonLd includeOrganization includeWebsite />
         </Providers>

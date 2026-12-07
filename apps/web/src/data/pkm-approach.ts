@@ -1,19 +1,19 @@
 /**
- * Copy for /how-we-work (layout modelled on the Enerblock approach page).
- * Edit here; the How We Work page reads from this file.
+ * Copy for /approach (layout modelled on the Enerblock approach page).
+ * Edit here; the Approach page reads from this file.
  */
 import type { KeyPoint } from "@/components/blocks/key-points-stack";
 import type { ProcessStep } from "@/components/blocks/process-steps";
 import type { ValuePillarItem } from "@/components/value-pillars";
 
 export const APPROACH_HERO = {
-  eyebrow: "How we work",
+  eyebrow: "Our approach",
   title: ["A method for", "coordinated and", "buildable MEPF"],
   intro:
     "We connect load calculations, coordinated drawings and site support in one continuous workflow, so building services are resolved on screen before they reach site.",
   image: {
-    src: "/images/metal-structure.jpg",
-    alt: "Steel structure on a construction site awaiting building services",
+    src: "/images/hvac-ceiling-services.webp",
+    alt: "Exposed ceiling with spiral ducts, insulated pipes and cassette AC units routed together",
   },
   caption: "Building services designed as one coordinated system",
 };
@@ -25,8 +25,8 @@ export const APPROACH_INTRO = {
     "Our approach reverses that order: resolve the critical interfaces early, draw every service against the structure, and turn site work into installation of a coordinated design.",
   ],
   image: {
-    src: "/images/sustainability.jpg",
-    alt: "Building facade whose loads and services are coordinated in design",
+    src: "/images/exposed-ceiling-services.webp",
+    alt: "Exposed office ceiling with white ducts, red fire sprinkler pipes and electrical conduits routed together",
   },
 };
 
@@ -37,7 +37,7 @@ export const APPROACH_DELIVERS = {
     "The result is a more predictable project: fewer revisions, fewer site changes and clearer approvals.",
   ],
   image: {
-    src: "/images/certification.jpg",
+    src: "/images/certification.webp",
     alt: "Engineer marking up a coordinated services drawing",
   },
 };
@@ -67,12 +67,12 @@ export const APPROACH_POINTS: KeyPoint[] = [
 
 export const APPROACH_IMAGES = {
   large: {
-    src: "/images/building-1.jpg",
-    alt: "High-rise building with coordinated MEPF services",
+    src: "/images/residential-tower-balconies.webp",
+    alt: "Residential tower with stacked balconies and louvred facade",
   },
   small: {
-    src: "/images/building-dusk.jpg",
-    alt: "Commercial building at dusk",
+    src: "/images/meeting-room-terrace.webp",
+    alt: "Meeting room with a long table and yellow chairs opening onto a terrace",
   },
 };
 
@@ -111,7 +111,7 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Plans, sections and shaft details for every discipline, drawn together and issued as one consistent set.",
     href: "/services",
     buttonLabel: "Our services",
-    image: "/images/building-white-curves.jpg",
+    image: "/images/building-white-curves.webp",
     imageAlt: "Curved white building facade",
   },
   {
@@ -121,7 +121,7 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Load calculations, single line diagrams, pump and tank sizing, and bills of quantities ready for tender.",
     href: "/services/electrical",
     buttonLabel: "Electrical design",
-    image: "/images/electrical.jpg",
+    image: "/images/electrical.webp",
     imageAlt: "Electrical panels sized from load calculations",
   },
   {
@@ -131,17 +131,17 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Drawings and documentation prepared for fire NOC and statutory approvals, with support through authority comments.",
     href: "/services/fps",
     buttonLabel: "Fire protection",
-    image: "/images/building-high-rise.jpg",
+    image: "/images/building-high-rise.webp",
     imageAlt: "Glass high-rise towers",
   },
 ];
 
 export const APPROACH_BAND = {
-  src: "/images/industrial-backing.jpg",
+  src: "/images/industrial-backing.webp",
   alt: "Industrial building with coordinated building services",
 };
 
 export const APPROACH_VIDEO_BAND = {
-  src: "/images/building-axel-towers.jpg",
+  src: "/images/building-axel-towers.webp",
   alt: "Curved high-rise towers seen from below",
 };

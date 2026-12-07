@@ -49,12 +49,12 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "Air conditioning, ventilation and smoke control designed from real heat loads and coordinated with every other service.",
     heroImage: {
-      src: "/images/building-glass-corner.jpg",
+      src: "/images/building-glass-corner.webp",
       alt: "Modern office building served by HVAC",
     },
     reveal: {
       image: {
-        src: "/images/sustainability.jpg",
+        src: "/images/sustainability.webp",
         alt: "Building facade whose orientation sets the HVAC cooling load",
       },
       headingLines: [
@@ -149,12 +149,12 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "Water supply, drainage, sewerage and rainwater harvesting, coordinated with slabs, shafts and every other service.",
     heroImage: {
-      src: "/images/building-white-concrete.jpg",
+      src: "/images/building-white-concrete.webp",
       alt: "Residential tower with plumbing for every floor",
     },
     reveal: {
       image: {
-        src: "/images/building-teal-towers.jpg",
+        src: "/images/building-teal-towers.webp",
         alt: "Twin residential towers",
       },
       headingLines: [
@@ -241,12 +241,12 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "Hydrant, wet riser and sprinkler systems, with pump and tank calculations that hold up to review.",
     heroImage: {
-      src: "/images/building-high-rise.jpg",
+      src: "/images/building-high-rise.webp",
       alt: "High-rise towers protected by fire systems",
     },
     reveal: {
       image: {
-        src: "/images/certification.jpg",
+        src: "/images/certification.webp",
         alt: "Engineer marking up a fire fighting layout on a tablet",
       },
       headingLines: [
@@ -332,12 +332,12 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "Fire detection, public address, CCTV and low voltage networks with clear coverage and cable routes from the start.",
     heroImage: {
-      src: "/images/panel.jpg",
+      src: "/images/panel.webp",
       alt: "Low voltage panels and cabling",
     },
     reveal: {
       image: {
-        src: "/images/scalable-model.jpg",
+        src: "/images/scalable-model.webp",
         alt: "Control station with low voltage wiring and indicators",
       },
       headingLines: [
@@ -423,12 +423,12 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "HT and LT power, lighting and earthing designed from calculated loads, with SLDs and BOQs ready for tender.",
     heroImage: {
-      src: "/images/electrical.jpg",
+      src: "/images/electrical.webp",
       alt: "Electrical panels in a plant room",
     },
     reveal: {
       image: {
-        src: "/images/certification.jpg",
+        src: "/images/certification.webp",
         alt: "Engineer reviewing an electrical single line diagram on a tablet",
       },
       headingLines: [

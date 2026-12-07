@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
 import { AnimatedCTAButton } from "@/components/animated-cta-button";
+import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { BuildingParallax2 } from "@/components/building-parallax-2";
 import { CursorTracker } from "@/components/cursor-tracker";
 import { HomeBlogSection } from "@/components/home-blog-section";
 import { MatrixSection } from "@/components/matrix-section";
 import { MepfExplode } from "@/components/mepf-explode";
-import { Prefooter } from "@/components/prefooter";
 import { SolutionsStack } from "@/components/solutions-stack";
 import { SplitWordReveal } from "@/components/split-word-reveal";
 import { ValuePillars } from "@/components/value-pillars";
@@ -130,8 +130,8 @@ export default function HomePage() {
         description="300+ MEP and fire protection projects across India, including 25+ design reviews for metro stations, data centres and government buildings."
         link="/projects"
         linkLabel="View our projects"
-        imageUrl="/images/building-1.jpg"
-        imageAlt="High-rise commercial building with MEP services installed"
+        imageUrl="/images/proven-experience-site.webp"
+        imageAlt="Large construction site with tower cranes and high-rise buildings going up"
         imagePosition="right"
       />
 
@@ -141,9 +141,9 @@ export default function HomePage() {
       <HomeBlogSection blogs={blogs} />
 
       {/* ══════════════════════════════════════════
-          PRE-FOOTER ARCHITECTURAL SECTION
+          GET IN TOUCH — same closing CTA as the inner pages
       ══════════════════════════════════════════ */}
-      <Prefooter />
+      <PageCta2 />
     </>
   );
 }

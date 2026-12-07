@@ -17,7 +17,7 @@ import { convertToSlug } from "@/utils";
  *   description: required, 150–160 characters (shown on cards and in Google)
  *   date:        required, YYYY-MM-DD
  *   author:      optional, defaults to "PKM Consultants"
- *   image:       optional, e.g. /images/blog/my-photo.jpg (put the file in public/images/blog)
+ *   image:       optional, e.g. /images/blog/my-photo.webp (put the file in public/images/blog)
  *   imageAlt:    optional, describes the image
  *   featured:    optional, true shows the post large at the top of /blog
  *   draft:       optional, true hides the post everywhere

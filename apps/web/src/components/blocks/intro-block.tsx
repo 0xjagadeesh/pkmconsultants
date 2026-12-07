@@ -19,6 +19,8 @@ type IntroBlockProps = {
   /** Optional one-line link under the body */
   link?: { href: string; label: string };
   tone?: SectionTone;
+  /** Aspect classes for the image box (default 16:9, 21:9 from sm) */
+  imageAspect?: string;
 };
 
 /**
@@ -32,6 +34,7 @@ export function IntroBlock({
   image,
   link,
   tone = "light",
+  imageAspect = "aspect-[16/9] sm:aspect-[21/9]",
 }: IntroBlockProps) {
   const border = TONE_BORDER[tone];
   return (
@@ -70,9 +73,7 @@ export function IntroBlock({
       </div>
 
       {image ? (
-        <div
-          className={`relative aspect-[16/9] border-t sm:aspect-[21/9] ${border}`}
-        >
+        <div className={`relative border-t ${imageAspect} ${border}`}>
           <Image
             alt={image.alt}
             className="rounded-none bg-[#dedcff]/30 object-cover"

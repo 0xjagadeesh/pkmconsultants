@@ -22,7 +22,7 @@ type NavLink = { label: string; href: string; children?: NavLink[] };
 
 const PRIMARY: NavLink[] = [
   { label: "About", href: "/about" },
-  { label: "How we work", href: "/how-we-work" },
+  { label: "Approach", href: "/approach" },
   {
     label: "Services",
     href: "/services",
