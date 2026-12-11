@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 import { Footer } from "@/components/footer";
 import { CombinedJsonLd } from "@/components/json-ld";
-import { Navbar } from "@/components/navbar";
+import { Navbar2 } from "@/components/navbar-2";
 import { NoImageDrag } from "@/components/no-image-drag";
 import { PageTransition2 } from "@/components/page-transition-2";
 import { Providers } from "@/components/providers";
@@ -115,7 +115,7 @@ export default function RootLayout({
       */}
       <body className="antialiased">
         <Providers>
-          <Navbar />
+          <Navbar2 />
           {children}
           <Footer />
           <PageTransition2 />

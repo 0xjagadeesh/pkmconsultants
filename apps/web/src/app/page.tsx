@@ -36,7 +36,7 @@ export default function HomePage() {
           │                     │                │  (320px at 1024w → 400px at 1440w+, tracking the logo's scroll-start size)
           ├ mission statement   ┼ headline + CTA ┤  row 2: fills the rest
           Below lg only the headline cell is shown, padded to clear the fixed logo
-          (logo is min(200px, 60vw) wide on phones, 300px on tablets; aspect ≈ 0.83).
+          (logo is min(260px, 70vw) wide on phones, 300px on tablets; aspect ≈ 0.83).
       ══════════════════════════════════════════ */}
       <section className="relative grid min-h-svh grid-cols-1 overflow-hidden bg-[#f7fbff] text-[#1e1926] lg:grid-cols-[35%_minmax(0,1fr)] lg:grid-rows-[clamp(320px,calc(19.25vw+123px),400px)_minmax(300px,1fr)] xl:grid-cols-[480px_minmax(0,1fr)]">
         {/* Row 1 Left: eyebrow */}
@@ -79,7 +79,7 @@ export default function HomePage() {
         </div>
 
         {/* Row 2 Right: headline + CTA (the only cell below lg) */}
-        <div className="relative flex flex-col items-start justify-end px-6 pt-[calc(min(200px,60vw)*0.84+2rem)] pb-10 sm:px-10 md:pt-[calc(300px*0.84+2.5rem)] md:pb-14 lg:items-end lg:justify-start lg:bg-[#261CC1] lg:pt-10 lg:pr-10 lg:pb-10 lg:pl-12">
+        <div className="relative flex flex-col items-start justify-end px-6 pt-[calc(min(260px,70vw)*0.84+2rem)] pb-10 sm:px-10 md:pt-[calc(300px*0.84+2.5rem)] md:pb-14 lg:items-end lg:justify-start lg:bg-[#261CC1] lg:pt-10 lg:pr-10 lg:pb-10 lg:pl-12">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.8)_1px,transparent_1px)] bg-[length:10px_10px] opacity-[0.1] lg:block"
