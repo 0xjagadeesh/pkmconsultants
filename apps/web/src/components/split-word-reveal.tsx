@@ -91,8 +91,10 @@ export function SplitWordReveal({
   const words = text.split(" ");
 
   return (
-    <Tag ref={ref} className={className} style={style} aria-label={text}>
-      <span aria-hidden="true">
+    // No aria-label here: ARIA forbids it on <p>. Screen readers read the
+    // resting words, and the decorative hover layer is hidden from them.
+    <Tag ref={ref} className={className} style={style}>
+      <span>
         {words.map((word, i) => (
           <span key={i}>
             <span
@@ -112,6 +114,7 @@ export function SplitWordReveal({
                   The word is drawn from data-word so the HTML (and Google)
                   reads each word once, not twice. */}
               <span
+                aria-hidden="true"
                 className="swr-bottom before:content-[attr(data-word)]"
                 data-word={word}
                 style={{
