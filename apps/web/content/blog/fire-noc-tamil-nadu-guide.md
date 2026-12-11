@@ -1,5 +1,6 @@
 ---
 title: "Fire NOC in Tamil Nadu: Step-by-Step Guide for Builders (TNFRS Approval)"
+seoTitle: "Fire NOC in Tamil Nadu: Builder's Guide"
 description: A step-by-step guide for builders and architects to getting fire NOC approval from Tamil Nadu Fire and Rescue Services, from planning stage to occupancy.
 date: 2026-12-02
 author: PKM Consultants

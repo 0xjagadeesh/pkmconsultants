@@ -8,7 +8,11 @@ import { Navbar } from "@/components/navbar";
 import { NoImageDrag } from "@/components/no-image-drag";
 import { PageTransition2 } from "@/components/page-transition-2";
 import { Providers } from "@/components/providers";
-import { DEFAULT_SHARE_IMAGE, SITE_NAME } from "@/lib/page-metadata";
+import {
+  DEFAULT_SHARE_IMAGE,
+  SITE_NAME,
+  shareImageUrl,
+} from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
 
 const SITE_DESCRIPTION =
@@ -30,13 +34,20 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_SHARE_IMAGE],
+    images: [
+      {
+        url: shareImageUrl(DEFAULT_SHARE_IMAGE.url),
+        alt: DEFAULT_SHARE_IMAGE.alt,
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_SHARE_IMAGE.url],
+    images: [shareImageUrl(DEFAULT_SHARE_IMAGE.url)],
   },
   icons: {
     icon: [

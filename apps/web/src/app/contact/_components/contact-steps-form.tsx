@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 
 const PROFILES = [
   "Developer / Owner",
@@ -21,6 +21,19 @@ const SERVICES = [
 ];
 
 const STEPS = ["Your details", "Your profile", "Your project"];
+
+/** Short names accepted in ?service= links (e.g. from HopePlus tools). */
+const SERVICE_ALIASES: Record<string, string> = {
+  hvac: "HVAC",
+  plumbing: "Plumbing & PHE",
+  phe: "Plumbing & PHE",
+  electrical: "Electrical (HT & LT)",
+  fire: "Fire protection",
+  elv: "ELV & automation",
+  mepf: "Full MEPF package",
+};
+
+type Status = "idle" | "sending" | "sent" | "unavailable" | "error";
 
 const INPUT =
   "w-full border-[#121212]/20 border-b bg-transparent px-0 py-3 text-[#121212] text-[1.05rem] outline-none transition-colors placeholder:text-[#121212]/35 focus:border-[#261CC1]";
@@ -49,13 +62,39 @@ function Choice({
 }
 
 /**
- * Three-step enquiry form (details → profile → project).
- * Submission is simulated: there is no email/CRM endpoint in this repo yet.
+ * Three-step enquiry form (details → profile → project). Posts to
+ * /api/enquiry, which emails the enquiry. A `?service=hvac` link pre-ticks
+ * that service; `?source=` and `utm_*` are passed along so you can see where
+ * the enquiry came from.
  */
 export function ContactStepsForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<Status>("idle");
+  const [source, setSource] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const wanted = (params.get("service") ?? "")
+      .split(",")
+      .map((s) => SERVICE_ALIASES[s.trim().toLowerCase()])
+      .filter(Boolean);
+    for (const input of formRef.current?.querySelectorAll<HTMLInputElement>(
+      'input[name="services"]'
+    ) ?? []) {
+      if (wanted.includes(input.value)) {
+        input.checked = true;
+      }
+    }
+    const from = [
+      params.get("source"),
+      params.get("tool") && `tool: ${params.get("tool")}`,
+      params.get("utm_campaign") && `campaign: ${params.get("utm_campaign")}`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+    setSource(from);
+  }, []);
 
   const stepIsValid = () => {
     const fieldset = formRef.current?.querySelector<HTMLFieldSetElement>(
@@ -84,9 +123,27 @@ export function ContactStepsForm() {
     }
     if (!stepIsValid()) return;
     setStatus("sending");
-    // TODO: post to an API route / email service once one exists.
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    setStatus("sent");
+    const data = new FormData(event.currentTarget);
+    const res = await fetch("/api/enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: data.get("name"),
+        email: data.get("email"),
+        phone: data.get("phone"),
+        company: data.get("company"),
+        profile: data.get("profile"),
+        services: data.getAll("services"),
+        message: data.get("message"),
+        source: data.get("source"),
+        website: data.get("website"),
+      }),
+    }).catch(() => null);
+    if (res?.ok) {
+      setStatus("sent");
+    } else {
+      setStatus(res?.status === 503 ? "unavailable" : "error");
+    }
   };
 
   if (status === "sent") {
@@ -244,6 +301,23 @@ export function ContactStepsForm() {
           </div>
         </fieldset>
       </div>
+
+      <input name="source" type="hidden" value={source} />
+      {/* Honeypot: hidden from people, filled in by bots */}
+      <div aria-hidden="true" className="hidden">
+        <label>
+          Website
+          <input autoComplete="off" name="website" tabIndex={-1} type="text" />
+        </label>
+      </div>
+
+      {(status === "unavailable" || status === "error") && (
+        <p className="m-0 mt-8 text-[#b42318] text-[0.95rem]" role="alert">
+          {status === "unavailable"
+            ? "Online enquiries are not open yet. Please call or email us using the details on this page."
+            : "Sorry, your enquiry could not be sent. Please try again, or call or email us directly."}
+        </p>
+      )}
 
       {/* Actions */}
       <div className="mt-10 flex items-center justify-between gap-4">

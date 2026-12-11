@@ -1,5 +1,6 @@
 ---
 title: "MEPF Design Fees in India: How Consultants Price Residential and Commercial Projects"
+seoTitle: "MEPF Design Fees in India Explained"
 description: How MEPF design consultants in India price their fees, the main pricing models, what drives the cost and how to compare quotes fairly.
 date: 2026-12-04
 author: PKM Consultants

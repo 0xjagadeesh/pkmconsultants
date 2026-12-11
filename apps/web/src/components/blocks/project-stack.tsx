@@ -22,6 +22,8 @@ export type ProjectRow = {
   consultant?: string;
   image?: { src: string; alt: string };
   href?: string;
+  /** Project still in progress */
+  ongoing?: boolean;
 };
 
 type ProjectStackProps = {

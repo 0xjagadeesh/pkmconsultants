@@ -20,6 +20,7 @@ type ProjectStackProps = {
 };
 
 const ALL = "All";
+const ONGOING = "Ongoing";
 
 // Hover / keyboard focus: row turns brand blue, text turns off-white
 const HOVER_TEXT =
@@ -32,7 +33,18 @@ function RowBody({ project }: { project: ProjectRow }) {
     <>
       {/* Left half: code + large title */}
       <div className="flex flex-col justify-between gap-8 border-[#121212]/15 transition-colors duration-300 group-hover:border-white/25 px-6 pt-6 pb-6 sm:min-h-[220px] sm:gap-10 sm:pb-8 sm:px-10 lg:min-h-[330px] lg:border-r lg:px-4 lg:pt-6 lg:pb-7 xl:px-5">
-        <span className={LABEL}>{project.code}</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className={LABEL}>{project.code}</span>
+          {project.ongoing ? (
+            <span className="inline-flex items-center gap-2 border border-[#261CC1] bg-[#dedcff] px-2.5 py-1 font-bold font-mosvita text-[#261CC1] text-[0.75rem] uppercase tracking-[0.06em] transition-colors duration-300 group-hover:border-white/60 group-hover:bg-transparent group-hover:text-[#f7fbff] group-focus-visible:border-white/60 group-focus-visible:bg-transparent group-focus-visible:text-[#f7fbff]">
+              <span
+                aria-hidden="true"
+                className="size-1.5 animate-pulse bg-current"
+              />
+              Ongoing
+            </span>
+          ) : null}
+        </div>
         <div>
           <h2
             className={`m-0 font-extrabold font-metropolis text-[#121212] text-[clamp(1.6rem,3vw,2.9rem)] leading-[1.05] tracking-[-0.035em] [overflow-wrap:anywhere] ${HOVER_TEXT}`}
@@ -121,9 +133,18 @@ export function ProjectStack2({
     return map;
   }, [projects]);
 
-  const filters = [ALL, ...categories.filter((c) => counts.has(c))];
+  const ongoingCount = projects.filter((p) => p.ongoing).length;
+  const filters = [
+    ALL,
+    ...(ongoingCount > 0 ? [ONGOING] : []),
+    ...categories.filter((c) => counts.has(c)),
+  ];
   const filtered =
-    active === ALL ? projects : projects.filter((p) => p.category === active);
+    active === ALL
+      ? projects
+      : active === ONGOING
+        ? projects.filter((p) => p.ongoing)
+        : projects.filter((p) => p.category === active);
   const shown = filtered.slice(0, visible);
 
   const select = (category: string) => {
@@ -160,7 +181,12 @@ export function ProjectStack2({
       >
         {filters.map((filter) => {
           const isActive = filter === active;
-          const count = filter === ALL ? projects.length : counts.get(filter);
+          let count = counts.get(filter);
+          if (filter === ALL) {
+            count = projects.length;
+          } else if (filter === ONGOING) {
+            count = ongoingCount;
+          }
           return (
             <button
               aria-pressed={isActive}
@@ -186,8 +212,10 @@ export function ProjectStack2({
 
       {/* ── Rows ── */}
       <ul className="m-0 list-none p-0">
-        {shown.map((project) => (
-          <li key={project.id}>
+        {/* Every row is in the HTML so search engines see all projects;
+            rows past the current page stay hidden until "Show more". */}
+        {filtered.map((project, i) => (
+          <li hidden={i >= visible} key={project.id}>
             {project.href ? (
               <Link className={ROW} href={project.href}>
                 <RowBody project={project} />

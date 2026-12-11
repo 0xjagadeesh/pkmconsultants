@@ -54,8 +54,8 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     },
     reveal: {
       image: {
-        src: "/images/sustainability.webp",
-        alt: "Building facade whose orientation sets the HVAC cooling load",
+        src: "/images/system-hvac.webp",
+        alt: "Row of air-cooled chiller units on a rooftop HVAC plant",
       },
       headingLines: [
         "Cooling loads calculated,",
@@ -246,8 +246,8 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     },
     reveal: {
       image: {
-        src: "/images/certification.webp",
-        alt: "Engineer marking up a fire fighting layout on a tablet",
+        src: "/images/system-fire.webp",
+        alt: "Fire pump set with red pipework, valves and controller in a fire pump room",
       },
       headingLines: [
         "Fire schemes drawn to",
@@ -332,13 +332,13 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     heroIntro:
       "Fire detection, public address, CCTV and low voltage networks with clear coverage and cable routes from the start.",
     heroImage: {
-      src: "/images/panel.webp",
-      alt: "Low voltage panels and cabling",
+      src: "/images/system-elv.webp",
+      alt: "Network and audio equipment racks with patch cables in an ELV room",
     },
     reveal: {
       image: {
-        src: "/images/scalable-model.webp",
-        alt: "Control station with low voltage wiring and indicators",
+        src: "/images/elv-fire-alarm-control-room.webp",
+        alt: "Fire alarm panels, emergency power shutdown panel and conduits in a building control room",
       },
       headingLines: [
         "Detection, alarm and",
@@ -428,8 +428,8 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
     },
     reveal: {
       image: {
-        src: "/images/certification.webp",
-        alt: "Engineer reviewing an electrical single line diagram on a tablet",
+        src: "/images/sld-tablet-markup.webp",
+        alt: "Engineer marking up an electrical single line diagram on a tablet",
       },
       headingLines: [
         "Power distribution",

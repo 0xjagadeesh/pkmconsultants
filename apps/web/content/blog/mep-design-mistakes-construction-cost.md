@@ -1,5 +1,6 @@
 ---
 title: "7 Common MEP Mistakes That Increase Construction Cost (and How to Avoid Them)"
+seoTitle: "7 MEP Mistakes That Raise Construction Cost"
 description: Seven common MEP design and coordination mistakes that push up construction cost and delay projects, with practical ways architects and builders can avoid them.
 date: 2026-11-29
 author: PKM Consultants

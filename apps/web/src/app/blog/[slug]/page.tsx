@@ -31,7 +31,7 @@ export async function generateMetadata({
   const post = getPost(slug);
   if (!post) return {};
   const base = pageMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description ?? post.title,
     path: post.slug,
     image: post.image

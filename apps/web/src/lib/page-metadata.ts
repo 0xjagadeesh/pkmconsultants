@@ -3,7 +3,17 @@ import type { Metadata } from "next";
 import { getBaseUrl } from "@/utils";
 
 export const SITE_NAME = "PKM Consultants";
-/** Share image used when a page has no photo of its own (JPEG for wide support) */
+/**
+ * Share image for link previews. Site photos are WebP, which WhatsApp and
+ * LinkedIn do not always show, so each one has a 1200×630 JPEG copy in
+ * public/og (made from public/images; regenerate when adding a photo).
+ */
+export function shareImageUrl(src: string) {
+  const match = src.match(/^\/images\/(.+)\.webp$/);
+  return match ? `/og/${match[1]}.jpg` : src;
+}
+
+/** Share image used when a page has no photo of its own */
 export const DEFAULT_SHARE_IMAGE = {
   url: "/images/building-1.webp",
   alt: "PKM Consultants: MEPF design for commercial and high-rise buildings",
@@ -34,7 +44,8 @@ export function pageMetadata({
 }: PageMetadataInput): Metadata {
   const url = `${getBaseUrl()}${path === "/" ? "" : path}`;
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
-  const images = [{ url: image.url, alt: image.alt }];
+  const shareUrl = shareImageUrl(image.url);
+  const images = [{ url: shareUrl, alt: image.alt, width: 1200, height: 630 }];
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -53,7 +64,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image.url],
+      images: [shareUrl],
     },
   };
 }

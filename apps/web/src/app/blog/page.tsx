@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BlogPageContent } from "@/components/blog-page-content";
+import { PageJsonLd } from "@/components/json-ld";
 import { getAllPosts, toBlogCard } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
 import {
@@ -38,13 +39,25 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
   const { start, end } = getBlogPaginationStartEnd(currentPage);
 
   return (
-    <BlogPageContent
-      allPosts={posts}
-      description={BLOG_DESCRIPTION}
-      featured={currentPage === 1 ? featured : []}
-      paginationMetadata={pagination}
-      posts={rest.slice(start, end)}
-      title={BLOG_TITLE}
-    />
+    <>
+      <PageJsonLd
+        description={BLOG_DESCRIPTION}
+        items={posts.map((post) => ({
+          name: post.title ?? "",
+          path: post.slug ?? undefined,
+        }))}
+        name="MEPF Design Blog"
+        path="/blog"
+        type="CollectionPage"
+      />
+      <BlogPageContent
+        allPosts={posts}
+        description={BLOG_DESCRIPTION}
+        featured={currentPage === 1 ? featured : []}
+        paginationMetadata={pagination}
+        posts={rest.slice(start, end)}
+        title={BLOG_TITLE}
+      />
+    </>
   );
 }

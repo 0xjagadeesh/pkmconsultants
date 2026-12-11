@@ -87,7 +87,7 @@ export default function HomePage() {
           <SplitWordReveal
             as="h1"
             className="relative m-0 mb-4 max-w-[18ch] text-left font-extrabold font-metropolis text-[#1e1926] text-[clamp(2rem,5.5vw,3.2rem)] leading-[1.08] tracking-[-0.035em] md:max-w-[22ch] lg:mb-8 lg:ml-[clamp(3rem,12vw,400px)] lg:max-w-none lg:text-right lg:text-[#f7fbff]"
-            text="A multi-disciplinary firm helping you bring your art to life."
+            text="MEPF design consultants in Chennai, helping you bring your art to life."
           />
           {/* Mission statement — below lg only (its desktop cell is hidden) */}
           <p className="m-0 mb-8 w-full max-w-[560px] text-left text-[#1e1926] text-[0.95rem] leading-[1.6] sm:text-[1.05rem] lg:hidden">

@@ -7,12 +7,15 @@ import { NumberedList } from "@/components/blocks/numbered-list";
 import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { PageHero } from "@/components/blocks/page-hero";
 import { PostItGrid } from "@/components/blocks/post-it-grid";
-import { ServiceNavList } from "@/components/blocks/service-nav-list";
+import { ServiceNavList2 } from "@/components/blocks/service-nav-list-2";
+import { HomeBlogSection } from "@/components/home-blog-section";
 import { JsonLdScript } from "@/components/json-ld";
 import { ScrollRevealSplit } from "@/components/scroll-reveal-split";
 import { PKM_CONTACT } from "@/data/pkm-contact";
-import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
+import { SCOPE_OF_SERVICES, type ServiceSlug } from "@/data/pkm-portfolio";
 import { SERVICE_DETAILS } from "@/data/pkm-services";
+import { getAllPosts, toBlogCard } from "@/lib/blog";
+import { shareImageUrl } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,6 +38,35 @@ function getService(slug: string) {
   return { scope, detail: SERVICE_DETAILS[scope.slug] };
 }
 
+/** Blog posts (content/blog file names) linked from each service page */
+const RELATED_POSTS: Record<ServiceSlug, string[]> = {
+  hvac: [
+    "vrf-vs-chiller-vs-ductable-ac",
+    "mep-design-mistakes-construction-cost",
+    "why-mepf-coordination-matters",
+  ],
+  phe: [
+    "mep-design-mistakes-construction-cost",
+    "what-does-mepf-design-consultant-deliver",
+    "why-mepf-coordination-matters",
+  ],
+  fps: [
+    "fire-noc-tamil-nadu-guide",
+    "nbc-2016-fire-safety-high-rise",
+    "mep-design-mistakes-construction-cost",
+  ],
+  elv: [
+    "nbc-2016-fire-safety-high-rise",
+    "fire-noc-tamil-nadu-guide",
+    "why-mepf-coordination-matters",
+  ],
+  electrical: [
+    "what-does-mepf-design-consultant-deliver",
+    "mepf-design-fees-india",
+    "mep-design-mistakes-construction-cost",
+  ],
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
@@ -43,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const { detail } = service;
   const url = `${getBaseUrl()}/services/${slug}`;
-  const image = `${getBaseUrl()}${detail.heroImage.src}`;
+  const image = `${getBaseUrl()}${shareImageUrl(detail.heroImage.src)}`;
 
   return {
     title: { absolute: detail.metaTitle },
@@ -56,7 +88,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: detail.metaDescription,
       siteName: "PKM Consultants",
       locale: "en_IN",
-      images: [{ url: image, alt: detail.heroImage.alt }],
+      images: [
+        { url: image, alt: detail.heroImage.alt, width: 1200, height: 630 },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -74,6 +108,9 @@ export default async function ServiceDetailPage({ params }: Props) {
     notFound();
   }
   const { scope, detail } = service;
+  const relatedPosts = getAllPosts()
+    .filter((post) => RELATED_POSTS[scope.slug].includes(post._id))
+    .map(toBlogCard);
   const { reveal } = detail;
   const faqs = detail.faqs.slice(0, MAX_FAQS);
 
@@ -207,7 +244,13 @@ export default async function ServiceDetailPage({ params }: Props) {
         title={`Questions about ${detail.code} design`}
       />
 
-      <ServiceNavList
+      <HomeBlogSection
+        blogs={relatedPosts}
+        pretitle="Related reading"
+        title={`Guides on ${detail.code} design`}
+      />
+
+      <ServiceNavList2
         items={nextServices}
         title={["Explore our other", "MEPF services"]}
       />

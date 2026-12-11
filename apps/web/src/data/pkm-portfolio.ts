@@ -54,6 +54,8 @@ export interface Project {
   location: string;
   section: ProjectSection;
   yearFrom: number;
+  /** Still in progress; shown with an Ongoing badge and filter */
+  ongoing?: boolean;
 }
 
 export const SCOPE_OF_SERVICES: ServiceScopeItem[] = [
@@ -127,7 +129,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-1",
     sNo: "1",
-    projectName: "Proposed Kalyanamandabm At Sholinganallur, Chennai.",
+    projectName: "Proposed Kalyana Mandapam at Sholinganallur, Chennai",
     clientOrArchitect: "M/S. Kavitha",
     constructionPattern: "Basement + 3 Floors",
     mepConsultant: "PKM CONSULTANTS",
@@ -141,7 +143,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-2",
     sNo: "2",
-    projectName: "Proposed Residencial Flat Capital Homes At Periyapalayam",
+    projectName: "Proposed Residential Flats, Capital Homes at Periyapalayam",
     clientOrArchitect: "M/S. Renaissance Architect",
     constructionPattern: "Stilt + 3 Floors",
     mepConsultant: "PKM CONSULTANTS",
@@ -156,7 +158,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-3",
     sNo: "3",
     projectName:
-      "Proposed Interior Work For Rayala Towers-1 & 3 Phase-1 Phase-2 Client- M/S. Cams",
+      "Proposed Interior Work for Rayala Towers 1 & 3, Phase 1 and 2, for M/S. CAMS",
     clientOrArchitect:
       "Acuity Design studio, Architecture, Green building consulting, 3A, Rain bow arihant, Mandaveli, chenna-28",
     constructionPattern:
@@ -172,7 +174,8 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-4",
     sNo: "4",
-    projectName: "Proposed Residencial Building Mr. Ravichandran At Sholavaram",
+    projectName:
+      "Proposed Residential Building for Mr. Ravichandran at Sholavaram",
     clientOrArchitect: "M/S. Renaissance Architect",
     constructionPattern: "Ground + First Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -187,7 +190,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-5",
     sNo: "5",
     projectName:
-      "Proposed Residencial Building Mr. Raghav At Madipakkam, Chennai.",
+      "Proposed Residential Building for Mr. Raghav at Madipakkam, Chennai",
     clientOrArchitect: "M/S. Renaissance Architect",
     constructionPattern: "Ground + First Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -202,7 +205,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-6",
     sNo: "6",
     projectName:
-      "Proposed Lobours & Production Unitfor M/S. Aventera At Alinjivakkam, Tamilnadu",
+      "Proposed Labour Quarters & Production Unit for M/S. Aventera at Alinjivakkam",
     clientOrArchitect: "M/S. Renaissance Architect",
     constructionPattern: "Ground + First Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -217,7 +220,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-7",
     sNo: "7",
     projectName:
-      "Proposed Residencial Appartment Building At Af Block-Annanagar, Chennai",
+      "Proposed Residential Apartment Building at AF Block, Anna Nagar, Chennai",
     clientOrArchitect: "M/S. Novtoj Builder",
     constructionPattern: "Stilt + Five Floors",
     mepConsultant: "PKM CONSULTANTS",
@@ -232,7 +235,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-8",
     sNo: "8",
     projectName:
-      "Proposed Factory And Accommodation For M/S. Aventera At Alingivakkam, Tamilnadu",
+      "Proposed Factory and Accommodation for M/S. Aventera at Alinjivakkam",
     clientOrArchitect: "M/S. Renaissance Architect",
     constructionPattern: "Ground + 1 Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -246,7 +249,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-9",
     sNo: "9",
-    projectName: "Proposed Residencial Flat Formr. Amir Basha At Ecr, Chennai",
+    projectName: "Proposed Residential Flat for Mr. Amir Basha at ECR, Chennai",
     clientOrArchitect: "M/S. Renaissance Architect",
     constructionPattern: "Ground + 2 Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -261,7 +264,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-10",
     sNo: "10",
     projectName:
-      "Renovation Building For Mr. Sanjay Rajagoplan. At T Nagar, Chennai",
+      "Building Renovation for Mr. Sanjay Rajagopalan at T. Nagar, Chennai",
     clientOrArchitect: "M/S. Renaissance Architect",
     constructionPattern: "Ground + 3 Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -276,7 +279,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-11",
     sNo: "11",
     projectName:
-      "Proposed Residencial Appartbulding M/S. Mahalakshmi Associates Pvt Ltd At Madanandapuram, Chennai",
+      "Proposed Residential Apartment Building for M/S. Mahalakshmi Associates Pvt. Ltd. at Madanandapuram, Chennai",
     clientOrArchitect: "M/S. Mahalakshmi Associates Pvt Ltd",
     constructionPattern: "Stilt + 5 Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -291,7 +294,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-12",
     sNo: "12",
     projectName:
-      "Proposed Residencial Villa,Mr.Vijayaganth. Actor.At kattupakkam",
+      "Proposed Residential Villa for Mr. Vijayakanth (Actor) at Kattupakkam",
     clientOrArchitect:
       "M/s. AutoNode No. 4 West mada street, Koyembedu Chennai-107",
     constructionPattern: "Ground + 2 Floor",
@@ -306,7 +309,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-13",
     sNo: "13",
-    projectName: "Proposed Residential Villa for Mr. Pandian., Chennai-",
+    projectName: "Proposed Residential Villa for Mr. Pandian, Chennai",
     clientOrArchitect:
       "THE CUBE ARCHITECT, No. 9B Tall trees Appartment, Avvai nagar Chennai-41",
     constructionPattern: "Ground +1 Floor",
@@ -322,7 +325,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-14",
     sNo: "14",
     projectName:
-      "PROPOSED COMMERCIAL BUILDING FOR Mr.BHARAT SHAH AT T NAGAR, CHENNAI",
+      "Proposed Commercial Building for Mr. Bharat Shah at T. Nagar, Chennai",
     clientOrArchitect:
       "M/s. CHITALE& SONS. ARCHITECTS,INTERIOR Dhon building 827, Anna salai chenna-02",
     constructionPattern: "Stilt + 5 floors",
@@ -338,7 +341,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-15",
     sNo: "15",
     projectName:
-      "Proposed Residencial building, Harmony farm at uthandi, chennai",
+      "Proposed Residential Building, Harmony Farm at Uthandi, Chennai",
     clientOrArchitect:
       "M/s. CHITALE& SONS. ARCHITECTS,INTERIOR Dhon building 827, Anna salai chenna-02",
     constructionPattern: "Ground +1 Floor",
@@ -353,8 +356,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-16",
     sNo: "16",
-    projectName:
-      "Proposed Residential building for Mr. Venkatesh & family Residence.",
+    projectName: "Proposed Residence for Mr. Venkatesh & Family",
     clientOrArchitect:
       "THE CUBE ARCHITECT, No. 9B Tall trees Appartment, Avvai nagar Chennai-41",
     constructionPattern: "Ground + 2 Floor",
@@ -369,7 +371,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-17",
     sNo: "17",
-    projectName: "Proposed Old age home at neelangarai - block- A&B.",
+    projectName: "Proposed Old Age Home at Neelangarai, Blocks A & B",
     clientOrArchitect:
       "BHOOMI& BUILDING Pvt ltd No.6 Padmanabha nagar 2nd street Adyar-20",
     constructionPattern: "Ground + 2 Floor",
@@ -377,14 +379,14 @@ export const PKM_PROJECTS: Project[] = [
     scopeOfWork: "Plumbing & Electrical Design",
     disciplineScope: "Plumbing & Electrical",
     category: "Hospitality & Healthcare",
-    location: "Adyar, Chennai",
+    location: "Neelangarai, Chennai",
     section: "pkm_designed",
     yearFrom: 2021,
   },
   {
     id: "pkm-18",
     sNo: "18",
-    projectName: "Proposed Guest house Ms. SKYLINE at adyar chennai",
+    projectName: "Proposed Guest House for M/S. Skyline at Adyar, Chennai",
     clientOrArchitect:
       "BHOOMI& BUILDING Pvt ltd No.6 Padmanabha nagar 2nd street Adyar-20",
     constructionPattern: "Ground + 1 Floor",
@@ -400,7 +402,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-19",
     sNo: "19",
     projectName:
-      "Proposed Residential Building at T.Ponnambalam salai, Kolapakkam village.( CHOZHA HOMES)",
+      "Proposed Residential Building at T. Ponnambalam Salai, Kolapakkam (Chozha Homes)",
     clientOrArchitect: "Anand Developers Mail. Id office@ananddeveloper.com",
     constructionPattern: "Stilt + 5 Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -415,11 +417,11 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-20",
     sNo: "20",
     projectName:
-      "PROPOSED RESIDENCIAL BUILDING FOR Ms SRM MEDICAL COLLEGE CAMPUS TRICHY DOUBLE BED QUARTERS",
+      "Proposed Double Bed Quarters, SRM Medical College Campus, Trichy",
     clientOrArchitect: "SRM-TRICHY CAMPUS",
     constructionPattern: "Ground +13 Floor",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Residential",
     location: "Trichy, Tamil Nadu",
@@ -429,7 +431,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-21",
     sNo: "21",
-    projectName: "PROPOSED KALYAN AMUSEMENT PARK AT VILLIVAKKAM CHENNAI",
+    projectName: "Proposed Kalyan Amusement Park at Villivakkam, Chennai",
     clientOrArchitect: "C K Entertainments Pvt Villivakkam",
     constructionPattern: "ground floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -443,7 +445,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-22",
     sNo: "22",
-    projectName: "Proposed Palani Admin Office at Palani Dindugal",
+    projectName: "Proposed Admin Office at Palani, Dindigul",
     clientOrArchitect:
       "Studio Inai, Architect 5TH Floor Hotel Golden tower, #78 EVR Periyar salai, Chenna-3",
     constructionPattern: "Stilt + 1 Floor",
@@ -459,22 +461,22 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-23",
     sNo: "23",
     projectName:
-      "PROPOSED COMMERCIAL BUILDING AT CHENNAI M/S CITYSCAPE ATR NAVALUR",
+      "Proposed Commercial Building for M/S. Cityscape ATR at Navalur, Chennai",
     clientOrArchitect:
       "BHOOMI& BUILDING Pvt ltd No.6 Padmanabha nagar 2nd street Adyar-20",
     constructionPattern: "Stilt +5Floor",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork: "Plumbing, Electrical & fire fighting Design",
+    scopeOfWork: "Plumbing, Electrical & Fire Fighting Design",
     disciplineScope: "Comprehensive MEP",
     category: "Commercial",
-    location: "Adyar, Chennai",
+    location: "Navalur, Chennai",
     section: "pkm_designed",
     yearFrom: 2021,
   },
   {
     id: "pkm-24",
     sNo: "24",
-    projectName: "Proposed Residential building for Mr. VEDANDA AT Bangaluru",
+    projectName: "Proposed Residential Building for Mr. Vedanda at Bengaluru",
     clientOrArchitect:
       "THE CUBE ARCHITECT, No. 9B Tall trees Appartment, Avvai nagar Chennai-41",
     constructionPattern: "Ground + 1 Floor",
@@ -489,7 +491,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-25",
     sNo: "25",
-    projectName: "PROPOSED RESIDENTIAL BUILDING AT WEST MAMBALAM",
+    projectName: "Proposed Residential Building at West Mambalam",
     clientOrArchitect:
       "KRAFT DESIGN REVOLUTION (M) LLP, 320 VALLUVAR KOTTAM HEIGH ROAD, NUNGAMBAKKAM",
     constructionPattern: "Ground +3 Floor",
@@ -504,12 +506,12 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-26",
     sNo: "26",
-    projectName: "PROPOSED SCHOOL AT SAVITHA GROUP",
+    projectName: "Proposed School for Savitha Group",
     clientOrArchitect: "KRITI ARCHITECT, RANGARAJAPURAM KODAMBAKKAM",
     constructionPattern:
       "SCHOOL BUILDING, HOSTAL BUILDING ANF AUDITIORIUM BUILDING WITH CAMPUS",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Institutional & Public",
     location: "Tamil Nadu, India",
@@ -520,11 +522,11 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-27",
     sNo: "27",
     projectName:
-      "RENOVATION AND MODERNIZATION OF EXISTING NAVIGATIONAL LOCK ON EPC MODE AT FARAKKA, WEST BENGAL.",
+      "Renovation and Modernisation of the Navigational Lock at Farakka, West Bengal (EPC)",
     clientOrArchitect: "L&T GIO STRUCTURE",
     constructionPattern: "QUARTES TYPE-3,4 AND MAIN CONTROL BUILDING",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Metro & Transit",
     location: "Farakka, West Bengal",
@@ -534,12 +536,12 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-28",
     sNo: "28",
-    projectName: "Proposed Residential Appartment Building at Trichi",
+    projectName: "Proposed Residential Apartment Building at Trichy",
     clientOrArchitect:
       "SRINATH. SRIKO ASSOCIATES, #821 Mount poonamallee heigh road, Porur-116 srikoassociates@gmail.com",
     constructionPattern: "Basement,stilt plus five floor",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Residential",
     location: "Trichy, Tamil Nadu",
@@ -547,25 +549,9 @@ export const PKM_PROJECTS: Project[] = [
     yearFrom: 2021,
   },
   {
-    id: "pkm-29",
-    sNo: "29",
-    projectName:
-      "Proposed Residential Building at T. Ponnambalam salai, Kolapakkam village.",
-    clientOrArchitect: "Anand Developers Mail. Id office@ananddeveloper.com",
-    constructionPattern: "stilt + 5 floors",
-    mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork: "Plumbing Design",
-    disciplineScope: "Plumbing",
-    category: "Residential",
-    location: "Kolapakkam, Chennai",
-    section: "pkm_designed",
-    yearFrom: 2021,
-  },
-  {
     id: "pkm-30",
     sNo: "30",
-    projectName:
-      "Proposed Residential building Ms. SAMS\u2019 ILLAM at Chennai",
+    projectName: "Proposed Residential Building, Sams’ Illam at Chennai",
     clientOrArchitect:
       "THE CUBE ARCHITECT, No. 9B Tall trees Appartment, Avvai nagar Chennai-41",
     constructionPattern: "Ground + 1 Floor",
@@ -581,7 +567,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-31",
     sNo: "31",
     projectName:
-      "Proposed Manufacturing unit of HAITIAN at Sricity-Andhra Pradesh",
+      "Proposed Manufacturing Unit for Haitian at Sri City, Andhra Pradesh",
     clientOrArchitect:
       "K&K CONSULTANTS .Old no.4A, New no 9, First street- KV Colony, West mambalam, Chennai- 600 033",
     constructionPattern: "Ground + mezzanine floor",
@@ -597,7 +583,7 @@ export const PKM_PROJECTS: Project[] = [
     id: "pkm-32",
     sNo: "32",
     projectName:
-      "Proposed Factory building M/s K. K. NAG at Sricity-Andhra Pradesh.",
+      "Proposed Factory Building for M/S. K.K. Nag at Sri City, Andhra Pradesh",
     clientOrArchitect:
       "K&K CONSULTANTS .Old no.4A, New no 9, First street- KV Colony, West mambalam, Chennai- 600 033",
     constructionPattern: "Ground + mezzanine floor",
@@ -612,7 +598,7 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-33",
     sNo: "33",
-    projectName: "Proposed Residential building Ms. Aghal apartment at Chennai",
+    projectName: "Proposed Residential Building, Aghal Apartment at Chennai",
     clientOrArchitect: "M/s. Quality homes, Saligramam",
     constructionPattern: "Ground +3 Floor",
     mepConsultant: "PKM CONSULTANTS",
@@ -626,12 +612,12 @@ export const PKM_PROJECTS: Project[] = [
   {
     id: "pkm-34",
     sNo: "34",
-    projectName: "Existing building for M/s RRR Tower -III, guindy , chennai",
+    projectName: "Existing Building for M/S. RRR Tower III, Guindy, Chennai",
     clientOrArchitect:
       "RR Industries limited RR TOWER 3 Thiru vika industrial estate Guindy Chennai 600032",
     constructionPattern: "Two basement , ground + 7 floors",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork: "fire fighting Design",
+    scopeOfWork: "Fire Fighting Design",
     disciplineScope: "Fire Fighting",
     category: "Commercial",
     location: "Guindy, Chennai",
@@ -644,7 +630,7 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
   {
     id: "rev-1",
     sNo: "1",
-    projectName: "INDORE METRO- RADISSON SQUARE STATION",
+    projectName: "Indore Metro: Radisson Square Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -655,11 +641,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-2",
     sNo: "2",
-    projectName: "INDORE METROBHAWARSALA- STATION",
+    projectName: "Indore Metro: Bhawarsala Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -670,11 +657,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-3",
     sNo: "3",
-    projectName: "INDORE METRO MR-10-STATION",
+    projectName: "Indore Metro: MR-10 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -685,11 +673,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-4",
     sNo: "4",
-    projectName: "INDORE METRO IN-02-STATION",
+    projectName: "Indore Metro: IN-02 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -700,11 +689,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-5",
     sNo: "5",
-    projectName: "INDORE METRO IN-03-STATION",
+    projectName: "Indore Metro: IN-03 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -715,11 +705,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-6",
     sNo: "6",
-    projectName: "INDORE METRO SC-03-STATION",
+    projectName: "Indore Metro: SC-03 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -730,11 +721,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-7",
     sNo: "7",
-    projectName: "INDORE METRO SC-05-STATION",
+    projectName: "Indore Metro: SC-05 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -745,11 +737,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-8",
     sNo: "8",
-    projectName: "INDORE METRO SC-04-STATION",
+    projectName: "Indore Metro: SC-04 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -760,11 +753,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-9",
     sNo: "9",
-    projectName: "INDORE METRO SC-06- STATION",
+    projectName: "Indore Metro: SC-06 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -775,11 +769,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-10",
     sNo: "10",
-    projectName: "INDORE METRO GANDHI NAGAR- STATION",
+    projectName: "Indore Metro: Gandhi Nagar Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -790,11 +785,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-11",
     sNo: "11",
-    projectName: "INDORE METRO SC-02-STATION",
+    projectName: "Indore Metro: SC-02 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -805,11 +801,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-12",
     sNo: "12",
-    projectName: "INDORE METRO ISBT- STATION",
+    projectName: "Indore Metro: ISBT Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -820,11 +817,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-13",
     sNo: "13",
-    projectName: "INDORE METRO CHS-STATION",
+    projectName: "Indore Metro: CHS Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -835,11 +833,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-14",
     sNo: "14",
-    projectName: "INDORE METRO SC-01-STATION",
+    projectName: "Indore Metro: SC-01 Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -850,11 +849,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-15",
     sNo: "15",
-    projectName: "INDORE METRO Maghdoot Garden Station",
+    projectName: "Indore Metro: Meghdoot Garden Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -865,11 +865,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-16",
     sNo: "16",
-    projectName: "INDORE METRO VIJAY NAGAR-STATION",
+    projectName: "Indore Metro: Vijay Nagar Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -880,11 +881,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-17",
     sNo: "17",
-    projectName: "INDORE METRO HIRA NAGAR STATION",
+    projectName: "Indore Metro: Hira Nagar Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -895,11 +897,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-18",
     sNo: "18",
-    projectName: "INDORE METRO Bapat Station",
+    projectName: "Indore Metro: Bapat Station",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -910,11 +913,12 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Indore, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-19",
     sNo: "19",
-    projectName: "DEVELOPMENT OF TERMINAL AT GUWAHATI GATEWAY GHAT, ASSAM",
+    projectName: "Development of Terminal at Guwahati Gateway Ghat, Assam",
     clientOrArchitect: "L&T CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Special Structure",
@@ -925,12 +929,13 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Guwahati, Assam",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-20",
     sNo: "20",
     projectName:
-      "Proposed Navy Quoters -DPR for New Four Lane Elevated Road from Chennai Port to Maduravoyal(NH-4) in TamilNadu",
+      "Proposed Navy Quarters, DPR for the Chennai Port to Maduravoyal Elevated Road (NH-4)",
     clientOrArchitect: "L&T CONSTRUCTION",
     reviewHead: "Dr. Proffessor Rhagavan - IITM",
     constructionPattern: "Special Structure",
@@ -941,12 +946,13 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Chennai, Tamil Nadu",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-21",
     sNo: "21",
     projectName:
-      "INTEGRATED RE-DEVELOPMENT OF BHUBANESWAR RAILWAY STATION OF KHURDA ROAD DIVISION OF EAST COAST RAILWAY",
+      "Integrated Redevelopment of Bhubaneswar Railway Station, East Coast Railway",
     clientOrArchitect: "URC CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Infrastructure / Transit Facility",
@@ -957,12 +963,13 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Bhubaneswar, Odisha",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-22",
     sNo: "22",
     projectName:
-      "PROPOSED FACTORY BUILDING FOR M/S. SFC SOLUTION INDIA PVT. LTD.- PHE REPORT",
+      "Proposed Factory Building for M/S. SFC Solution India Pvt. Ltd. (PHE Report)",
     clientOrArchitect:
       "Varsha & Pradeep Architects 1/427, K.C.G College Road, Karapakkam, O.M.R, Chennai 600097 phone:(044)-2978 2637, 2648, 2649.",
     reviewHead: "PKM CONSULTANTS",
@@ -974,40 +981,41 @@ export const REVIEW_CONSULTANT_PROJECTS: Project[] = [
     location: "Chennai, Tamil Nadu",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-23",
     sNo: "23",
     projectName:
-      "AMARAVATI QUANTUM COMPUTING CENTRE (AQCC),AT AMARAVATI CAPITAL CITY",
+      "Amaravati Quantum Computing Centre (AQCC), Amaravati Capital City",
     clientOrArchitect: "L&T CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Special Structure",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork:
-      "Plumbing, Fire Fighting Design, Fire safty and Electrical design",
+    scopeOfWork: "Plumbing, Fire Fighting, Fire Safety & Electrical Design",
     disciplineScope: "Comprehensive MEP",
     category: "Institutional & Public",
     location: "Amaravati, Andhra Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
   {
     id: "rev-24",
     sNo: "24",
     projectName:
-      "ADVAIT LOK (ACHARYA SANKAR MUSEUM COMPLEX AND PARKING) (EPC-2) AT OMKARESHWAR IN DISTRICT KHANDWA, MADHYA PRADESH",
+      "Advait Lok (Acharya Shankar Museum Complex and Parking, EPC-2) at Omkareshwar, Madhya Pradesh",
     clientOrArchitect: "L&T CONSTRUCTION",
     reviewHead: "Dr. Proffessor Maiia - IITM",
     constructionPattern: "Special Structure",
     mepConsultant: "PKM CONSULTANTS",
-    scopeOfWork:
-      "Plumbing, Fire Fighting Design, Fire safty and Electrical design",
+    scopeOfWork: "Plumbing, Fire Fighting, Fire Safety & Electrical Design",
     disciplineScope: "Comprehensive MEP",
     category: "Institutional & Public",
     location: "Omkareshwar, Madhya Pradesh",
     section: "review_consultancy",
     yearFrom: 2022,
+    ongoing: false,
   },
 ];
 
@@ -1016,7 +1024,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-1",
     sNo: "1",
     projectName:
-      "Proposed Commercial Building For M/S. Ravathy Furniture At Perambur, Chennai.",
+      "Proposed Commercial Building for M/S. Revathy Furniture at Perambur, Chennai",
     clientOrArchitect: "M/S. Amar Architecture And Designs Pvt. Ltd.",
     constructionPattern: "2 Basement + Ground + 4 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1030,7 +1038,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-2",
     sNo: "2",
-    projectName: "Proposed Hotel Building For M/S. T. M Inn At Kanchipuram",
+    projectName: "Proposed Hotel Building for M/S. T.M. Inn at Kanchipuram",
     clientOrArchitect: "M/S. Amar Architecture And Designs Pvt. Ltd.",
     constructionPattern: "Ground + 5 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1044,7 +1052,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-3",
     sNo: "3",
-    projectName: "Proposed Residencial Building At Nungambakkam, Chennai",
+    projectName: "Proposed Residential Building at Nungambakkam, Chennai",
     clientOrArchitect: "M/S. Archive",
     constructionPattern: "Ground + 3 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1058,7 +1066,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-4",
     sNo: "4",
-    projectName: "Proposed Residencial Building For Mr. Raj Kumar At Chennai",
+    projectName: "Proposed Residential Building for Mr. Raj Kumar at Chennai",
     clientOrArchitect: "M/S. Amar Architecture And Designs Pvt. Ltd.",
     constructionPattern: "Ground + 3 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1073,7 +1081,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-5",
     sNo: "5",
     projectName:
-      "Proposed Restaurant Cum Hospital Building For Dr. Sharanya Reddy At Kattupakkan, Chennai.",
+      "Proposed Restaurant cum Hospital Building for Dr. Sharanya Reddy at Kattupakkam, Chennai",
     clientOrArchitect: "M/S. Diastyle",
     constructionPattern: "Ground + 3 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1087,8 +1095,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-6",
     sNo: "6",
-    projectName:
-      "Proposed Interior For Foliage Caf\u00e9 At Ttk Nagar, Chennai",
+    projectName: "Proposed Interior for Foliage Café at TTK Nagar, Chennai",
     clientOrArchitect: "M/S. Pencil & Monk",
     constructionPattern: "Ground Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1102,7 +1109,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-7",
     sNo: "11",
-    projectName: "Proposed Residencial Building At Chidambaram",
+    projectName: "Proposed Residential Building at Chidambaram",
     clientOrArchitect: "M/S. Sangetha",
     constructionPattern: "Ground + 1 Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1116,7 +1123,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-8",
     sNo: "14",
-    projectName: "Proposed Residencial Building At Jayalakshmipuram At Chennai",
+    projectName: "Proposed Residential Building at Jayalakshmipuram, Chennai",
     clientOrArchitect: "M/S. Design Squares",
     constructionPattern: "Stilt + 5 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1131,7 +1138,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-9",
     sNo: "15",
     projectName:
-      "Proposed Commercial Building M/S. Maruthi Super Market At Aranthangi",
+      "Proposed Commercial Building for M/S. Maruthi Super Market at Aranthangi",
     clientOrArchitect: "M/S. Amar Architecture And Designs Pvt. Ltd.",
     constructionPattern: "Basement + 4 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1146,7 +1153,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-10",
     sNo: "19",
     projectName:
-      "Proposed Office Building M/S. Zebronics At Annasalai, Chennai",
+      "Proposed Office Building for M/S. Zebronics at Anna Salai, Chennai",
     clientOrArchitect: "M/S. House Of Lines",
     constructionPattern: "Stilt + 4 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1160,7 +1167,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-11",
     sNo: "20",
-    projectName: "Proposed Hospitel Building M/S. Aruna At Verudhunagar",
+    projectName: "Proposed Hospital Building for M/S. Aruna at Virudhunagar",
     clientOrArchitect: "M/S. Amar Architecture And Designs Pvt. Ltd.",
     constructionPattern:
       "Basement + 2 Floors - Hospitel Basement + 4 Floors Hostal",
@@ -1168,7 +1175,7 @@ export const JS_PROJECTS: Project[] = [
     scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
-    location: "Tamil Nadu, India",
+    location: "Virudhunagar, Tamil Nadu",
     section: "js_consultants",
     yearFrom: 2021,
   },
@@ -1176,7 +1183,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-12",
     sNo: "21",
     projectName:
-      "Proposed Residencial Appartment For Carrington Plot- Client Boomi& Buildings",
+      "Proposed Residential Apartment at Carrington Plot for Boomi & Buildings",
     clientOrArchitect: "M/S. The Cube Architect",
     constructionPattern: "Stilt + 2 Floors Five Number Of Building",
     mepConsultant: "JS CONSULTANTS",
@@ -1190,7 +1197,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-13",
     sNo: "22",
-    projectName: "Proposed Mall M/S. Ramachandiran At Marthandam",
+    projectName: "Proposed Mall for M/S. Ramachandiran at Marthandam",
     clientOrArchitect: "M/S. Pd Syns Architect",
     constructionPattern: "Three Basement, Ground + 4 Floors",
     mepConsultant: "JS CONSULTANTS",
@@ -1204,7 +1211,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-14",
     sNo: "26",
-    projectName: "Proposed Residencial Building At Kilpauk, Chennai",
+    projectName: "Proposed Residential Building at Kilpauk, Chennai",
     clientOrArchitect: "M/S. House Of Lines",
     constructionPattern: "Ground + 2 Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1218,7 +1225,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-15",
     sNo: "27",
-    projectName: "Proposed Residencial Building Ms. Vijashree At Bangaluru",
+    projectName: "Proposed Residential Building for Ms. Vijashree at Bengaluru",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Ground + 2 Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1233,7 +1240,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-16",
     sNo: "28",
     projectName:
-      "Proposed Fodd Court Container For M/S. Gpn At Velapanchavadi, Chennai",
+      "Proposed Food Court Container for M/S. GPN at Velappanchavadi, Chennai",
     clientOrArchitect:
       "M/S. Diastyle Architect and Interior design. #65, 12th Avenue ashok nagar chennai-83",
     constructionPattern: "Ground Floor",
@@ -1248,7 +1255,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-17",
     sNo: "29",
-    projectName: "Proposed Residencial Building At Nagarcoil",
+    projectName: "Proposed Residential Building at Nagercoil",
     clientOrArchitect: "M/S. Amar Architecture And Designs Pvt. Ltd.",
     constructionPattern: "Ground + 2 Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1262,7 +1269,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-18",
     sNo: "44",
-    projectName: "Proposed Residencial Building Mr.Murugesan at Kolathur",
+    projectName: "Proposed Residential Building for Mr. Murugesan at Kolathur",
     clientOrArchitect:
       "M/S. Diastyle Architect and Interior design. #65, 12th Avenue ashok nagar chennai-83",
     constructionPattern: "Ground + 3 Floor",
@@ -1277,7 +1284,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-19",
     sNo: "45",
-    projectName: "Proposed Residencial Building SHUBHA,DHA at Tambaram",
+    projectName: "Proposed Residential Building, Shubha DHA at Tambaram",
     clientOrArchitect:
       "M/S. RSA Rajappa shobana Architect #10 BM Garden Alwarpet chennai-18 Architect",
     constructionPattern: "Ground + 3 Floor",
@@ -1292,7 +1299,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-20",
     sNo: "46",
-    projectName: "Proposed Residencial Building YAMUNACHARYA MANDAPAM",
+    projectName: "Proposed Residential Building, Yamunacharya Mandapam",
     clientOrArchitect: "Ms. RAMANUJACHARYA Construction Pvt.ltd",
     constructionPattern: "Ground + 5 Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1307,7 +1314,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-21",
     sNo: "47",
     projectName:
-      "Proposed Zoning of Old age home for ELDERLY at Arpakkam Kanchipuram",
+      "Proposed Old Age Home Zoning for the Elderly at Arpakkam, Kanchipuram",
     clientOrArchitect:
       "Ms. DESIGNS INC CHENNAI 119 FIRST FLOOR TELLUS Avenue Indira gandhi street Raja kilpakkam chennai-73",
     constructionPattern: "25 villas and Aminities",
@@ -1323,26 +1330,26 @@ export const JS_PROJECTS: Project[] = [
     id: "js-22",
     sNo: "48",
     projectName:
-      "PROPOSED COMMERCIAL BUILDING AT BENGALURU CHENNAI HWY ROAD KANCHIPURAM",
+      "Proposed Commercial Building on Bengaluru–Chennai Highway, Kanchipuram",
     clientOrArchitect:
       "Chettinaad design, Architecture, Interior design 31/14 Cenotoph road first street Alwarpet",
     constructionPattern: "Basement, Ground + 1 Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
-    location: "Bengaluru, Karnataka",
+    location: "Kanchipuram, Tamil Nadu",
     section: "js_consultants",
     yearFrom: 2021,
   },
   {
     id: "js-23",
     sNo: "49",
-    projectName: "PROPOSED COMMERCIAL BUILDING AT SEEVARAM, PERUNGUDI CHENNAI",
+    projectName: "Proposed Commercial Building at Seevaram, Perungudi, Chennai",
     clientOrArchitect: "NVA",
     constructionPattern: "Stilt + 3 Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
     location: "Perungudi, Chennai",
@@ -1352,7 +1359,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-24",
     sNo: "57",
-    projectName: "PROPOSED RESIDENTIAL APPARTMENT Y-140 ANNANAGAR CHENNAI",
+    projectName: "Proposed Residential Apartment at Y-140, Anna Nagar, Chennai",
     clientOrArchitect: "A+V Architect plus value Kodambakkam",
     constructionPattern: "Stilt + 5 Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1367,7 +1374,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-25",
     sNo: "58",
     projectName:
-      "PROPOSED RESIDENTIAL BUILDING AT SHNOY NAGAR Chennai- M/S NOVTOJ BUILDER",
+      "Proposed Residential Building at Shenoy Nagar, Chennai for M/S. Novtoj Builder",
     clientOrArchitect: "M/S. Novtoj Builder",
     constructionPattern: "Stilt + 4Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1381,7 +1388,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-26",
     sNo: "0",
-    projectName: "PROPOSED SLAUGHTER HOUSE AT PERAMBUR, CHENNAI",
+    projectName: "Proposed Slaughter House at Perambur, Chennai",
     clientOrArchitect: "RAYAN IBRAHIM ARCHITECT PVT LTD Annasalai chenna-2",
     constructionPattern: "ground floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1395,14 +1402,14 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-27",
     sNo: "60",
-    projectName: "Proposed Residential building for Mr. Dinesh at Korattur",
+    projectName: "Proposed Residential Building for Mr. Dinesh at Korattur",
     clientOrArchitect: "M/s. AQUA HOMES Architect. Annanagar west chennai-40",
     constructionPattern: "Ground +2 Floor",
     mepConsultant: "JS CONSULTANTS",
     scopeOfWork: "Plumbing Design",
     disciplineScope: "Plumbing",
     category: "Residential",
-    location: "Anna Nagar, Chennai",
+    location: "Korattur, Chennai",
     section: "js_consultants",
     yearFrom: 2021,
   },
@@ -1410,7 +1417,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-28",
     sNo: "61",
     projectName:
-      "PROPOSED RENOVATION OF INTERIORS @ SEETHAPATHY CLINIC RAYAPETTAH",
+      "Proposed Interior Renovation of Seethapathy Clinic, Royapettah",
     clientOrArchitect:
       "M/S. RSA Rajappa shobana Architect #10 BM Garden Alwarpet chennai-18 Architect",
     constructionPattern: "Ground + 3 Floor",
@@ -1418,18 +1425,18 @@ export const JS_PROJECTS: Project[] = [
     scopeOfWork: "Plumbing Design",
     disciplineScope: "Plumbing",
     category: "Hospitality & Healthcare",
-    location: "Alwarpet, Chennai",
+    location: "Royapettah, Chennai",
     section: "js_consultants",
     yearFrom: 2021,
   },
   {
     id: "js-29",
     sNo: "62",
-    projectName: "PROPOSED SHOWROOM JHARSUGUDA AT ODISHA",
+    projectName: "Proposed Showroom at Jharsuguda, Odisha",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Ground +2 Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "fire fighting Design",
+    scopeOfWork: "Fire Fighting Design",
     disciplineScope: "Fire Fighting",
     category: "Commercial",
     location: "Jharsuguda, Odisha",
@@ -1439,21 +1446,21 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-30",
     sNo: "63",
-    projectName: "PROPOSED YAMUNACHARYA MANDABAM-AT TRUPATHI",
+    projectName: "Proposed Yamunacharya Mandapam at Tirupati",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Ground +5 Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
-    location: "Tamil Nadu, India",
+    location: "Tirupati, Andhra Pradesh",
     section: "js_consultants",
     yearFrom: 2021,
   },
   {
     id: "js-31",
     sNo: "64",
-    projectName: "PROPOSED V-HOUSE PROJECT AT THIRUVERKADU - CHENNAI",
+    projectName: "Proposed V-House Project at Thiruverkadu, Chennai",
     clientOrArchitect: "M/S. Amar Architecture And Designs Pvt. Ltd.",
     constructionPattern: "Ground +1 Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1467,8 +1474,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-32",
     sNo: "65",
-    projectName:
-      "PROJECT: PROPOSED GUEST HOUSE, MAILAM COLLEGE CAMPUS AT TINDIVANAM",
+    projectName: "Proposed Guest House, Mailam College Campus at Tindivanam",
     clientOrArchitect:
       "Shomli Interiors, Industrial estate, Moulivakkam chenna-125",
     constructionPattern: "Ground +1 Floor",
@@ -1481,56 +1487,24 @@ export const JS_PROJECTS: Project[] = [
     yearFrom: 2021,
   },
   {
-    id: "js-33",
-    sNo: "66",
-    projectName:
-      "PROPOSED ZONING OF OLD AGE HOME FOR ELDERLY AT ARPAKKAM, KANCHIPURAM",
-    clientOrArchitect:
-      "Designs Inc Chennai, 119, 1st Floor, Tellus Avenue, Indira Gandhi Street, Rajakilpakkam, Chennai - 73.",
-    constructionPattern: "22 villa, kitchen with dining and enterance building",
-    mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing Design",
-    disciplineScope: "Plumbing",
-    category: "Hospitality & Healthcare",
-    location: "Kanchipuram, Tamil Nadu",
-    section: "js_consultants",
-    yearFrom: 2021,
-  },
-  {
-    id: "js-34",
-    sNo: "67",
-    projectName:
-      "PROPOSED COMMERCIAL BUILDING AT BENGALURU CHENNAI HWY ROAD , KANCHIPURAM",
-    clientOrArchitect:
-      "Chettinaad design, Architecture, Interior design 31/14 Cenotoph road first street Alwarpet",
-    constructionPattern: "basement + floors",
-    mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
-    disciplineScope: "Plumbing & Fire Fighting",
-    category: "Commercial",
-    location: "Bengaluru, Karnataka",
-    section: "js_consultants",
-    yearFrom: 2021,
-  },
-  {
     id: "js-35",
     sNo: "68",
-    projectName: "PROPOSED COMMERCIAL BUILDING AT SEEVARAM PERUNKUDI CHENNAI",
+    projectName: "Proposed Commercial Building at Seevaram, Perungudi, Chennai",
     clientOrArchitect:
       "VIKRAM Architect & designer. B14- Gagamalika apt, Adyar-",
     constructionPattern: "Stilt + 3Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
-    location: "Adyar, Chennai",
+    location: "Perungudi, Chennai",
     section: "js_consultants",
     yearFrom: 2021,
   },
   {
     id: "js-36",
     sNo: "69",
-    projectName: "PROPOSED RESIDENTIAL BUILDING Y-140 AT ANNA NAGAR. CHEAANI.",
+    projectName: "Proposed Residential Building at Y-140, Anna Nagar, Chennai",
     clientOrArchitect: "M/S. Novtoj Builder",
     constructionPattern: "Stilt + 4Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1545,12 +1519,12 @@ export const JS_PROJECTS: Project[] = [
     id: "js-37",
     sNo: "70",
     projectName:
-      "PROPOSED COMMERCIAL BUILDING AT PARAVELLORE CHENNAI M/S POORVIKA",
+      "Proposed Commercial Building for M/S. Poorvika at Paravellore, Chennai",
     clientOrArchitect:
       "Chettinaad design, Architecture, Interior design 31/14 Cenotoph road first street Alwarpet",
     constructionPattern: "Stilt + 3Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
     location: "Alwarpet, Chennai",
@@ -1561,27 +1535,27 @@ export const JS_PROJECTS: Project[] = [
     id: "js-38",
     sNo: "71",
     projectName:
-      "Proposed Residencial Appartbulding AT Alagappa road purasavakkam, cheaani",
+      "Proposed Residential Apartment Building at Alagappa Road, Purasawalkam, Chennai",
     clientOrArchitect:
       "Chettinaad design, Architecture, Interior design 31/14 Cenotoph road first street Alwarpet",
     constructionPattern: "Stilt +5Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Residential",
-    location: "Alwarpet, Chennai",
+    location: "Purasawalkam, Chennai",
     section: "js_consultants",
     yearFrom: 2021,
   },
   {
     id: "js-39",
     sNo: "72",
-    projectName: "PROPOSED COMMERCIAL BUILDING AT TRICHY M/S POORVIKA",
+    projectName: "Proposed Commercial Building for M/S. Poorvika at Trichy",
     clientOrArchitect:
       "Chettinaad design, Architecture, Interior design 31/14 Cenotoph road first street Alwarpet",
     constructionPattern: "BASEMENT + 2Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
     location: "Trichy, Tamil Nadu",
@@ -1591,12 +1565,12 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-40",
     sNo: "73",
-    projectName: "PROPOSED COMMERCIAL BUILDING AT CHENNAI M/S POTHYS",
+    projectName: "Proposed Commercial Building for M/S. Pothys at Chennai",
     clientOrArchitect:
       "Aravind varuna associates.#149, CHAMIERS ROAD, RA PURAM , CHENNAI - 600 028 PH. 2445 1290 / 91 / 92 www.arvindvaruna.in",
     constructionPattern: "3 BASEMENT+ GROUND +7 FLOORS",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
     location: "Chennai, Tamil Nadu",
@@ -1607,7 +1581,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-41",
     sNo: "76",
     projectName:
-      "PROPOSED FOOD COURT BUILDING FOR Mr. SURESH AT, GREENWAYS ROAD, THIDEER NAGAR, RAJA ANNAMALAI PURAM,CHENNAI-600 028.",
+      "Proposed Food Court Building for Mr. Suresh at Greenways Road, R.A. Puram, Chennai",
     clientOrArchitect:
       "M/s. CHITALE& SONS. ARCHITECTS,INTERIOR Dhon building 827, Anna salai chenna-02",
     constructionPattern: "GROUND FLOOR",
@@ -1622,7 +1596,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-42",
     sNo: "77",
-    projectName: "PROPOSED TEXTILES BUILDING M/S SHOBHA AT OMR CHENNAI",
+    projectName: "Proposed Textiles Building for M/S. Shobha at OMR, Chennai",
     clientOrArchitect: "M/S. Pd Syns Architect",
     constructionPattern: "GROUND FLOOR + 3 FLOORS",
     mepConsultant: "JS CONSULTANTS",
@@ -1637,7 +1611,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-43",
     sNo: "78",
     projectName:
-      "PROPOSED RESIDENTIAL BUILDING H BLOCK AT ANNA NAGAR. CHEAANI.",
+      "Proposed Residential Building at H Block, Anna Nagar, Chennai",
     clientOrArchitect: "M/S. Novtoj Builder",
     constructionPattern: "Stilt + 4Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1651,7 +1625,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-44",
     sNo: "79",
-    projectName: "PROPOSED RESIDENTIAL BUILDING Mr. NAVAMANI AT THENI",
+    projectName: "Proposed Residential Building for Mr. Navamani at Theni",
     clientOrArchitect:
       "M/S. Pd Syns Architect. A-9, 5A - OLYIMPIA GRANDE, PALLAVARAM, CHENNAI - 43",
     constructionPattern: "GROUND+ 2 FLOORS",
@@ -1666,8 +1640,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-45",
     sNo: "80",
-    projectName:
-      "PROPOSED ADDITION & ALTERATION TO THE EXISTING FOR HARMONY FARM AT UTHANDI.",
+    projectName: "Proposed Addition and Alteration to Harmony Farm at Uthandi",
     clientOrArchitect:
       "M/s. CHITALE& SONS. ARCHITECTS,INTERIOR Dhon building 827, Anna salai chenna-02",
     constructionPattern: "Ground + 1 Floor",
@@ -1682,7 +1655,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-46",
     sNo: "81",
-    projectName: "PROPOSED RESIDENTIAL APPARTMENT AT WEST MAMBALAM",
+    projectName: "Proposed Residential Apartment at West Mambalam",
     clientOrArchitect:
       "B.SRIKKANTH 106, MAJESTIC COLONY, VALASARAVAKKAM, CHENNAI - 600 087 MOBILE: 9444136721",
     constructionPattern: "GROUND FLOOR + 3 FLOORS",
@@ -1697,7 +1670,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-47",
     sNo: "82",
-    projectName: "PROPOSED RESIDENCE BUILDING MR. GV AT BOAT CLUB ROAD,CHENNAI",
+    projectName: "Proposed Residence for Mr. G.V. at Boat Club Road, Chennai",
     clientOrArchitect:
       "C.R.Narayana Rao ( Consultants ) Private Limited, No. 10, Karpagambal Nagar, Mylapore, Chennai-600 004.",
     constructionPattern: "GROUND+ 2 FLOORS",
@@ -1713,7 +1686,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-48",
     sNo: "83",
     projectName:
-      "PROJECT: PROPOSED COMMERCIAL BUILDING M/S GG ORGANICS AT KILKATTALAI",
+      "Proposed Commercial Building for M/S. GG Organics at Kilkattalai",
     clientOrArchitect: "Direct Client",
     constructionPattern: "GROUND+ 4 FLOORS",
     mepConsultant: "JS CONSULTANTS",
@@ -1727,7 +1700,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-49",
     sNo: "84",
-    projectName: "PROPOSED COMMERCIAL BUILDING M/S POTHYS AT POONAMALLEE",
+    projectName: "Proposed Commercial Building for M/S. Pothys at Poonamallee",
     clientOrArchitect:
       "M/S. Pd Syns Architect. A-9, 5A - OLYIMPIA GRANDE, PALLAVARAM, CHENNAI - 43",
     constructionPattern: "GROUND+ 2 FLOORS",
@@ -1742,7 +1715,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-50",
     sNo: "50",
-    projectName: "PROPOSED RESIDENCIAL BUILDING M/S Nova Ramala Avenue",
+    projectName: "Proposed Residential Building, M/S. Nova Ramala Avenue",
     clientOrArchitect: "Direct Client",
     constructionPattern: "STILT +3 FLOORS",
     mepConsultant: "JS CONSULTANTS",
@@ -1756,7 +1729,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-51",
     sNo: "86",
-    projectName: "PROPOSED COMMERCIAL BUILDING -M/S JEYACHANDRAN AVADI",
+    projectName: "Proposed Commercial Building for M/S. Jeyachandran at Avadi",
     clientOrArchitect:
       "M/S. Pd Syns Architect. A-9, 5A - OLYIMPIA GRANDE, PALLAVARAM, CHENNAI - 43",
     constructionPattern: "GROUND+ 3 FLOORS",
@@ -1771,7 +1744,8 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-52",
     sNo: "52",
-    projectName: "PROPOSED HOTEL BUILDING M/S GC @ TRINO SRILANKA",
+    projectName:
+      "Proposed Hotel Building for M/S. GC at Trincomalee, Sri Lanka",
     clientOrArchitect:
       "M/S. Pd Syns Architect. A-9, 5A - OLYIMPIA GRANDE, PALLAVARAM, CHENNAI - 43",
     constructionPattern: "GROUND+ 4 FLOORS",
@@ -1786,11 +1760,11 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-53",
     sNo: "53",
-    projectName: "Lokmat Bahia Restaurant,",
+    projectName: "Lokmat Bahia Restaurant",
     clientOrArchitect: "Direct Client",
     constructionPattern: "GROUND FLOOR ONLY",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "FIRE FIGHTING",
+    scopeOfWork: "Fire Fighting Design",
     disciplineScope: "Fire Fighting",
     category: "Hospitality & Healthcare",
     location: "Tamil Nadu, India",
@@ -1800,7 +1774,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-54",
     sNo: "54",
-    projectName: "WIPRO AT KOLKATHA",
+    projectName: "Wipro Office at Kolkata",
     clientOrArchitect: "Direct Client",
     constructionPattern: "GROUND+ 3 FLOORS",
     mepConsultant: "JS CONSULTANTS",
@@ -1814,7 +1788,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-55",
     sNo: "55",
-    projectName: "COMMERCILA BUILDING AT T NAGAR",
+    projectName: "Commercial Building at T. Nagar, Chennai",
     clientOrArchitect: "C.R.Narayana Rao ( Consultants ) Private Limited",
     constructionPattern: "GROUND+ 4 FLOORS",
     mepConsultant: "JS CONSULTANTS",
@@ -1828,7 +1802,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-56",
     sNo: "56",
-    projectName: "Sri Venkateswara Jewellery at Namakka",
+    projectName: "Sri Venkateswara Jewellery at Namakkal",
     clientOrArchitect: "Direct Client",
     constructionPattern: "GROUND+ 1 FLOORS",
     mepConsultant: "JS CONSULTANTS",
@@ -1843,7 +1817,7 @@ export const JS_PROJECTS: Project[] = [
     id: "js-57",
     sNo: "57",
     projectName:
-      "PROPOSED RESIDENTIAL BUILDING -F BLOCK AT ANNA NAGAR. CHEAANI.",
+      "Proposed Residential Building at F Block, Anna Nagar, Chennai",
     clientOrArchitect: "M/S. Novtoj Builder",
     constructionPattern: "Stilt + 4Floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1857,7 +1831,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-58",
     sNo: "58",
-    projectName: "SSS KALYANA MAHAL @ GUMDIPOONDI",
+    projectName: "SSS Kalyana Mahal at Gummidipoondi",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Not Specified",
     mepConsultant: "JS CONSULTANTS",
@@ -1871,7 +1845,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-59",
     sNo: "59",
-    projectName: "PROPOSE DMARRAGE HALL VEPPAMPATTU",
+    projectName: "Proposed Marriage Hall at Veppampattu",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Not Specified",
     mepConsultant: "JS CONSULTANTS",
@@ -1885,11 +1859,11 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-60",
     sNo: "60",
-    projectName: "CDR INFRACON OFFICE AT MADURAI",
+    projectName: "CDR Infracon Office at Madurai",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Stilt + 4Floor",
     mepConsultant: "JS CONSULTANTS",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Commercial",
     location: "Madurai, Tamil Nadu",
@@ -1899,7 +1873,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-61",
     sNo: "61",
-    projectName: "CHENNAI METRO RAIL LIMITED saithapet office",
+    projectName: "Chennai Metro Rail Limited Office at Saidapet",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Basement , ground and first floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1913,7 +1887,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-62",
     sNo: "62",
-    projectName: "POTHYS - KANCHIPURAM",
+    projectName: "Pothys Showroom at Kanchipuram",
     clientOrArchitect: "Direct Client",
     constructionPattern: "Two basement, ground + first floor",
     mepConsultant: "JS CONSULTANTS",
@@ -1927,7 +1901,7 @@ export const JS_PROJECTS: Project[] = [
   {
     id: "js-63",
     sNo: "63",
-    projectName: "Mr. swaminathan residance.",
+    projectName: "Residence for Mr. Swaminathan at Bengaluru",
     clientOrArchitect:
       "MILESTONE DESIGN STUDIO #419, 4th Floor, 9th Main Rd, HAL 2nd Stage,near indiranagar club, Indiranagar, Bengaluru, Karnataka 560008. Ph: +919740253328",
     constructionPattern: "GROUND+ 1 FLOORS",
@@ -1946,7 +1920,7 @@ export const OTHER_PROJECTS: Project[] = [
     id: "other-1",
     sNo: "8",
     projectName:
-      "Proposed Interior Work For Brigate Wtc Omr It Expressway At Rajiv Gandi Salai, Chennai",
+      "Proposed Interior Work for Brigade WTC, OMR IT Expressway, Chennai",
     clientOrArchitect: "M/S. M Moser Associates",
     constructionPattern: "17,18 & 19 Th Floor",
     mepConsultant: "SS CONSULTANTS",
@@ -1961,7 +1935,7 @@ export const OTHER_PROJECTS: Project[] = [
     id: "other-2",
     sNo: "9",
     projectName:
-      "Proposed Interior Work For Dlf Block-8 3Rd Floor For M/S. Bds Vircon At Chennai",
+      "Proposed Interior Work for M/S. BDS Vircon, DLF Block 8, 3rd Floor, Chennai",
     clientOrArchitect: "M/S. Designtude Studio Pvt. Ltd",
     constructionPattern: "3Rd Floor",
     mepConsultant: "SS CONSULTANTS",
@@ -1975,7 +1949,7 @@ export const OTHER_PROJECTS: Project[] = [
   {
     id: "other-3",
     sNo: "76",
-    projectName: "PROPOSED COMMERCIAL BUILDING AT muttukadu",
+    projectName: "Proposed Commercial Building at Muttukadu",
     clientOrArchitect: "Confidential / Inhouse",
     constructionPattern: "Ground + 1 Floor",
     mepConsultant: "M/s . EXCEL DESIGN ENGINEERS...",
@@ -1990,12 +1964,12 @@ export const OTHER_PROJECTS: Project[] = [
     id: "other-4",
     sNo: "83",
     projectName:
-      "PROPOSED INDUSTRIAL FACILITY AT ANUPPAMPATTU VILLAGE PONNARI, CHENNAI",
+      "Proposed Industrial Facility at Anuppampattu Village, Ponneri",
     clientOrArchitect:
       "Land tech AEPC Private limited. Neru nagar OMR Parungudi, chennai",
     constructionPattern: "Factory building",
     mepConsultant: "Inhouse",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Industrial & Warehousing",
     location: "Ponneri, Tamil Nadu",
@@ -2005,7 +1979,7 @@ export const OTHER_PROJECTS: Project[] = [
   {
     id: "other-5",
     sNo: "84",
-    projectName: "Proposed Residential building at Kovilambakkam",
+    projectName: "Proposed Residential Building at Kovilambakkam",
     clientOrArchitect:
       "Land tech AEPC Private limited. Neru nagar OMR Parungudi, chennai",
     constructionPattern: "Ground + 2 Floor",
@@ -2013,7 +1987,7 @@ export const OTHER_PROJECTS: Project[] = [
     scopeOfWork: "Plumbing Design",
     disciplineScope: "Plumbing",
     category: "Residential",
-    location: "OMR, Chennai",
+    location: "Kovilambakkam, Chennai",
     section: "partner_inhouse",
     yearFrom: 2021,
   },
@@ -2021,12 +1995,12 @@ export const OTHER_PROJECTS: Project[] = [
     id: "other-6",
     sNo: "85",
     projectName:
-      "M/s. PASTEUR HEALTHCARE PRIVATE LTD CONSTRUCTION OF INDUSTRIAL BUILDING AT SIPCOT, SRIPERUMBUDUR -C VILLAGE",
+      "Industrial Building for M/S. Pasteur Healthcare Pvt. Ltd. at SIPCOT Sriperumbudur",
     clientOrArchitect:
       "Land tech AEPC Private limited. Neru nagar OMR Parungudi, chennai",
     constructionPattern: "Factory building",
     mepConsultant: "Inhouse",
-    scopeOfWork: "fire fighting Design",
+    scopeOfWork: "Fire Fighting Design",
     disciplineScope: "Fire Fighting",
     category: "Industrial & Warehousing",
     location: "Sriperumbudur, Tamil Nadu",
@@ -2036,13 +2010,12 @@ export const OTHER_PROJECTS: Project[] = [
   {
     id: "other-7",
     sNo: "86",
-    projectName:
-      "ROPOSED CONSTRUCTION OF INDUSTRIAL BUILDING AT KATRAMPAKKAM VILLAGE - BUILDING-2&3",
+    projectName: "Proposed Industrial Buildings 2 & 3 at Katrampakkam Village",
     clientOrArchitect:
       "Land tech AEPC Private limited. Neru nagar OMR Parungudi, chennai",
     constructionPattern: "Factory building",
     mepConsultant: "Inhouse",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Industrial & Warehousing",
     location: "Katrampakkam, Tamil Nadu",
@@ -2052,12 +2025,12 @@ export const OTHER_PROJECTS: Project[] = [
   {
     id: "other-8",
     sNo: "87",
-    projectName: "PROPOSED CONSTRUCTION OF INDUSTRIAL BUILDING AT KUTHAMPAKKAM",
+    projectName: "Proposed Industrial Building at Kuthampakkam",
     clientOrArchitect:
       "Land tech AEPC Private limited. Neru nagar OMR Parungudi, chennai",
     constructionPattern: "Factory building",
     mepConsultant: "Inhouse",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Industrial & Warehousing",
     location: "Kuthampakkam, Tamil Nadu",
@@ -2067,16 +2040,15 @@ export const OTHER_PROJECTS: Project[] = [
   {
     id: "other-9",
     sNo: "88",
-    projectName:
-      "PROPOSED CONSTRUCTTION OF INDUSTRUAL BUILDING AT SRI PERUMBADUR- BUILDING-B&C",
+    projectName: "Proposed Industrial Buildings B & C at Sriperumbudur",
     clientOrArchitect:
       "Land tech AEPC Private limited. Neru nagar OMR Parungudi, chennai",
     constructionPattern: "Factory building",
     mepConsultant: "Inhouse",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Industrial & Warehousing",
-    location: "OMR, Chennai",
+    location: "Sriperumbudur, Tamil Nadu",
     section: "partner_inhouse",
     yearFrom: 2021,
   },
@@ -2084,12 +2056,12 @@ export const OTHER_PROJECTS: Project[] = [
     id: "other-10",
     sNo: "89",
     projectName:
-      "PROPOSED FACTORY BUILDING AT POCHAMPALLI, BURGUR-SIPCOT- RPPL",
+      "Proposed Factory Building for RPPL at SIPCOT Pochampalli, Bargur",
     clientOrArchitect:
       "Land tech AEPC Private limited. Neru nagar OMR Parungudi, chennai",
     constructionPattern: "Factory building",
     mepConsultant: "Inhouse",
-    scopeOfWork: "Plumbing & fire fighting Design",
+    scopeOfWork: "Plumbing & Fire Fighting Design",
     disciplineScope: "Plumbing & Fire Fighting",
     category: "Industrial & Warehousing",
     location: "Pochampalli, Tamil Nadu",

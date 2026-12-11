@@ -9,6 +9,8 @@
 # 4. Commit and push. The post appears on /blog, the home page and the sitemap.
 
 title: Your article title
+# Optional: shorter title for Google, 42 characters max
+seoTitle: Short title for search
 description: One or two sentences for the card and Google results, about 150 characters.
 date: 2026-12-03
 author: PKM Consultants

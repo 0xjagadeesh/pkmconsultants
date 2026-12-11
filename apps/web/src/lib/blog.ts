@@ -14,6 +14,8 @@ import { convertToSlug } from "@/utils";
  *
  * Front matter (between the --- lines at the top of the file):
  *   title:       required
+ *   seoTitle:    optional, short title for Google (≤ 42 characters, the
+ *                " | PKM Consultants" suffix brings it to about 60)
  *   description: required, 150–160 characters (shown on cards and in Google)
  *   date:        required, YYYY-MM-DD
  *   author:      optional, defaults to "PKM Consultants"
@@ -35,10 +37,13 @@ export type BlogPost = Blog & {
   headings: BlogHeading[];
   /** File modified time, used as dateModified and in the sitemap */
   updatedAt: string;
+  /** Short title for the browser tab and Google (≤ 42 characters) */
+  seoTitle: string | null;
 };
 
 type FrontMatter = {
   title?: string;
+  seoTitle?: string;
   description?: string;
   date?: string | Date;
   author?: string;
@@ -113,6 +118,7 @@ function readPost(fileName: string): BlogPost | null {
     _id: slug,
     slug: `/blog/${slug}`,
     title: front.title,
+    seoTitle: front.seoTitle ?? null,
     description: front.description ?? null,
     publishedAt: toIsoDate(front.date),
     author: front.author ?? DEFAULT_AUTHOR,

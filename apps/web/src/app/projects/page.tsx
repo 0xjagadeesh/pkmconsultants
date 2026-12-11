@@ -5,9 +5,9 @@ import {
   type ProjectRow,
   ProjectStack2,
 } from "@/components/blocks/project-stack-2";
+import { PageJsonLd } from "@/components/json-ld";
 import {
   ALL_PROJECTS,
-  type DisciplineScope,
   PROJECT_CATEGORIES,
   PROJECT_SECTION_LABEL,
 } from "@/data/pkm-portfolio";
@@ -24,37 +24,13 @@ const code = (index: number) => `P${String(index + 1).padStart(3, "0")}`;
 const cleanTitle = (title: string) => title.trim().replace(/\.$/, "");
 
 /**
- * Portfolio entries have no project photos, so each row shows the drawing
- * for its discipline. Alt text says so rather than implying a site photo.
+ * Portfolio entries have no project photos, so every row shows the same
+ * default image of a PKM-branded building.
  */
-const DISCIPLINE_IMAGE: Record<DisciplineScope, { src: string; alt: string }> =
-  {
-    Plumbing: {
-      src: "/images/building-white-concrete.webp",
-      alt: "White residential tower with stacked balconies",
-    },
-    "Fire Fighting": {
-      src: "/images/building-high-rise.webp",
-      alt: "Glass high-rise office towers",
-    },
-    Electrical: { src: "/images/electrical.webp", alt: "Electrical panels" },
-    "Plumbing & Fire Fighting": {
-      src: "/images/building-glass-facades.webp",
-      alt: "Glass facades of commercial buildings",
-    },
-    "Plumbing & Electrical": {
-      src: "/images/building-teal-towers.webp",
-      alt: "Twin residential high-rise towers",
-    },
-    "Comprehensive MEP": {
-      src: "/images/building-glass-corner.webp",
-      alt: "Modern glass office building",
-    },
-    Other: {
-      src: "/images/building-dusk.webp",
-      alt: "Commercial building at dusk",
-    },
-  };
+const PROJECT_DEFAULT_IMAGE = {
+  src: "/images/pkm-building-default.webp",
+  alt: "White office building with the PKM Consultants logo near the top",
+};
 
 /** Portfolio rows; PKM's role and the consultant of record are always shown. */
 const PORTFOLIO_ROWS: ProjectRow[] = ALL_PROJECTS.map((project, i) => ({
@@ -66,7 +42,8 @@ const PORTFOLIO_ROWS: ProjectRow[] = ALL_PROJECTS.map((project, i) => ({
   location: project.location,
   year: project.yearFrom,
   role: PROJECT_SECTION_LABEL[project.section],
-  image: DISCIPLINE_IMAGE[project.disciplineScope],
+  image: PROJECT_DEFAULT_IMAGE,
+  ongoing: project.ongoing,
   consultant:
     project.mepConsultant.toUpperCase() === "PKM CONSULTANTS"
       ? undefined
@@ -76,6 +53,15 @@ const PORTFOLIO_ROWS: ProjectRow[] = ALL_PROJECTS.map((project, i) => ({
 export default function ProjectsPage() {
   return (
     <>
+      <PageJsonLd
+        description="MEPF design projects by PKM Consultants across residential, commercial, metro, industrial, healthcare and institutional buildings."
+        items={PORTFOLIO_ROWS.map((row) => ({
+          name: row.location ? `${row.title} (${row.location})` : row.title,
+        }))}
+        name="MEPF Design Projects Portfolio"
+        path="/projects"
+        type="CollectionPage"
+      />
       <ProjectStack2
         categories={[...PROJECT_CATEGORIES]}
         projects={PORTFOLIO_ROWS}

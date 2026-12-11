@@ -7,7 +7,7 @@ import { MethodHero } from "@/components/blocks/method-hero";
 import { PageCta2 } from "@/components/blocks/page-cta-2";
 import { ParallaxBand } from "@/components/blocks/parallax-band";
 import { ProcessSteps } from "@/components/blocks/process-steps";
-import { ServiceNavList } from "@/components/blocks/service-nav-list";
+import { ServiceNavList2 } from "@/components/blocks/service-nav-list-2";
 import { ValuePillars } from "@/components/value-pillars";
 import {
   APPROACH_BAND,
@@ -76,7 +76,7 @@ export default function HowWeWorkPage() {
 
       {/* <ParallaxBand alt={APPROACH_BAND.alt} src={APPROACH_BAND.src} /> */}
 
-      <ServiceNavList
+      <ServiceNavList2
         items={DISCIPLINES}
         label="Disciplines"
         title={["The method covers", "every MEPF discipline"]}

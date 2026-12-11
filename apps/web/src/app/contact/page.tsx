@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { LocationBlock, PKM_OFFICES } from "@/components/blocks/location-block";
 import { SectionLabel } from "@/components/blocks/section-label";
+import { PageJsonLd } from "@/components/json-ld";
 import { MaskRevealText } from "@/components/mask-reveal-text";
 import { pageMetadata } from "@/lib/page-metadata";
 import { ContactStepsForm } from "./_components/contact-steps-form";
@@ -18,6 +19,12 @@ const office = PKM_OFFICES[0];
 export default function ContactPage() {
   return (
     <>
+      <PageJsonLd
+        description="Contact PKM Consultants, MEPF design consultants in Chennai, about HVAC, plumbing, electrical, fire protection and ELV design."
+        name="Contact PKM Consultants"
+        path="/contact"
+        type="ContactPage"
+      />
       {/* ── Enquiry: intro + 3-step form ── */}
       <section className="border-[#121212]/15 border-b bg-[#f7fbff] text-[#121212]">
         <div className="grid grid-cols-1 pt-24 lg:grid-cols-[35%_minmax(0,1fr)] lg:pt-36 xl:grid-cols-[480px_minmax(0,1fr)]">

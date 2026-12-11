@@ -1,5 +1,6 @@
 ---
 title: "When Should Architects Bring in the MEPF Consultant? (Earlier Than You Think)"
+seoTitle: "When to Hire an MEPF Consultant"
 description: Why architects should appoint the MEPF consultant at concept stage, what goes wrong when services join late, and what to decide at each design stage.
 date: 2026-12-03
 author: PKM Consultants

@@ -37,8 +37,8 @@ export const APPROACH_DELIVERS = {
     "The result is a more predictable project: fewer revisions, fewer site changes and clearer approvals.",
   ],
   image: {
-    src: "/images/certification.webp",
-    alt: "Engineer marking up a coordinated services drawing",
+    src: "/images/sld-tablet-markup.webp",
+    alt: "Engineer marking up an electrical single line diagram on a tablet",
   },
 };
 
@@ -111,8 +111,9 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Plans, sections and shaft details for every discipline, drawn together and issued as one consistent set.",
     href: "/services",
     buttonLabel: "Our services",
-    image: "/images/building-white-curves.webp",
-    imageAlt: "Curved white building facade",
+    image: "/images/deliverable-3d-model.webp",
+    imageAlt:
+      "3D MEPF model of an office floor with coordinated ducts and pipes",
   },
   {
     id: "calculations",
@@ -121,8 +122,9 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Load calculations, single line diagrams, pump and tank sizing, and bills of quantities ready for tender.",
     href: "/services/electrical",
     buttonLabel: "Electrical design",
-    image: "/images/electrical.webp",
-    imageAlt: "Electrical panels sized from load calculations",
+    image: "/images/deliverable-calculator.webp",
+    imageAlt:
+      "Engineer working out figures on a calculator over building drawings",
   },
   {
     id: "approvals",
@@ -131,8 +133,9 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
       "Drawings and documentation prepared for fire NOC and statutory approvals, with support through authority comments.",
     href: "/services/fps",
     buttonLabel: "Fire protection",
-    image: "/images/building-high-rise.webp",
-    imageAlt: "Glass high-rise towers",
+    image: "/images/deliverable-approved-stamp.webp",
+    imageAlt:
+      "Drawing title block ticked approved with an MEP coordination stamp",
   },
 ];
 

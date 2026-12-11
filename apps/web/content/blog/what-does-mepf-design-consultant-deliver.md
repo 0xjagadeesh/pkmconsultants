@@ -1,5 +1,6 @@
 ---
 title: "What Does an MEPF Design Consultant Deliver? Drawings, BOQ and Site Support Explained"
+seoTitle: "What Does an MEPF Consultant Deliver?"
 description: The full list of what an MEPF design consultant delivers at each stage, from load calculations and approval drawings to BOQ, GFC drawings and site support.
 date: 2026-12-05
 author: PKM Consultants

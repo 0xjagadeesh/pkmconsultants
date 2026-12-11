@@ -13,13 +13,14 @@ import { StatsStrip } from "@/components/blocks/stats-strip";
 import { JsonLdScript } from "@/components/json-ld";
 import { PKM_COMPANY, PKM_CONTACT } from "@/data/pkm-contact";
 import { ALL_PROJECTS, SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
+import { shareImageUrl } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
 
 const PAGE_TITLE = "About PKM Consultants | MEPF Design Consultants in Chennai";
 const PAGE_DESCRIPTION =
   "PKM Consultants is a Chennai MEPF design firm coordinating HVAC, plumbing, electrical, fire and ELV design for buildings across India.";
 const PAGE_URL = `${getBaseUrl()}/about`;
-const OG_IMAGE = `${getBaseUrl()}/images/about-hero-bg.webp`;
+const OG_IMAGE = `${getBaseUrl()}${shareImageUrl("/images/about-hero-bg.webp")}`;
 
 export const metadata: Metadata = {
   // absolute: skip the "%s | PKM Consultants" template, the brand is already in the title

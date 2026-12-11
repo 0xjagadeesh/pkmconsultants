@@ -1,5 +1,6 @@
 ---
 title: "How to Choose an MEPF Consultant in Chennai: A Checklist for Architects and Builders"
+seoTitle: "How to Choose an MEPF Consultant in Chennai"
 description: A practical checklist for architects and builders hiring an MEPF consultant in Chennai, from experience and codes to drawings, approvals and site support.
 date: 2026-12-07
 author: PKM Consultants

@@ -1,8 +1,12 @@
 import type {
   Article,
+  CollectionPage,
+  ContactPage,
   ContactPoint,
+  ItemList,
   Organization,
   Person,
+  ProfessionalService,
   WebPage,
   WebSite,
   WithContext,
@@ -10,6 +14,7 @@ import type {
 
 import { PKM_COMPANY, PKM_CONTACT } from "@/data/pkm-contact";
 import type { BlogPost } from "@/lib/blog";
+import { DEFAULT_SHARE_IMAGE, shareImageUrl } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
 
 /** Site owner details used in structured data (matches footer / contact). */
@@ -69,14 +74,35 @@ export function ArticleJsonLd({ post }: { post: BlogPost }) {
   );
 }
 
+/** Stable id so every page's structured data points at the same business */
+const organizationId = () => `${getBaseUrl()}/#organization`;
+
 // Organization JSON-LD Component — PKM Consultants details live in code.
+// Typed as ProfessionalService (a LocalBusiness) so Google can use it for
+// local searches such as "MEPF consultant in Chennai".
 export function OrganizationJsonLd() {
   const baseUrl = getBaseUrl();
 
-  const organizationJsonLd: WithContext<Organization> = {
+  const organizationJsonLd: WithContext<ProfessionalService> = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProfessionalService",
+    "@id": organizationId(),
     name: PKM_ORGANIZATION.name,
+    image: `${baseUrl}${shareImageUrl(DEFAULT_SHARE_IMAGE.url)}`,
+    logo: `${baseUrl}/icons/apple-touch-icon.png`,
+    areaServed: [
+      { "@type": "City", name: "Chennai" },
+      { "@type": "State", name: "Tamil Nadu" },
+      { "@type": "Country", name: "India" },
+    ],
+    knowsAbout: [
+      "MEPF design",
+      "HVAC design",
+      "Plumbing and public health engineering",
+      "Fire protection design",
+      "Electrical design",
+      "ELV and fire alarm design",
+    ],
     description: PKM_ORGANIZATION.description,
     url: baseUrl,
     email: PKM_ORGANIZATION.email,
@@ -103,6 +129,56 @@ export function OrganizationJsonLd() {
   };
 
   return <JsonLdScript data={organizationJsonLd} id="organization-json-ld" />;
+}
+
+type PageJsonLdProps = {
+  /** "CollectionPage" for lists (projects, blog), "ContactPage" for contact */
+  type: "CollectionPage" | "ContactPage";
+  name: string;
+  description: string;
+  /** Route path, e.g. "/projects" */
+  path: string;
+  /** Items listed on the page; a link is optional */
+  items?: { name: string; path?: string }[];
+};
+
+// Page-level JSON-LD for list and contact pages, tied to the business above
+export function PageJsonLd({
+  type,
+  name,
+  description,
+  path,
+  items,
+}: PageJsonLdProps) {
+  const baseUrl = getBaseUrl();
+  const url = `${baseUrl}${path}`;
+  const itemList: ItemList | undefined = items?.length
+    ? {
+        "@type": "ItemList",
+        numberOfItems: items.length,
+        itemListElement: items.map((item, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: item.name,
+          url: item.path ? `${baseUrl}${item.path}` : undefined,
+        })),
+      }
+    : undefined;
+
+  const data: WithContext<CollectionPage | ContactPage> = {
+    "@context": "https://schema.org",
+    "@type": type,
+    name,
+    description,
+    url,
+    isPartOf: { "@type": "WebSite", url: baseUrl } as WebSite,
+    about: { "@id": organizationId() } as Organization,
+    mainEntity: itemList,
+  };
+
+  return (
+    <JsonLdScript data={data} id={`page-json-ld${path.replace(/\//g, "-")}`} />
+  );
 }
 
 // Website JSON-LD Component

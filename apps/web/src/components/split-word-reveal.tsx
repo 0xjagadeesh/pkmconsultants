@@ -1,7 +1,8 @@
 "use client";
 
-import { type ElementType, useEffect, useRef } from "react";
 import gsap from "gsap";
+import { type ElementType, useEffect, useRef } from "react";
+
 import { MOTION_OK } from "@/lib/motion";
 
 interface SplitWordRevealProps {
@@ -107,9 +108,12 @@ export function SplitWordReveal({
               <span className="swr-top" style={{ display: "block" }}>
                 {word}
               </span>
-              {/* Hover layer — CSS default keeps it hidden; GSAP overrides on hover */}
+              {/* Hover layer — CSS default keeps it hidden; GSAP overrides on hover.
+                  The word is drawn from data-word so the HTML (and Google)
+                  reads each word once, not twice. */}
               <span
-                className="swr-bottom"
+                className="swr-bottom before:content-[attr(data-word)]"
+                data-word={word}
                 style={{
                   display: "block",
                   position: "absolute",
@@ -119,9 +123,7 @@ export function SplitWordReveal({
                   color: hoverColor,
                   transform: "translateY(110%)",
                 }}
-              >
-                {word}
-              </span>
+              />
             </span>
             {i < words.length - 1 && " "}
           </span>

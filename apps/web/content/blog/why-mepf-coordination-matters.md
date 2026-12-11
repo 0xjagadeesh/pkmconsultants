@@ -1,5 +1,6 @@
 ---
 title: Why MEPF coordination matters before construction starts
+seoTitle: "Why MEPF Coordination Matters"
 description: How coordinating HVAC, plumbing, electrical and fire services on drawings early prevents site clashes, rework and approval delays.
 date: 2026-12-03
 author: PKM Consultants

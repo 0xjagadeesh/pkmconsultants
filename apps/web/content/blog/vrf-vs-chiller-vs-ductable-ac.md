@@ -1,6 +1,7 @@
 ---
 title: "VRF vs Chiller vs Ductable AC: Choosing the Right HVAC System for Your Building"
-description: How VRF, chilled water and ductable split AC systems compare on cost, efficiency, space and maintenance, and which suits apartments, offices, malls and hospitals.
+seoTitle: "VRF vs Chiller vs Ductable AC"
+description: "VRF, chilled water or ductable AC? How they compare on cost, efficiency, space and upkeep, and which suits apartments, offices, malls and hospitals."
 date: 2026-11-30
 author: PKM Consultants
 image: /images/hvac-ceiling-services.webp

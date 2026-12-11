@@ -1,6 +1,7 @@
 ---
 title: "NBC 2016 Fire Safety Requirements for High-Rise Buildings: A Builder's Guide"
-description: A plain-language guide to the main NBC 2016 fire and life safety requirements for high-rise buildings in India, from exits and fire lifts to sprinklers and refuge areas.
+seoTitle: "NBC 2016 Fire Safety for High-Rises"
+description: "A plain guide to NBC 2016 fire and life safety rules for high-rise buildings in India: exits, fire lifts, sprinklers and refuge areas."
 date: 2026-12-01
 author: PKM Consultants
 image: /images/residential-tower-balconies.webp

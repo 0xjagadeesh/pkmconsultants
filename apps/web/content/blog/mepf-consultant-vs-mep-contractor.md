@@ -1,6 +1,7 @@
 ---
 title: "MEPF Consultant vs MEP Contractor: Who Does What on Your Building Project"
-description: The difference between an MEPF design consultant and an MEP contractor, what each is responsible for, and why separating design from installation protects your project.
+seoTitle: "MEPF Consultant vs MEP Contractor"
+description: "MEPF design consultant vs MEP contractor: what each is responsible for, and why keeping design separate from installation protects your project."
 date: 2026-12-06
 author: PKM Consultants
 image: /images/proven-experience-site.webp
