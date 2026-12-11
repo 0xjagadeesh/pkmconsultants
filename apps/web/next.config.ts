@@ -15,9 +15,15 @@ const nextConfig: NextConfig = {
   images: {
     minimumCacheTTL: 31_536_000,
   },
-  // The method page moved from /how-we-work to /approach
   redirects: async () => [
+    // The method page moved from /how-we-work to /approach
     { source: "/how-we-work", destination: "/approach", permanent: true },
+    // Old site URL that search engines still list
+    {
+      source: "/plumbing-design",
+      destination: "/services/phe",
+      permanent: true,
+    },
   ],
 };
 
