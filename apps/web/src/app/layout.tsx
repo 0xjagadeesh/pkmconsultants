@@ -1,6 +1,7 @@
 import "@workspace/ui/globals.css";
 
 import type { Metadata } from "next";
+import Script from "next/script";
 
 import { Footer } from "@/components/footer";
 import { CombinedJsonLd } from "@/components/json-ld";
@@ -14,6 +15,8 @@ import {
   shareImageUrl,
 } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
+
+const GA_MEASUREMENT_ID = "G-Z9L94ZCP94";
 
 const SITE_DESCRIPTION =
   "PKM Consultants – MEPF design and engineering consultancy based in Chennai, India.";
@@ -122,6 +125,17 @@ export default function RootLayout({
           <NoImageDrag />
           <CombinedJsonLd includeOrganization includeWebsite />
         </Providers>
+        {/* Google Analytics (gtag.js) */}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+        </Script>
       </body>
     </html>
   );
