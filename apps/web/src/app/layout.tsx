@@ -55,10 +55,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/pkm-icon.svg", type: "image/svg+xml" },
+      { url: "/icons/pkm-icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
+    apple: "/icons/pkm-apple-icon.png",
   },
 };
 

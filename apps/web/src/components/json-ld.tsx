@@ -89,7 +89,7 @@ export function OrganizationJsonLd() {
     "@id": organizationId(),
     name: PKM_ORGANIZATION.name,
     image: `${baseUrl}${shareImageUrl(DEFAULT_SHARE_IMAGE.url)}`,
-    logo: `${baseUrl}/icons/apple-touch-icon.png`,
+    logo: `${baseUrl}/icons/pkm-icon-512.png`,
     areaServed: [
       { "@type": "City", name: "Chennai" },
       { "@type": "State", name: "Tamil Nadu" },
