@@ -2083,7 +2083,7 @@ export const ALL_PROJECTS: Project[] = [
 ];
 
 export const PROJECT_SECTION_LABEL: Record<ProjectSection, string> = {
-  pkm_designed: "PKM design",
+  pkm_designed: "PKM Design Studio",
   review_consultancy: "Design review",
   js_consultants: "Associate consultant",
   partner_inhouse: "Partner consultant",
