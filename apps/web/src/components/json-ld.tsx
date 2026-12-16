@@ -21,7 +21,7 @@ import { getBaseUrl } from "@/utils";
 const PKM_ORGANIZATION = {
   name: PKM_COMPANY.name,
   description:
-    "PKM Consultants – MEPF design and engineering consultancy based in Chennai, India.",
+    "PKM Consultants – MEP design and engineering consultancy based in Chennai, India.",
   email: PKM_CONTACT.email.label,
   telephone: PKM_CONTACT.phone.e164,
   address: PKM_CONTACT.address,
@@ -79,7 +79,7 @@ const organizationId = () => `${getBaseUrl()}/#organization`;
 
 // Organization JSON-LD Component — PKM Consultants details live in code.
 // Typed as ProfessionalService (a LocalBusiness) so Google can use it for
-// local searches such as "MEPF consultant in Chennai".
+// local searches such as "MEP consultant in Chennai".
 export function OrganizationJsonLd() {
   const baseUrl = getBaseUrl();
 
@@ -96,7 +96,7 @@ export function OrganizationJsonLd() {
       { "@type": "Country", name: "India" },
     ],
     knowsAbout: [
-      "MEPF design",
+      "MEP design",
       "HVAC design",
       "Plumbing and public health engineering",
       "Fire protection design",

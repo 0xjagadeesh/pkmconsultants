@@ -73,7 +73,7 @@ building gets taller.
 - A fire control room for taller and larger buildings
 
 For choosing between conventional and addressable fire alarm systems, talk to
-your MEPF consultant early, as it affects cabling and control room design.
+your MEP consultant early, as it affects cabling and control room design.
 
 ## 6. Compartmentation and smoke control
 
@@ -101,7 +101,7 @@ your MEPF consultant early, as it affects cabling and control room design.
 
 Most of these items affect the floor plan: staircases, fire lifts, refuge
 areas, tanks, pump rooms and driveways. Adding them late is expensive. See
-[when to bring in the MEPF consultant](/blog/when-to-hire-mepf-consultant)
+[when to bring in the MEP consultant](/blog/when-to-hire-mepf-consultant)
 and our [fire NOC guide for Tamil Nadu](/blog/fire-noc-tamil-nadu-guide).
 
 PKM Consultants designs fire protection and life safety systems for high-rise

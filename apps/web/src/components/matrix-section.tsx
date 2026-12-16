@@ -38,7 +38,7 @@ export interface MatrixSectionProps {
 }
 
 const DEFAULT_IMAGE = "/images/building-white-concrete.webp";
-const DEFAULT_ALT = "MEPF engineering on site";
+const DEFAULT_ALT = "MEP engineering on site";
 
 /**
  * MatrixSection / MatrixSplitSection

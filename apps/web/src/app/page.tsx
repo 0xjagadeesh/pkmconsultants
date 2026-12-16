@@ -14,7 +14,7 @@ import { getAllPosts, toBlogCard } from "@/lib/blog";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "PKM Consultants | MEPF Design Consultants in Chennai",
+  title: "PKM Consultants | MEP Design Consultants in Chennai",
   absoluteTitle: true,
   description:
     "PKM Consultants delivers HVAC, plumbing, electrical, fire protection and ELV design for commercial, industrial and high-rise buildings across India.",
@@ -48,7 +48,7 @@ export default function HomePage() {
               delay={0.2}
               hoverColor="#1a1396"
               stagger={0.1}
-              text="MEPF"
+              text="MEP"
             />
             <SplitWordReveal
               as="p"
@@ -87,7 +87,7 @@ export default function HomePage() {
           <SplitWordReveal
             as="h1"
             className="relative m-0 mb-4 max-w-[18ch] text-left font-extrabold font-metropolis text-[#1e1926] text-[clamp(2rem,5.5vw,3.2rem)] leading-[1.08] tracking-[-0.035em] md:max-w-[22ch] lg:mb-8 lg:ml-[clamp(3rem,12vw,400px)] lg:max-w-none lg:text-right lg:text-[#f7fbff]"
-            text="MEPF design consultants in Chennai, helping you bring your art to life."
+            text="MEP design consultants in Chennai, helping you bring your art to life."
           />
           {/* Mission statement — below lg only (its desktop cell is hidden) */}
           <p className="m-0 mb-8 w-full max-w-[560px] text-left text-[#1e1926] text-[0.95rem] leading-[1.6] sm:text-[1.05rem] lg:hidden">
@@ -108,7 +108,7 @@ export default function HomePage() {
       <BuildingParallax2 />
 
       {/* ══════════════════════════════════════════
-          MEPF EXPLODED VIEW — scroll-triggered 3D
+          MEP EXPLODED VIEW — scroll-triggered 3D
       ══════════════════════════════════════════ */}
       <MepfExplode />
 

@@ -1,7 +1,7 @@
 ---
-title: "When Should Architects Bring in the MEPF Consultant? (Earlier Than You Think)"
-seoTitle: "When to Hire an MEPF Consultant"
-description: Why architects should appoint the MEPF consultant at concept stage, what goes wrong when services join late, and what to decide at each design stage.
+title: "When Should Architects Bring in the MEP Consultant? (Earlier Than You Think)"
+seoTitle: "When to Hire an MEP Consultant"
+description: Why architects should appoint the MEP consultant at concept stage, what goes wrong when services join late, and what to decide at each design stage.
 date: 2026-12-03
 author: PKM Consultants
 image: /images/metal-structure.webp
@@ -9,12 +9,12 @@ imageAlt: Steel structure on a construction site awaiting building services
 featured: false
 ---
 
-On many projects the MEPF consultant is appointed after the architectural
+On many projects the MEP consultant is appointed after the architectural
 plans are nearly fixed, sometimes after the structure is designed. By then the
 services have to squeeze into whatever space is left. The result is lowered
 ceilings, undersized shafts and expensive changes on site.
 
-The short answer: **bring in the MEPF consultant at concept design**, at the
+The short answer: **bring in the MEP consultant at concept design**, at the
 same time as the structural engineer.
 
 ## What goes wrong when services join late
@@ -35,7 +35,7 @@ same time as the structural engineer.
 
 ## What to decide at each stage
 
-| Stage | MEPF input |
+| Stage | MEP input |
 | ----- | ---------- |
 | Concept | System choices, space for plant rooms, shafts and terrace equipment, floor-to-floor height |
 | Schematic design | Load estimates, shaft positions, ceiling zones, transformer and DG sizing |
@@ -44,7 +44,7 @@ same time as the structural engineer.
 | Tender | Specifications, BOQ, tender drawings |
 | Construction | GFC drawings, shop drawing review, site visits |
 
-## Decisions that need the MEPF consultant early
+## Decisions that need the MEP consultant early
 
 ### HVAC system type
 
@@ -79,5 +79,5 @@ levels across the site.
 
 At PKM Consultants we join at concept stage, agree space and systems with the
 architect, then coordinate every service against the structure. Read
-[our approach](/approach), see [why MEPF coordination matters](/blog/why-mepf-coordination-matters),
+[our approach](/approach), see [why MEP coordination matters](/blog/why-mepf-coordination-matters),
 or [contact us](/contact) to bring us in on your next project.

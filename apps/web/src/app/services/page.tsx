@@ -13,9 +13,9 @@ import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MEPF Design Services in Chennai",
+  title: "MEP Design Services in Chennai",
   description:
-    "MEPF design services by PKM Consultants: HVAC, plumbing and public health, HT/LT electrical, fire protection and ELV for buildings across India.",
+    "MEP design services by PKM Consultants: HVAC, plumbing and public health, HT/LT electrical, fire protection and ELV for buildings across India.",
   path: "/services",
   image: {
     url: "/images/electrical.webp",
@@ -49,7 +49,7 @@ export default function ServicesPage() {
         eyebrow="Services"
         intro="One coordinated process for HVAC, plumbing, electrical, fire and ELV design, from load calculations to site support."
         title={[
-          "MEPF design that is",
+          "MEP design that is",
           "coordinated, compliant",
           "and constructible",
         ]}
@@ -61,7 +61,7 @@ export default function ServicesPage() {
         ]}
         image={{
           src: "/images/building-glass-corner.webp",
-          alt: "Modern glass office building with coordinated MEPF services",
+          alt: "Modern glass office building with coordinated MEP services",
         }}
         label="Approach"
         link={{ href: "/approach", label: "See our approach" }}

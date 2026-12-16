@@ -13,8 +13,8 @@ type PageCtaProps = {
  * architectural grid (Enerblock prefooter pattern, PKM colours).
  */
 export function PageCta({
-  narrative = "Tell us about your project and we will advise on the right MEPF scope, codes and timeline.",
-  title = "Start your project with reliable MEPF design",
+  narrative = "Tell us about your project and we will advise on the right MEP scope, codes and timeline.",
+  title = "Start your project with reliable MEP design",
   buttonLabel = "Contact us",
   buttonHref = "/contact",
 }: PageCtaProps) {

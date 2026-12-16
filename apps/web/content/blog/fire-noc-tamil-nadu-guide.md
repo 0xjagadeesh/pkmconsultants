@@ -31,7 +31,7 @@ buildings with higher fire risk or public occupancy, such as:
 
 Whether your building needs one depends on its height, floor area and
 occupancy under the National Building Code (NBC 2016) and the Tamil Nadu
-Combined Development and Building Rules. Your MEPF consultant and architect
+Combined Development and Building Rules. Your MEP consultant and architect
 should confirm this at concept stage.
 
 ## The two main stages
@@ -67,7 +67,7 @@ need the clearance renewed periodically.
    current rules.
 2. **Design fire protection early.** Fire requirements shape staircases,
    lifts, tanks and pump rooms, so they must be in the architecture from the
-   start. See [when to bring in the MEPF consultant](/blog/when-to-hire-mepf-consultant).
+   start. See [when to bring in the MEP consultant](/blog/when-to-hire-mepf-consultant).
 3. **Prepare fire drawings.** Your consultant prepares fire protection and
    life safety drawings with the required details and calculations.
 4. **Submit through the official channel.** Applications are made online
@@ -86,7 +86,7 @@ need the clearance renewed periodically.
 | Fire tender access not workable | Plan driveways and turning radius at concept |
 | Too few or undersized staircases | Check exit requirements early |
 | Tank or pump room too small | Size them from hydraulic calculations |
-| Drawings inconsistent with architecture | Coordinate MEPF and architectural sets |
+| Drawings inconsistent with architecture | Coordinate MEP and architectural sets |
 | Installation differs from approved drawings | Consultant review of shop drawings and site work |
 
 ## What NBC 2016 says

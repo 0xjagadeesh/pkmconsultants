@@ -17,9 +17,9 @@ import {
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MEPF Design Projects Portfolio",
+  title: "MEP Design Projects Portfolio",
   description:
-    "MEPF design projects by PKM Consultants: residential, commercial, metro & transit, industrial, healthcare and institutional buildings across India.",
+    "MEP design projects by PKM Consultants: residential, commercial, metro & transit, industrial, healthcare and institutional buildings across India.",
   path: "/projects",
 });
 
@@ -75,11 +75,11 @@ export default function ProjectsPage() {
   return (
     <>
       <PageJsonLd
-        description="MEPF design projects by PKM Consultants across residential, commercial, metro, industrial, healthcare and institutional buildings."
+        description="MEP design projects by PKM Consultants across residential, commercial, metro, industrial, healthcare and institutional buildings."
         items={PORTFOLIO_ROWS.map((row) => ({
           name: row.location ? `${row.title} (${row.location})` : row.title,
         }))}
-        name="MEPF Design Projects Portfolio"
+        name="MEP Design Projects Portfolio"
         path="/projects"
         type="CollectionPage"
       />

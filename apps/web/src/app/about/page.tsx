@@ -16,9 +16,9 @@ import { ALL_PROJECTS, SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
 import { shareImageUrl } from "@/lib/page-metadata";
 import { getBaseUrl } from "@/utils";
 
-const PAGE_TITLE = "About PKM Consultants | MEPF Design Consultants in Chennai";
+const PAGE_TITLE = "About PKM Consultants | MEP Design Consultants in Chennai";
 const PAGE_DESCRIPTION =
-  "PKM Consultants is a Chennai MEPF design firm coordinating HVAC, plumbing, electrical, fire and ELV design for buildings across India.";
+  "PKM Consultants is a Chennai MEP design firm coordinating HVAC, plumbing, electrical, fire and ELV design for buildings across India.";
 const PAGE_URL = `${getBaseUrl()}/about`;
 const OG_IMAGE = `${getBaseUrl()}${shareImageUrl("/images/about-hero-bg.webp")}`;
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     description: PAGE_DESCRIPTION,
     siteName: "PKM Consultants",
     locale: "en_IN",
-    images: [{ url: OG_IMAGE, alt: "PKM Consultants MEPF design" }],
+    images: [{ url: OG_IMAGE, alt: "PKM Consultants MEP design" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -126,8 +126,8 @@ export default function AboutPage() {
       <PageHero
         backgroundImage={{ src: "/images/about-hero-bg.webp" }}
         eyebrow="About PKM Consultants"
-        intro="A Chennai-based MEPF design firm turning HVAC, plumbing, electrical, fire and ELV design into clash-free, approval-ready drawings."
-        title={["MEPF design consultants", "for buildings that work as one"]}
+        intro="A Chennai-based MEP design firm turning HVAC, plumbing, electrical, fire and ELV design into clash-free, approval-ready drawings."
+        title={["MEP design consultants", "for buildings that work as one"]}
         tone="dark"
       />
 
@@ -138,7 +138,7 @@ export default function AboutPage() {
           "Commercial, industrial, residential, institutional and metro projects across India, from concept design to approval drawings and site support.",
         ]}
         label="Who we are"
-        statement="Our purpose is to deliver MEPF designs that are coordinated, code-compliant and ready for site on every project."
+        statement="Our purpose is to deliver MEP designs that are coordinated, code-compliant and ready for site on every project."
       />
 
       {/* 3. Proof at a glance */}
@@ -148,7 +148,7 @@ export default function AboutPage() {
       <ServiceNavList2
         items={DISCIPLINES}
         label="Disciplines"
-        title={["MEPF engineering", "services we provide"]}
+        title={["MEP engineering", "services we provide"]}
       />
 
       {/* 5. Approach — full method lives on /approach */}
@@ -159,7 +159,7 @@ export default function AboutPage() {
           ]}
           image={{
             src: "/images/mepf-coordination-model.webp",
-            alt: "Coordinated 3D MEPF model with ducts, pipes and cable trays between floor beams",
+            alt: "Coordinated 3D MEP model with ducts, pipes and cable trays between floor beams",
           }}
           imageAspect="aspect-[2/1] sm:aspect-[3/1] lg:aspect-[4/1]"
           label="Our approach"

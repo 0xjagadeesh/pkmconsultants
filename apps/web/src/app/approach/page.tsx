@@ -24,9 +24,9 @@ import { SCOPE_OF_SERVICES } from "@/data/pkm-portfolio";
 import { pageMetadata } from "@/lib/page-metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Approach: MEPF Design Method",
+  title: "Our Approach: MEP Design Method",
   description:
-    "PKM Consultants' MEPF design method: load calculations, coordinated drawings, code review, approval drawings and site support in one workflow.",
+    "PKM Consultants' MEP design method: load calculations, coordinated drawings, code review, approval drawings and site support in one workflow.",
   path: "/approach",
   image: {
     url: "/images/metal-structure.webp",
@@ -79,7 +79,7 @@ export default function HowWeWorkPage() {
       <ServiceNavList2
         items={DISCIPLINES}
         label="Disciplines"
-        title={["The method covers", "every MEPF discipline"]}
+        title={["The method covers", "every MEP discipline"]}
       />
 
       <PageCta2 />

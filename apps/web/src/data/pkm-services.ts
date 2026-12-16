@@ -220,7 +220,7 @@ export const SERVICE_DETAILS: Record<ServiceSlug, ServiceDetail> = {
           "Designs everything that moves water through a building: supply, drainage, sewerage, pumping and rainwater harvesting.",
       },
       {
-        question: "Can you design plumbing without the other MEPF services?",
+        question: "Can you design plumbing without the other MEP services?",
         answer:
           "Yes. PHE is one of the disciplines we most often design on its own, alongside the architect and other consultants.",
       },

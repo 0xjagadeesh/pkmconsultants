@@ -16,7 +16,7 @@ export function shareImageUrl(src: string) {
 /** Share image used when a page has no photo of its own */
 export const DEFAULT_SHARE_IMAGE = {
   url: "/images/building-1.webp",
-  alt: "PKM Consultants: MEPF design for commercial and high-rise buildings",
+  alt: "PKM Consultants: MEP design for commercial and high-rise buildings",
 };
 
 type PageMetadataInput = {

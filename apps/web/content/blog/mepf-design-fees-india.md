@@ -1,7 +1,7 @@
 ---
-title: "MEPF Design Fees in India: How Consultants Price Residential and Commercial Projects"
-seoTitle: "MEPF Design Fees in India Explained"
-description: How MEPF design consultants in India price their fees, the main pricing models, what drives the cost and how to compare quotes fairly.
+title: "MEP Design Fees in India: How Consultants Price Residential and Commercial Projects"
+seoTitle: "MEP Design Fees in India Explained"
+description: How MEP design consultants in India price their fees, the main pricing models, what drives the cost and how to compare quotes fairly.
 date: 2026-12-04
 author: PKM Consultants
 image: /images/why-operating-costs.webp
@@ -9,9 +9,9 @@ imageAlt: Engineer checking load and cost figures on a calculator
 featured: false
 ---
 
-"How much does MEPF design cost?" is one of the first questions architects and
+"How much does MEP design cost?" is one of the first questions architects and
 builders ask. The honest answer is that it depends on the building and on what
-is included. This guide explains how consultants in India usually price MEPF
+is included. This guide explains how consultants in India usually price MEP
 design, what pushes the fee up or down, and how to compare quotes so you are
 not comparing different scopes.
 
@@ -25,7 +25,7 @@ Watch for how basements, terraces and service floors are counted.
 
 ### 2. Percentage of the services cost
 
-The fee is a percentage of the estimated (or final) cost of the MEPF
+The fee is a percentage of the estimated (or final) cost of the MEP
 installation. It scales with the complexity of the services, but it can reward
 higher-cost designs, so agree how the base cost is fixed.
 
@@ -71,10 +71,10 @@ equipment. See [7 common MEP mistakes that increase construction cost](/blog/mep
 
 > Compare scopes first, then fees.
 
-## How to compare MEPF quotes
+## How to compare MEP quotes
 
 1. Send every consultant the same brief: drawings, area, building type and services required.
-2. Ask each to list deliverables by stage (see [what an MEPF consultant delivers](/blog/what-does-mepf-design-consultant-deliver)).
+2. Ask each to list deliverables by stage (see [what an MEP consultant delivers](/blog/what-does-mepf-design-consultant-deliver)).
 3. Check what is excluded: approvals, BOQ, site visits, revisions.
 4. Ask how many site visits are included and what extra visits cost.
 5. Agree a payment schedule linked to stages, not dates.

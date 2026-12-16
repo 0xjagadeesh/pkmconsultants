@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { ContactStepsForm } from "./_components/contact-steps-form";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact an MEPF Consultant in Chennai",
+  title: "Contact an MEP Consultant in Chennai",
   description:
-    "Tell PKM Consultants about your project. We advise on MEPF design scope for HVAC, plumbing, electrical, fire protection and ELV systems across India.",
+    "Tell PKM Consultants about your project. We advise on MEP design scope for HVAC, plumbing, electrical, fire protection and ELV systems across India.",
   path: "/contact",
 });
 
@@ -20,7 +20,7 @@ export default function ContactPage() {
   return (
     <>
       <PageJsonLd
-        description="Contact PKM Consultants, MEPF design consultants in Chennai, about HVAC, plumbing, electrical, fire protection and ELV design."
+        description="Contact PKM Consultants, MEP design consultants in Chennai, about HVAC, plumbing, electrical, fire protection and ELV design."
         name="Contact PKM Consultants"
         path="/contact"
         type="ContactPage"
@@ -39,7 +39,7 @@ export default function ContactPage() {
                 text="Tell us about your project"
               />
               <p className="m-0 mt-8 max-w-[40ch] text-[#555555] text-[1.02rem] leading-[1.7]">
-                Share a few details and we will advise on the right MEPF design
+                Share a few details and we will advise on the right MEP design
                 scope, codes and timeline for your building.
               </p>
             </div>

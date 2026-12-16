@@ -12,9 +12,9 @@ export const SERVICE_FAQS: FaqItem[] = [
       "National codes, fire and municipal authority norms for each project. Every service page lists the exact standards.",
   },
   {
-    question: "Can you take on a single discipline, or only full MEPF?",
+    question: "Can you take on a single discipline, or only full MEP?",
     answer:
-      "Both. We often design plumbing, fire fighting or electrical on their own, or the full coordinated MEPF package.",
+      "Both. We often design plumbing, fire fighting or electrical on their own, or the full coordinated MEP package.",
   },
   {
     question: "Do you help with fire NOC and statutory approvals?",

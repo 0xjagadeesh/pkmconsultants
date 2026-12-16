@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "PKM Consultants",
     short_name: "PKM",
     description:
-      "MEPF design and engineering consultancy based in Chennai, India.",
+      "MEP design and engineering consultancy based in Chennai, India.",
     start_url: "/",
     display: "browser",
     background_color: "#f7fbff",

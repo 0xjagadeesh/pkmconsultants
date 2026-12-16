@@ -65,7 +65,7 @@ const FOOTER_BLOCKS: FooterBlock[] = [
         { label: "Careers", href: "/contact" },
       ],
       [
-        { label: "MEPF Engineering", href: "/services" },
+        { label: "MEP Engineering", href: "/services" },
         { label: "HVAC Design", href: "/services/hvac" },
         { label: "Electrical Design", href: "/services/electrical" },
         { label: "PHE Design", href: "/services/phe" },

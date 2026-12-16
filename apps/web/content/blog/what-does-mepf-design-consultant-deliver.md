@@ -1,15 +1,15 @@
 ---
-title: "What Does an MEPF Design Consultant Deliver? Drawings, BOQ and Site Support Explained"
-seoTitle: "What Does an MEPF Consultant Deliver?"
-description: The full list of what an MEPF design consultant delivers at each stage, from load calculations and approval drawings to BOQ, GFC drawings and site support.
+title: "What Does an MEP Design Consultant Deliver? Drawings, BOQ and Site Support Explained"
+seoTitle: "What Does an MEP Consultant Deliver?"
+description: The full list of what an MEP design consultant delivers at each stage, from load calculations and approval drawings to BOQ, GFC drawings and site support.
 date: 2026-12-05
 author: PKM Consultants
 image: /images/mepf-coordination-model.webp
-imageAlt: Coordinated 3D MEPF model with ducts, pipes and cable trays between floor beams
+imageAlt: Coordinated 3D MEP model with ducts, pipes and cable trays between floor beams
 featured: false
 ---
 
-When you hire an MEPF design consultant, you are paying for more than a set of
+When you hire an MEP design consultant, you are paying for more than a set of
 layouts. You are paying for decisions: how big the equipment is, where every
 duct and pipe runs, and what the contractor will price and build. This guide
 lists what you should expect to receive at each stage.
@@ -93,7 +93,7 @@ Design does not stop when drawings are issued.
 
 When comparing quotes, check which of these stages are included. A lower fee
 often means no BOQ, no coordinated drawings or no site support. Our guide to
-[MEPF design fees](/blog/mepf-design-fees-india) explains what drives the
+[MEP design fees](/blog/mepf-design-fees-india) explains what drives the
 price, and our [consultant checklist](/blog/how-to-choose-mepf-consultant-chennai)
 covers what else to ask.
 

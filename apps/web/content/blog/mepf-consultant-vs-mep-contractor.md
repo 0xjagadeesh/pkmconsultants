@@ -1,7 +1,7 @@
 ---
-title: "MEPF Consultant vs MEP Contractor: Who Does What on Your Building Project"
-seoTitle: "MEPF Consultant vs MEP Contractor"
-description: "MEPF design consultant vs MEP contractor: what each is responsible for, and why keeping design separate from installation protects your project."
+title: "MEP Consultant vs MEP Contractor: Who Does What on Your Building Project"
+seoTitle: "MEP Consultant vs MEP Contractor"
+description: "MEP design consultant vs MEP contractor: what each is responsible for, and why keeping design separate from installation protects your project."
 date: 2026-12-06
 author: PKM Consultants
 image: /images/proven-experience-site.webp
@@ -10,14 +10,14 @@ featured: false
 ---
 
 On most building projects two different companies handle the building
-services: an **MEPF consultant** who designs them and an **MEP contractor**
+services: an **MEP consultant** who designs them and an **MEP contractor**
 who installs them. The names sound similar, so the roles are often confused,
 and some owners try to give both jobs to one firm. This article explains who
 does what and why the split matters.
 
-## What an MEPF consultant does
+## What an MEP consultant does
 
-The MEPF consultant is the design engineer for the building's services:
+The MEP consultant is the design engineer for the building's services:
 mechanical (HVAC), electrical, plumbing and fire protection, often with ELV
 as well. Working with the architect and structural engineer, the consultant:
 
@@ -47,7 +47,7 @@ The contractor is paid for supply and installation.
 
 ## Side by side
 
-| | MEPF consultant | MEP contractor |
+| | MEP consultant | MEP contractor |
 | - | --------------- | -------------- |
 | Main job | Design and coordinate | Supply and install |
 | Works for | The owner, alongside the architect | The owner, under a contract |
@@ -89,8 +89,8 @@ roles:
 You need the consultant first. Services decisions affect ceiling heights,
 shaft sizes, plant room space and structure, so they should be made while the
 architecture is still flexible. See
-[when to bring in the MEPF consultant](/blog/when-to-hire-mepf-consultant).
+[when to bring in the MEP consultant](/blog/when-to-hire-mepf-consultant).
 
-PKM Consultants is an independent MEPF design firm in Chennai. We design and
+PKM Consultants is an independent MEP design firm in Chennai. We design and
 coordinate the services and support you through construction. See
 [our services](/services) or [contact us](/contact).

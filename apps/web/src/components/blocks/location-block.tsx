@@ -16,7 +16,7 @@ export const PKM_OFFICES: Office[] = [
   {
     name: "Design office",
     description:
-      "MEPF design, technical coordination and project delivery for commercial, industrial and high-rise buildings across India.",
+      "MEP design, technical coordination and project delivery for commercial, industrial and high-rise buildings across India.",
     addressLines: PKM_CONTACT.addressLines,
     phone: { label: PKM_CONTACT.phone.label, href: PKM_CONTACT.phone.href },
     email: PKM_CONTACT.email,

@@ -14,7 +14,7 @@ const BLOG_DESCRIPTION =
   "Practical notes on HVAC, plumbing, electrical, fire protection and ELV design from the PKM Consultants engineering team in Chennai.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "MEPF Design Blog",
+  title: "MEP Design Blog",
   description: BLOG_DESCRIPTION,
   path: "/blog",
 });
@@ -46,7 +46,7 @@ export default async function BlogIndexPage({ searchParams }: BlogPageProps) {
           name: post.title ?? "",
           path: post.slug ?? undefined,
         }))}
-        name="MEPF Design Blog"
+        name="MEP Design Blog"
         path="/blog"
         type="CollectionPage"
       />

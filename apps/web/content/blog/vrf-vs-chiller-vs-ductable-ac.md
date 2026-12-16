@@ -94,7 +94,7 @@ outdoor units near neighbours.
 
 Each system needs different ceiling depth, shaft space and terrace area, so
 the choice should be made at concept stage. See
-[when to bring in the MEPF consultant](/blog/when-to-hire-mepf-consultant).
+[when to bring in the MEP consultant](/blog/when-to-hire-mepf-consultant).
 
 PKM Consultants designs HVAC systems from heat load calculations to
 coordinated drawings and commissioning. See our

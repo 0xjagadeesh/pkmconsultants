@@ -1,6 +1,6 @@
 /**
  * Privacy Policy and Terms & Conditions copy for /privacy and /terms.
- * Template wording for an Indian MEPF design consultancy. Have it reviewed
+ * Template wording for an Indian MEP design consultancy. Have it reviewed
  * by a qualified lawyer before relying on it, and update LEGAL_UPDATED
  * whenever the text changes.
  */
@@ -21,7 +21,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     blocks: [
       {
         type: "p",
-        text: 'PKM Consultants ("PKM", "we", "us") is an MEPF design consultancy based in Chennai, India. We design HVAC, plumbing and public health, electrical, fire protection and ELV systems for buildings.',
+        text: 'PKM Consultants ("PKM", "we", "us") is an MEP design consultancy based in Chennai, India. We design HVAC, plumbing and public health, electrical, fire protection and ELV systems for buildings.',
       },
       {
         type: "p",

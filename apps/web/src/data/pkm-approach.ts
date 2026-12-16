@@ -8,7 +8,7 @@ import type { ValuePillarItem } from "@/components/value-pillars";
 
 export const APPROACH_HERO = {
   eyebrow: "Our approach",
-  title: ["A method for", "coordinated and", "buildable MEPF"],
+  title: ["A method for", "coordinated and", "buildable MEP"],
   intro:
     "We connect load calculations, coordinated drawings and site support in one continuous workflow, so building services are resolved on screen before they reach site.",
   image: {
@@ -33,7 +33,7 @@ export const APPROACH_INTRO = {
 export const APPROACH_DELIVERS = {
   title: ["What PKM", "delivers"],
   body: [
-    "A single, coordinated MEPF design process for commercial, industrial, residential and metro projects. It is not about adding more drawings, but about closing decisions at the right time and issuing information each trade can build from.",
+    "A single, coordinated MEP design process for commercial, industrial, residential and metro projects. It is not about adding more drawings, but about closing decisions at the right time and issuing information each trade can build from.",
     "The result is a more predictable project: fewer revisions, fewer site changes and clearer approvals.",
   ],
   image: {
@@ -113,7 +113,7 @@ export const APPROACH_DELIVERABLES: ValuePillarItem[] = [
     buttonLabel: "Our services",
     image: "/images/deliverable-3d-model.webp",
     imageAlt:
-      "3D MEPF model of an office floor with coordinated ducts and pipes",
+      "3D MEP model of an office floor with coordinated ducts and pipes",
   },
   {
     id: "calculations",

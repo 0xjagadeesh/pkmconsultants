@@ -5,7 +5,7 @@ description: Seven common MEP design and coordination mistakes that push up cons
 date: 2026-11-29
 author: PKM Consultants
 image: /images/building-1.webp
-imageAlt: Building under construction with coordinated MEPF services
+imageAlt: Building under construction with coordinated MEP services
 featured: false
 ---
 
@@ -16,12 +16,12 @@ seven of the most common, and how to avoid each one.
 
 ## 1. Designing services after the architecture is frozen
 
-When the MEPF consultant joins late, services are forced into leftover space.
+When the MEP consultant joins late, services are forced into leftover space.
 Ceilings drop, shafts are too small and plant rooms are squeezed.
 
-**Avoid it:** appoint the MEPF consultant at concept stage and agree space for
+**Avoid it:** appoint the MEP consultant at concept stage and agree space for
 services before floor plans are fixed. See
-[when to bring in the MEPF consultant](/blog/when-to-hire-mepf-consultant).
+[when to bring in the MEP consultant](/blog/when-to-hire-mepf-consultant).
 
 ## 2. No coordinated services drawings
 
@@ -30,7 +30,7 @@ drainage line and the sprinkler main all want the same space under the same
 beam. Work stops, materials are re-ordered and ceilings are lowered.
 
 **Avoid it:** insist on coordinated services layouts and sections through
-busy areas. Read [why MEPF coordination matters](/blog/why-mepf-coordination-matters).
+busy areas. Read [why MEP coordination matters](/blog/why-mepf-coordination-matters).
 
 ## 3. Oversizing equipment
 
@@ -66,14 +66,14 @@ different things, and the gaps come back as variations during construction.
 
 **Avoid it:** tender from complete drawings, specifications and a bill of
 quantities so every bid covers the same scope. See
-[what an MEPF consultant delivers](/blog/what-does-mepf-design-consultant-deliver).
+[what an MEP consultant delivers](/blog/what-does-mepf-design-consultant-deliver).
 
 ## 7. No design review during construction
 
 Shop drawings that change the design, substituted materials and installation
 shortcuts slip through when nobody from the design side checks the work.
 
-**Avoid it:** keep the MEPF consultant involved for shop drawing review, site
+**Avoid it:** keep the MEP consultant involved for shop drawing review, site
 visits and witnessing tests and commissioning.
 
 ## The cost of fixing problems at each stage

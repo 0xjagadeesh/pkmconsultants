@@ -252,7 +252,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
       <ServiceNavList2
         items={nextServices}
-        title={["Explore our other", "MEPF services"]}
+        title={["Explore our other", "MEP services"]}
       />
 
       <PageCta2 />

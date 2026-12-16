@@ -17,7 +17,7 @@ const SERVICES = [
   "Electrical (HT & LT)",
   "Fire protection",
   "ELV & automation",
-  "Full MEPF package",
+  "Full MEP package",
 ];
 
 const STEPS = ["Your details", "Your profile", "Your project"];
@@ -30,7 +30,7 @@ const SERVICE_ALIASES: Record<string, string> = {
   electrical: "Electrical (HT & LT)",
   fire: "Fire protection",
   elv: "ELV & automation",
-  mepf: "Full MEPF package",
+  mepf: "Full MEP package",
 };
 
 type Status = "idle" | "sending" | "sent" | "unavailable" | "error";

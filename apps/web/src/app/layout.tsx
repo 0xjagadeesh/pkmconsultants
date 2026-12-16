@@ -19,7 +19,7 @@ import { getBaseUrl } from "@/utils";
 const GA_MEASUREMENT_ID = "G-Z9L94ZCP94";
 
 const SITE_DESCRIPTION =
-  "PKM Consultants – MEPF design and engineering consultancy based in Chennai, India.";
+  "PKM Consultants – MEP design and engineering consultancy based in Chennai, India.";
 
 // Site-wide defaults; pages override title, description, canonical and image
 // through pageMetadata() in lib/page-metadata.ts.

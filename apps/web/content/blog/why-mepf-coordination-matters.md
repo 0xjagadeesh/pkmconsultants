@@ -1,6 +1,6 @@
 ---
-title: Why MEPF coordination matters before construction starts
-seoTitle: "Why MEPF Coordination Matters"
+title: Why MEP coordination matters before construction starts
+seoTitle: "Why MEP Coordination Matters"
 description: How coordinating HVAC, plumbing, electrical and fire services on drawings early prevents site clashes, rework and approval delays.
 date: 2026-12-03
 author: PKM Consultants
@@ -14,9 +14,9 @@ space: ducts, pipes, cable trays and sprinkler mains. When each discipline is
 designed on its own, the clashes are found on site, where they cost the most
 to fix.
 
-## What MEPF coordination means
+## What MEP coordination means
 
-MEPF coordination is the process of drawing mechanical, electrical, plumbing
+MEP coordination is the process of drawing mechanical, electrical, plumbing
 and fire protection services together against the architecture and structure,
 so every route has a clear, buildable space before work begins.
 
