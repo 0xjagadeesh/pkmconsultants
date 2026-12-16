@@ -88,7 +88,7 @@ const FOOTER_BLOCKS: FooterBlock[] = [
     label: "Sec. 03",
     columns: [
       [
-        PKM_CONTACT.email,
+        ...PKM_CONTACT.emails,
         { label: PKM_CONTACT.phone.label, href: PKM_CONTACT.phone.href },
         { label: "LinkedIn", href: PKM_CONTACT.linkedin, external: true },
       ],

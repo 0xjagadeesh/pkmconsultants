@@ -14,6 +14,16 @@ export const PKM_COMPANY = {
   },
 };
 
+const GMAIL = {
+  label: "pkm.pheconsultants@gmail.com",
+  href: "mailto:pkm.pheconsultants@gmail.com",
+};
+
+const PROJECTS_EMAIL = {
+  label: "projects@pkmconsultants.in",
+  href: "mailto:projects@pkmconsultants.in",
+};
+
 export const PKM_CONTACT = {
   phone: {
     label: "+91 93606 30095",
@@ -21,10 +31,10 @@ export const PKM_CONTACT = {
     /** E.164 form for structured data */
     e164: "+91-9360630095",
   },
-  email: {
-    label: "pkm.pheconsultants@gmail.com",
-    href: "mailto:pkm.pheconsultants@gmail.com",
-  },
+  /** Main address: legal pages and structured data (JSON-LD) */
+  email: GMAIL,
+  /** Every address, listed wherever the site shows email */
+  emails: [GMAIL, PROJECTS_EMAIL],
   linkedin: PKM_COMPANY.founder.linkedin,
   /** Postal address, line by line */
   addressLines: [

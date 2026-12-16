@@ -44,7 +44,7 @@ const SECONDARY: NavLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
 ];
 
-const EMAIL = PKM_CONTACT.email.label;
+const EMAILS = PKM_CONTACT.emails;
 
 /* Enerblock motion: --menu-handle and --link-handle */
 const EASE = "ease-[cubic-bezier(0.53,0,0,1)]";
@@ -372,12 +372,17 @@ export function SideMenu({ id, open, onClose }: SideMenuProps) {
             </ul>
             <div className="relative flex w-1/2 flex-col justify-between gap-6 p-5">
               <DrawLine open={open} vertical />
-              <a
-                className="w-fit font-medium text-[0.83rem] transition-colors duration-[250ms] [overflow-wrap:anywhere] hover:text-[#261CC1]"
-                href={`mailto:${EMAIL}`}
-              >
-                {EMAIL}
-              </a>
+              <div className="flex flex-col gap-2">
+                {EMAILS.map((email) => (
+                  <a
+                    className="w-fit font-medium text-[0.83rem] transition-colors duration-[250ms] [overflow-wrap:anywhere] hover:text-[#261CC1]"
+                    href={email.href}
+                    key={email.href}
+                  >
+                    {email.label}
+                  </a>
+                ))}
+              </div>
               <span className="font-medium text-[#5b5a8a] text-[0.83rem]">
                 Chennai, India
               </span>

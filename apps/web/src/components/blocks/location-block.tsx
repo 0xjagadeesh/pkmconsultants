@@ -7,7 +7,7 @@ export type Office = {
   description: string;
   addressLines: string[];
   phone?: { label: string; href: string };
-  email?: { label: string; href: string };
+  emails?: { label: string; href: string }[];
   mapUrl?: string;
 };
 
@@ -19,7 +19,7 @@ export const PKM_OFFICES: Office[] = [
       "MEP design, technical coordination and project delivery for commercial, industrial and high-rise buildings across India.",
     addressLines: PKM_CONTACT.addressLines,
     phone: { label: PKM_CONTACT.phone.label, href: PKM_CONTACT.phone.href },
-    email: PKM_CONTACT.email,
+    emails: PKM_CONTACT.emails,
     mapUrl: PKM_CONTACT.mapUrl,
   },
 ];
@@ -70,14 +70,15 @@ export function LocationBlock({
                     {office.phone.label}
                   </a>
                 ) : null}
-                {office.email ? (
+                {office.emails?.map((email) => (
                   <a
                     className="inline-flex min-h-11 items-center [overflow-wrap:anywhere] hover:text-[#dedcff] lg:pointer-fine:min-h-0"
-                    href={office.email.href}
+                    href={email.href}
+                    key={email.href}
                   >
-                    {office.email.label}
+                    {email.label}
                   </a>
-                ) : null}
+                ))}
               </div>
               {office.mapUrl ? (
                 <div>

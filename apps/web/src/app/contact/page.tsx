@@ -46,19 +46,21 @@ export default function ContactPage() {
 
             {/* Direct contact */}
             <dl className="m-0 grid gap-6">
-              {office?.email ? (
+              {office?.emails?.length ? (
                 <div>
                   <dt className="font-bold font-mosvita text-[#5b5a8a] text-[0.7rem] uppercase tracking-[0.18em]">
                     Email
                   </dt>
-                  <dd className="m-0 mt-1">
-                    <a
-                      className="inline-flex min-h-11 items-center font-metropolis font-semibold text-[1.1rem] [overflow-wrap:anywhere] hover:text-[#261CC1] lg:pointer-fine:min-h-0"
-                      href={office.email.href}
-                    >
-                      {office.email.label}
-                    </a>
-                  </dd>
+                  {office.emails.map((email) => (
+                    <dd className="m-0 mt-1" key={email.href}>
+                      <a
+                        className="inline-flex min-h-11 items-center font-metropolis font-semibold text-[1.1rem] [overflow-wrap:anywhere] hover:text-[#261CC1] lg:pointer-fine:min-h-0"
+                        href={email.href}
+                      >
+                        {email.label}
+                      </a>
+                    </dd>
+                  ))}
                 </div>
               ) : null}
               {office?.phone ? (
