@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
       destination: "/services/phe",
       permanent: true,
     },
+    // Printed QR codes point to the old site's /profile page. Temporary, so
+    // /profile can become a real page later without browsers caching this.
+    ...["/profile", "/Profile", "/PROFILE"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: false,
+    })),
   ],
 };
 
