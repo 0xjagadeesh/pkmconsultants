@@ -13,7 +13,9 @@ const nextConfig: NextConfig = {
     fetches: {},
   },
   images: {
-    minimumCacheTTL: 31_536_000,
+    // Serve the files in /public as they are, without Vercel Image
+    // Optimization. Images are already compressed WebP.
+    unoptimized: true,
   },
   redirects: async () => [
     // The method page moved from /how-we-work to /approach
