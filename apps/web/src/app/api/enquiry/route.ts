@@ -1,3 +1,4 @@
+import { checkBotId } from "botid/server";
 import { NextResponse } from "next/server";
 
 /**
@@ -24,6 +25,13 @@ const list = (value: unknown) =>
     : [];
 
 export async function POST(request: Request) {
+  // Vercel BotID (set up in src/instrumentation-client.ts). Always passes
+  // in local development.
+  const verification = await checkBotId();
+  if (verification.isBot) {
+    return NextResponse.json({ ok: false, error: "bot" }, { status: 403 });
+  }
+
   const body = (await request.json().catch(() => null)) as Record<
     string,
     unknown
