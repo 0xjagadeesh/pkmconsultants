@@ -1,5 +1,6 @@
 import "@workspace/ui/globals.css";
 
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import Script from "next/script";
 
@@ -137,6 +138,8 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
+        {/* Vercel Web Analytics (cookieless page views) */}
+        <Analytics />
       </body>
     </html>
   );

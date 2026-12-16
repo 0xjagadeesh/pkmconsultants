@@ -7,7 +7,7 @@
 import type { LegalSection } from "@/components/blocks/legal-content";
 import { PKM_CONTACT } from "@/data/pkm-contact";
 
-export const LEGAL_UPDATED = "13 December 2026";
+export const LEGAL_UPDATED = "16 December 2026";
 
 export const LEGAL_CONTACT = {
   email: PKM_CONTACT.email.label,
@@ -45,6 +45,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
           "Project information shared during an engagement, such as architectural drawings, site details and the names and contact details of project team members.",
           "Basic technical data recorded by our hosting provider when you load a page, such as IP address, browser type, pages requested and the date and time of the request.",
           "Usage data collected through Google Analytics, such as the pages you view, how you reached the site, how long you stay, your approximate location and the type of device and browser you use.",
+          "Anonymous page-view data collected through Vercel Web Analytics, such as the page visited, the referring site, your country and the type of device, browser and operating system you use. It does not use cookies or identify you.",
         ],
       },
       {
@@ -94,7 +95,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     blocks: [
       {
         type: "p",
-        text: "This website uses Google Analytics to measure how visitors use it. Google Analytics sets cookies, such as _ga, in your browser to tell visits apart; these can last up to two years. We do not use advertising cookies. Strictly necessary cookies may also be set to keep the site secure and, for our own editors only, to preview content before it is published.",
+        text: "This website uses Google Analytics to measure how visitors use it. Google Analytics sets cookies, such as _ga, in your browser to tell visits apart; these can last up to two years. We do not use advertising cookies. Vercel Web Analytics, which we also use, does not set cookies. Strictly necessary cookies may also be set to keep the site secure and, for our own editors only, to preview content before it is published.",
       },
       {
         type: "p",
@@ -112,6 +113,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
         items: [
           "Service providers who host this website, manage our content and run our email, under obligations to keep the data confidential and secure.",
           "Google, which provides Google Analytics and processes usage data on our behalf.",
+          "Vercel, which hosts this website and provides Vercel Web Analytics.",
           "Your project team, such as the architect, structural consultant, contractors and approving authorities, when this is part of delivering the work you have asked us to do.",
           "Government bodies, courts or regulators when the law requires us to.",
         ],
